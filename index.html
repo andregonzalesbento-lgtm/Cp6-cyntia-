@@ -268,7 +268,7 @@
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M5 6 L21 20 M21 5 L6 21' fill='none' stroke='%23E9B949' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
       z-index: 7;
     }
-    .escuro.parada::after, .escuro .parada::after, .parada--escura::after {
+    .escuro.parada::after, .escuro .parada::after {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 124'%3E%3Cpath d='M30 0 C6 24 54 44 28 66 S10 104 30 124' fill='none' stroke='%23E9B949' stroke-width='3' stroke-linecap='round' stroke-dasharray='0.5 9'/%3E%3C/svg%3E");
     }
 
@@ -317,8 +317,7 @@
     @media (min-width: 1050px) {
       .grade { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .grade .cartao { grid-column: span 2; }
-      .grade .cartao:nth-child(4) { grid-column: 2 / span 2; }
-      .grade .cartao:nth-child(5) { grid-column: 4 / span 2; }
+      .grade .cartao:nth-child(4) { grid-column: 3 / span 2; }  /* 3 em cima + 1 centralizado embaixo */
     }
     .cartao { padding: clamp(22px, 3vw, 32px); background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 4px; display: flex; flex-direction: column; gap: 12px; }
     .cartao--escuro { background: var(--v7); color: var(--v1); border-color: var(--v7); }
@@ -426,39 +425,13 @@
     /* cordilheira que leva do verde claro ao escuro */
     .cordilheira { display: block; width: 100%; height: clamp(120px, 16vw, 240px); margin-top: -1px; background: var(--v2); }
 
-    /* 6.4 Minha mente (mapa mental) */
-    .mente {
-      background: linear-gradient(180deg, var(--v7) 0%, #072620 100%);
-      color: var(--v1);
-      margin-top: -1px;
-      padding-top: clamp(24px, 4vw, 56px);
-    }
-    .mente .wrap { display: flex; flex-direction: column; gap: 40px; }
-    .mente__texto { max-width: 30em; color: #cfe6d4; font-size: 20px; }
-    .mente .mao { color: var(--sol); }
-
-    .mapa { position: relative; width: 100%; max-width: 1100px; margin-inline: auto; aspect-ratio: 1000 / 625; }
-    .mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .mapa path { fill: none; stroke: rgba(218, 241, 222, .5); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1 7; vector-effect: non-scaling-stroke; }
-    .no { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
-    .no--centro { z-index: 4; font-weight: 800; letter-spacing: -.04em; font-size: clamp(26px, 4.6vw, 64px); line-height: 1; padding: .3em .5em .36em; background: var(--sol); color: var(--v8); border-radius: 6px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); transform: translate(-50%, -50%) rotate(-2deg); }
-    .no--hub { z-index: 2; font-weight: 700; font-size: clamp(13px, 1.5vw, 20px); letter-spacing: -.01em; padding: .5em .9em; background: var(--v1); color: var(--v8); border-radius: 4px; box-shadow: 0 4px 0 rgba(233, 185, 73, .55); }
-    .no--folha { font-family: var(--f-mao); font-weight: 600; font-size: clamp(16px, 2.1vw, 30px); line-height: 1; padding: .1em .3em; border-bottom: 2px solid rgba(233, 185, 73, .8); }
-    /* em telas menores, os ramos viram cartões para preservar as relações */
-    .lista { display: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; max-width: 900px; margin-inline: auto; }
-    .lista__centro { grid-column: 1 / -1; justify-self: center; margin-bottom: 4px; padding: 10px 20px; border-radius: 5px; background: var(--sol); color: var(--v8); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); font-size: clamp(25px, 7vw, 36px); font-weight: 800; letter-spacing: -.035em; }
-    .lista__ramo { min-width: 0; padding: 20px; border: 1px solid rgba(218, 241, 222, .28); border-radius: 6px; background: rgba(218, 241, 222, .06); }
-    .lista__ramo h3 { display: inline-block; margin-bottom: 14px; padding: 7px 11px; border-radius: 4px; background: var(--v1); color: var(--v8); font-size: 17px; line-height: 1.25; }
-    .lista__ramo ul { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-    .lista__ramo li { font-family: var(--f-mao); font-weight: 600; font-size: clamp(21px, 5vw, 26px); line-height: 1.1; padding: 2px 4px; border-bottom: 2px solid rgba(233, 185, 73, .8); }
-    @media (max-width: 900px) { .mapa { display: none; } .lista { display: grid; } }
     @media (prefers-reduced-motion: reduce) {
       .js .bloco.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
     }
 
     /* 6.5 Contato */
     .contato {
-      background: linear-gradient(180deg, #072620 0%, var(--v8) 100%);
+      background: linear-gradient(180deg, var(--v7) 0%, var(--v8) 100%);  /* começa na cor do pé da cordilheira */
       color: var(--v1);
       padding-block: clamp(110px, 12vw, 160px) 40px;
     }
@@ -710,12 +683,6 @@
             <p>Fichário digital da minha coleção de cards Pokémon TCG: o que já tenho, o que falta e quanto vale.</p>
             <div class="chips"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
           </article>
-          <article class="cartao aparece">
-            <small>Pessoal · em andamento</small>
-            <h3>FORJA</h3>
-            <p>App web de treino feito para o celular, com questionário de 10 perguntas, plano personalizado e três temas.</p>
-            <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          </article>
         </div>
       </div>
     </section>
@@ -789,23 +756,6 @@
       <path d="M0 228 C250 198 450 238 760 214 C1050 190 1210 234 1440 210 L1440 240 L0 240Z" fill="#0B2B26"/>
     </svg>
 
-    <!-- ============ MINHA MENTE ============ -->
-    <section class="secao mente parada parada--escura" id="mente">
-      <div class="wrap">
-        <div class="aparece" style="display:flex;flex-direction:column;gap:20px">
-          <div class="cab">
-            <h2 class="titulo">Minha mente</h2>
-            <span class="mao">eu penso bastante</span>
-          </div>
-          <p class="mente__texto">Um pouco do que passa pela minha cabeça. Tudo está ligado a tudo.</p>
-        </div>
-
-        <!-- O mapa é montado pelo JavaScript (veja a lista MENTE lá embaixo) -->
-        <div class="mapa aparece" id="mapa" role="img" aria-label="Mapa mental com André no centro, ligado a: como eu sou, o que me move e ideias em andamento"></div>
-        <div class="lista" id="lista"></div>
-      </div>
-    </section>
-
     <!-- ============ CONTATO ============ -->
     <section class="contato escuro" id="contato">
       <div class="wrap">
@@ -838,7 +788,6 @@
       <li><a href="#projetos" data-sec="projetos" aria-label="Projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg><span>Projetos</span></a></li>
       <li><a href="#skills" data-sec="skills" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></svg><span>Skills</span></a></li>
       <li><a href="#gostos" data-sec="gostos" aria-label="Gostos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></svg><span>Gostos</span></a></li>
-      <li><a href="#mente" data-sec="mente" aria-label="Minha mente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" /><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" /><path d="M9.7 17l4.6 0" /></svg><span>Mente</span></a></li>
       <li><a href="#contato" data-sec="contato" aria-label="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg><span>Contato</span></a></li>
     </ul>
   </nav>
@@ -995,84 +944,7 @@
       if (document.fonts && document.fonts.ready) { document.fonts.ready.then(medir); }
       medir();
 
-      /* ---------- 3. Mapa mental ----------
-         Coordenadas num espaço de 1000 x 625. Edite os textos à vontade.
-         Pokébox e FORJA são os projetos pessoais em andamento. */
-      var MENTE = {
-        centro: { rotulo: 'André', x: 500, y: 300 },
-        ramos: [
-          { rotulo: 'Como eu sou', x: 200, y: 160, folhas: [
-            { rotulo: 'simpático',          x: 90,  y: 50  },
-            { rotulo: 'pensativo',          x: 300, y: 55  },
-            { rotulo: 'prestativo',         x: 80,  y: 275 },
-            { rotulo: 'fácil de conversar', x: 255, y: 290 } ] },
-          { rotulo: 'O que me move', x: 800, y: 160, folhas: [
-            { rotulo: 'Família', x: 700, y: 55  },
-            { rotulo: 'Amigos', x: 905, y: 50  },
-            { rotulo: 'Estudos', x: 710, y: 285 },
-            { rotulo: 'Diversão', x: 900, y: 280 } ] },
-          { rotulo: 'Ideias em andamento', x: 500, y: 470, folhas: [
-            { rotulo: 'projetos em React',      x: 215, y: 500 },
-            { rotulo: 'RADAR (ESP32)', x: 790, y: 500 },
-            { rotulo: 'Pokébox',               x: 375, y: 585 },
-            { rotulo: 'FORJA',                 x: 635, y: 585 } ] }
-        ]
-      };
-
-      var mapa = document.getElementById('mapa');
-      var lista = document.getElementById('lista');
-      var centroLista = document.createElement('div');
-      centroLista.className = 'lista__centro';
-      centroLista.textContent = MENTE.centro.rotulo;
-      lista.appendChild(centroLista);
-      var NS = 'http://www.w3.org/2000/svg';
-      var svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 1000 625');
-      svg.setAttribute('preserveAspectRatio', 'none');
-      svg.setAttribute('aria-hidden', 'true');
-      mapa.appendChild(svg);
-
-      var contador = 0;
-      function ligar(a, b) {                       // linha pontilhada meio torta, como desenhada à mão
-        contador++;
-        var jitter = ((contador * 37) % 24) - 12;
-        var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-        var cx = mx + (b.y - a.y) * 0.14 + jitter, cy = my - (b.x - a.x) * 0.14 - jitter;
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', 'M' + a.x + ' ' + a.y + ' Q' + cx + ' ' + cy + ' ' + b.x + ' ' + b.y);
-        svg.appendChild(p);
-      }
-      function no(n, classe) {
-        var el = document.createElement('span');
-        el.className = 'no ' + classe;
-        el.textContent = n.rotulo;
-        el.style.left = (n.x / 10) + '%';
-        el.style.top = (n.y / 6.25) + '%';
-        mapa.appendChild(el);
-      }
-      MENTE.ramos.forEach(function (r) {
-        ligar(MENTE.centro, r);
-        r.folhas.forEach(function (f) { ligar(r, f); });
-      });
-      MENTE.ramos.forEach(function (r) {
-        no(r, 'no--hub');
-        r.folhas.forEach(function (f) { no(f, 'no--folha'); });
-
-        var cartao = document.createElement('article');
-        cartao.className = 'lista__ramo';
-        var titulo = document.createElement('h3');
-        titulo.textContent = r.rotulo;
-        var folhas = document.createElement('ul');
-        r.folhas.forEach(function (f) {
-          var item = document.createElement('li');
-          item.textContent = f.rotulo;
-          folhas.appendChild(item);
-        });
-        cartao.appendChild(titulo);
-        cartao.appendChild(folhas);
-        lista.appendChild(cartao);
-      });
-      no(MENTE.centro, 'no--centro');
+      var NS = 'http://www.w3.org/2000/svg';   // namespace dos elementos SVG criados pela trilha
 
 
       /* ---------- 4. Trilha do tesouro ----------

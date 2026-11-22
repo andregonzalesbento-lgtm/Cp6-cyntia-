@@ -297,3 +297,50 @@ PUBLICAÇÃO NO GITHUB
 - Branch: main
 - Commit enviado: f85c980 - Enhance portfolio interactions and mind map
 - Arquivos do portfólio e imagens da pasta assets/gostos foram incluídos.
+
+
+=====================================================================
+PORTFÓLIO V2 - FICHAS DE CORREÇÃO
+=====================================================================
+
+---------------------------------------------------------------------
+FICHA 1 - FASE 1, PASSO 1: REMOVER MINHA MENTE E FORJA
+---------------------------------------------------------------------
+PROBLEMA:
+Na auditoria da Fase 0 (Playwright em 320, 360, 390 e 414 px com toque
+simulado), a página no celular era calculada com cerca de 916 px de
+largura, e não com a largura da tela. O culpado era a lista da seção
+"Minha mente" (900 px de largura). Por causa disso, a barra da base
+ficava descentralizada e cortada no canto inferior direito, o item
+ativo marcava a seção errada e os toques caíam no lugar errado. Além
+disso, o FORJA e a Minha mente não fazem mais parte do portfólio.
+
+PROMPT DE CORREÇÃO:
+Fase 0 validada. Mantenha o commit local a039263, sem push. Comece o passo 1 (remover Minha mente e FORJA: HTML, CSS e JS). Remova também o item "Mente" da barra da base e qualquer referência ao #mente, sem deixar link quebrado; a Formação entra só no passo 6. Depois do passo, prove com prints e números que a largura da página é igual à da janela em 320, 360, 390 e 414 px, que a barra está centralizada e inteira, e rode a regressão da seção 4. Confira nos prints de Gostos se o overflow-x: clip corta as capas e me avise (a correção fica para o passo de Gostos). No SumaUma, deixe o card sem tecnologias. Copie os prints principais da Fase 0 para uma pasta fora do repositório (evidencias\fase0) e acrescente a ficha deste passo ao registro do Checkpoint 6. Não faça push.
+
+O QUE FOI FEITO:
+- Removidos a seção Minha mente (HTML), o CSS do mapa e da lista, o
+  JavaScript que montava o mapa, o card FORJA e o item "Mente" da barra
+  (que ficou com 6 itens). Todos os links internos apontam para ids
+  existentes.
+- Mantida a constante NS (namespace SVG), que ficava no bloco do mapa
+  mas também é usada pela trilha.
+- O Contato passou a começar na mesma cor do pé da cordilheira, para
+  não aparecer uma emenda.
+- Com 4 projetos, o último card ficou centralizado embaixo dos 3 (a
+  grade completa será refeita no passo 4).
+
+RESULTADO:
+Resolveu totalmente o problema da largura no celular: em 320, 360, 390
+e 414 px, a largura da página ficou igual à da janela, sem rolagem
+horizontal, e a barra ficou inteira e centralizada (mesma distância
+das duas bordas). A regressão da seção 4 passou em todas as larguras.
+Ficaram anotados para o passo de Gostos: capas cortadas na borda entre
+768 e 1280 px e um deslocamento lateral da página ao trazer um cartão
+para a vista.
+
+APRENDIZADO:
+No prompt inicial, eu pediria desde o começo um teste automático de
+"largura da página = largura da janela" no celular. O problema da barra
+"solta" não estava na barra, e sim em outra seção que alargava a
+página. Pedir medição, e não só olhar o código, encontrou a causa.
