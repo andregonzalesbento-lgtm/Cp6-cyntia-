@@ -307,35 +307,50 @@
     .cab { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 22px; }
     .cab .mao { margin-bottom: .3em; }
 
-    /* 6.1 Sobre mim */
-    .sobre {
-      background: linear-gradient(180deg, var(--v1) 0%, #c9e8d0 100%);
+    /* 6.1 Jornada: números + paradas em ordem, centralizadas sobre a trilha */
+    .jornada {
+      background: linear-gradient(180deg, var(--v1) 0%, #bfe0c8 100%);
       padding-top: clamp(130px, 14vw, 190px);
     }
-    .sobre .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px clamp(40px, 7vw, 110px); align-items: start; }
-    .sobre__texto { display: flex; flex-direction: column; gap: 32px; }
-    .sobre__texto p { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.4; letter-spacing: -.01em; max-width: 30em; }
-    .fatos { padding-top: clamp(0px, 6vw, 90px); }
-    .fatos div { display: flex; flex-direction: column; padding: 16px 0; border-bottom: 1.5px solid rgba(11, 43, 38, .3); }
-    .fatos div:first-child { border-top: 1.5px solid rgba(11, 43, 38, .3); }
-    .fatos dt { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
-    .fatos dd { font-weight: 700; font-size: 24px; letter-spacing: -.02em; }
-    @media (max-width: 800px) { .sobre .wrap { grid-template-columns: minmax(0, 1fr); } .fatos { padding-top: 0; } }
-
     .borda { position: absolute; top: -1px; left: 0; width: 100%; height: clamp(40px, 6vw, 90px); display: block; z-index: 2; }
+    .jornada .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 5vw, 56px); }
+    .cab--centro { flex-direction: column; align-items: center; text-align: center; }
+    .cab--centro .mao { margin-bottom: 0; }
 
-    /* 6.2 Profissão */
-    .profissao { background: linear-gradient(180deg, #c9e8d0 0%, #bfe0c8 100%); }
-    .profissao .wrap { display: flex; flex-direction: column; gap: 56px; }
-    .blocos { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-    .bloco { min-width: 0; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; border-radius: 4px; }
-    .bloco small { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-    .bloco h3 { font-weight: 800; font-size: clamp(76px, 12vw, 170px); line-height: .82; letter-spacing: -.06em; }
-    .bloco p { font-size: 20px; max-width: 18em; }
-    .bloco--fiap { flex: 3 1 440px; background: var(--v1); }
-    .bloco--fiap small { color: var(--v5); }
-    .bloco--one  { flex: 2 1 300px; background: var(--v7); color: var(--v1); margin-top: clamp(0px, 5vw, 70px); }
-    .bloco--one small { color: var(--sol); }
+    .numeros {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px clamp(28px, 5vw, 64px);
+      padding: 20px clamp(20px, 4vw, 40px);
+      background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 6px;
+    }
+    .numeros div { display: flex; flex-direction: column-reverse; align-items: center; text-align: center; }
+    .numeros dd { font-weight: 800; font-size: clamp(40px, 5.5vw, 64px); line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .numeros dt { font-size: 16px; font-weight: 600; color: var(--v5); }
+
+    .etapas { width: min(100%, 980px); margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: clamp(36px, 4vw, 48px); }
+    .etapa {
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      padding: 36px clamp(22px, 3vw, 34px) clamp(24px, 3vw, 32px);
+      background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 6px;
+    }
+    .etapa__marco {                             /* número da parada, preso na borda de cima */
+      position: absolute; top: -20px; left: clamp(20px, 3vw, 30px);
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--v7); color: var(--v1); border: 3px solid #f5fbf4; font-weight: 800; font-size: 18px;
+    }
+    .etapa__marco svg { width: 16px; height: 16px; }
+    .etapa__quando { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
+    .etapa h3 { font-weight: 800; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: -.03em; }
+    .etapa p:not(.etapa__quando) { font-size: 18px; max-width: 34em; }
+    .etapa__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+    .etapa .btn { margin-top: 6px; min-height: 48px; display: inline-flex; align-items: center; }
+    .etapa--destino { background: var(--v7); color: var(--v1); border-color: var(--v7); }
+    .etapa--destino .etapa__marco { background: var(--sol); color: var(--v8); border-color: var(--v7); }
+    .etapa--destino .etapa__quando { color: var(--sol); }
+    @media (min-width: 900px) {                 /* no desktop as paradas alternam de lado, como o caminho em "S" */
+      .etapa { width: 76%; }
+      .etapa:nth-child(odd) { align-self: flex-start; }
+      .etapa:nth-child(even) { align-self: flex-end; }
+    }
 
     /* 6.3 Projetos e 6.4 Skills (continuam o degradê: #bfe0c8 -> #b3d8bd -> #a9d0b5) */
     .projetos { background: linear-gradient(180deg, #bfe0c8 0%, #b3d8bd 100%); }
@@ -454,7 +469,7 @@
     .cordilheira { display: block; width: 100%; height: clamp(120px, 16vw, 240px); margin-top: -1px; background: var(--v2); }
 
     @media (prefers-reduced-motion: reduce) {
-      .js .bloco.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
+      .js .etapa.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
     }
 
     /* 6.5 Contato */
@@ -482,21 +497,21 @@
     .js .papel--2.entrou { transform: rotate(1.8deg); }
     .js .papel--3.entrou { transform: rotate(1.2deg); }
     .js .papel--4.entrou { transform: rotate(-2deg); }
-    .js .bloco.aparece, .js .cartao.aparece { transition: opacity .7s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
-    .js .bloco.aparece.em-foco, .js .cartao.aparece.em-foco { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
+    .js .etapa.aparece, .js .cartao.aparece { transition: opacity .7s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
+    .js .etapa.aparece.em-foco, .js .cartao.aparece.em-foco { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
     @media (hover: hover) {
-      .js .bloco.aparece:hover, .js .cartao.aparece:hover { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
+      .js .etapa.aparece:hover, .js .cartao.aparece:hover { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .aparece { opacity: 1; transition: none; }
       .js .papel--1.aparece, .js .papel--2.aparece, .js .papel--3.aparece, .js .papel--4.aparece { transition: none; }
-      .js .bloco.aparece, .js .cartao.aparece { transition: none; }
-      .js .bloco.aparece.em-foco, .js .cartao.aparece.em-foco { transform: none; box-shadow: none; }
+      .js .etapa.aparece, .js .cartao.aparece { transition: none; }
+      .js .etapa.aparece.em-foco, .js .cartao.aparece.em-foco { transform: none; box-shadow: none; }
     }
     @media (prefers-reduced-motion: reduce) and (hover: hover) {
-      .js .bloco.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
+      .js .etapa.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
     }
 
     /* =========================================================
@@ -506,7 +521,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .cab, .zona .sobre__texto, .zona .fatos, .zona .bloco, .zona .cartao, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
+    .zona .cab, .zona .numeros, .zona .etapa, .zona .cartao, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -571,7 +586,7 @@
           </ol>
           <div class="intro__botoes">
             <a class="btn btn--cheio" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download>Baixar currículo (PDF)</a>
-            <a class="btn" href="#sobre">Me conhecer</a>
+            <a class="btn" href="#jornada">Me conhecer</a>
             <a class="btn" href="#contato">Falar comigo</a>
           </div>
         </div>
@@ -628,54 +643,61 @@
           </g>
         </svg>
 
-        <a class="role" href="#sobre">role</a>
+        <a class="role" href="#jornada">role</a>
       </div>
     </header>
 
     <!-- Zona da trilha: de Sobre mim até Gostos (seções claras) -->
     <div class="zona" id="zona">
 
-    <!-- ============ SOBRE MIM ============ -->
-    <section class="secao sobre parada" id="sobre">
+    <!-- ============ JORNADA ============ -->
+    <section class="secao jornada parada" id="jornada">
       <svg class="borda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0 H1440 V52 L1330 84 L1190 46 L1060 90 L910 50 L770 88 L630 52 L470 90 L350 44 L190 84 L96 54 L0 80Z" fill="#507D5A"/>
         <path d="M0 0 H1440 V38 L1330 66 L1190 32 L1060 72 L910 34 L770 70 L630 36 L470 72 L350 30 L190 66 L96 40 L0 62Z" fill="#235347"/>
       </svg>
       <div class="wrap">
-        <div class="sobre__texto aparece">
-          <div class="cab"><h2 class="titulo">Sobre mim</h2></div>
-          <p>Sou o André, estudante de Engenharia de Software na FIAP, em busca da primeira oportunidade de estágio em tecnologia. Me interesso por programação, dados e automação de processos.</p>
-          <p>Sou simpático e de fácil conversa. Penso bastante antes de falar e, quando alguém precisa de ajuda, costumo ser o primeiro a chegar.</p>
+        <div class="cab cab--centro aparece">
+          <h2 class="titulo">Jornada</h2>
+          <span class="mao">do colégio ao primeiro estágio</span>
         </div>
-        <dl class="fatos aparece">
-          <div><dt>Idade</dt><dd>19 anos</dd></div>
-          <div><dt>Estudo</dt><dd>Engenharia de Software, FIAP</dd></div>
-          <div><dt>Trabalho</dt><dd>Financeiro de comex, ONE</dd></div>
-          <div><dt>Idioma</dt><dd>Inglês avançado (CNA)</dd></div>
-          <div><dt>Curto</dt><dd>Jogos, séries, RPG e Pokémon</dd></div>
-        </dl>
-      </div>
-    </section>
 
-    <!-- ============ PROFISSÃO ============ -->
-    <section class="secao profissao parada" id="profissao">
-      <div class="wrap">
-        <div class="cab aparece">
-          <h2 class="titulo">Profissão</h2>
-          <span class="mao">dois caminhos, uma trilha</span>
-        </div>
-        <div class="blocos">
-          <article class="bloco bloco--fiap aparece">
-            <small>Estudo</small>
+        <!-- Números reais que contam ao entrar na tela (sem JS, já aparecem prontos) -->
+        <dl class="numeros aparece">
+          <div><dt>projetos publicados</dt><dd><span class="sr">3</span><span class="conta" data-fim="3" data-ini="0" aria-hidden="true">3</span></dd></div>
+          <div><dt>anos de inglês</dt><dd><span class="sr">5</span><span class="conta" data-fim="5" data-ini="0" aria-hidden="true">5</span></dd></div>
+          <div><dt>previsão de formatura</dt><dd><span class="sr">2029</span><span class="conta" data-fim="2029" data-ini="2026" aria-hidden="true">2029</span></dd></div>
+        </dl>
+
+        <!-- As paradas do caminho, em ordem -->
+        <ol class="etapas">
+          <li class="etapa aparece">
+            <span class="etapa__marco" aria-hidden="true">1</span>
+            <p class="etapa__quando">Até 2025 · a base</p>
+            <h3>Colégio Anglo e CNA</h3>
+            <p>Concluí o Ensino Médio no Colégio Anglo em 2025. No CNA, foram 5 anos de formação até o inglês avançado.</p>
+          </li>
+          <li class="etapa aparece">
+            <span class="etapa__marco" aria-hidden="true">2</span>
+            <p class="etapa__quando">2026 a 2029 · estudo</p>
             <h3>FIAP</h3>
-            <p>Engenharia de Software, com foco em programação, dados e automação de processos.</p>
-          </article>
-          <article class="bloco bloco--one aparece">
-            <small>Trabalho</small>
-            <h3>ONE</h3>
-            <p>Contas a receber na Ocean Network Express: baixas de D&amp;D, B/L, frete e SWIFT, tudo voltado ao comércio exterior.</p>
-          </article>
-        </div>
+            <p>Bacharelado em Engenharia de Software, com previsão de conclusão em 2029.</p>
+          </li>
+          <li class="etapa aparece">
+            <span class="etapa__marco" aria-hidden="true">3</span>
+            <p class="etapa__quando">2026 até hoje · trabalho</p>
+            <h3>Ocean Network Express (ONE)</h3>
+            <p>Jovem Aprendiz em Finanças (Contas a Receber): baixas de D&amp;D, B/L, frete e SWIFT em comércio exterior, com prazos e rigor em processos financeiros.</p>
+            <a class="etapa__link" href="#projetos">Em paralelo, projetos publicados <span aria-hidden="true">→</span></a>
+          </li>
+          <li class="etapa etapa--destino aparece">
+            <span class="etapa__marco" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+            <p class="etapa__quando">Agora · próximo destino</p>
+            <h3>Meu primeiro estágio em desenvolvimento de software</h3>
+            <p>Busco evoluir na prática, entregando projetos completos e publicados.</p>
+            <a class="btn btn--sol" href="#contato">Falar comigo</a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -811,8 +833,7 @@
 
   <nav class="dock" id="dock" aria-label="Seções do portfólio">
     <ul>
-      <li><a href="#sobre" data-sec="sobre" aria-label="Sobre mim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg><span>Sobre</span></a></li>
-      <li><a href="#profissao" data-sec="profissao" aria-label="Profissão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" /><path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /><path d="M12 12l0 .01" /><path d="M3 13a20 20 0 0 0 18 0" /></svg><span>Profissão</span></a></li>
+      <li><a href="#jornada" data-sec="jornada" aria-label="Jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span>Jornada</span></a></li>
       <li><a href="#projetos" data-sec="projetos" aria-label="Projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg><span>Projetos</span></a></li>
       <li><a href="#skills" data-sec="skills" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></svg><span>Skills</span></a></li>
       <li><a href="#gostos" data-sec="gostos" aria-label="Gostos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></svg><span>Gostos</span></a></li>
@@ -859,9 +880,29 @@
         itens.forEach(function (el) { el.classList.add('entrou'); });
       }
 
+      /* ---------- 1.05 Números da Jornada contam ao entrar na tela ---------- */
+      var contas = document.querySelectorAll('.conta');
+      if ('IntersectionObserver' in window && !reduzir && contas.length) {
+        contas.forEach(function (el) { el.textContent = el.dataset.ini; });
+        var obsConta = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            obsConta.unobserve(e.target);
+            var el = e.target, ini = +el.dataset.ini, fim = +el.dataset.fim, t0 = null, dur = 1200;
+            (function passo(t) {                    // anima só enquanto conta; depois para
+              if (t0 === null) t0 = t;
+              var k = Math.min(1, (t - t0) / dur), suave = 1 - Math.pow(1 - k, 3);
+              el.textContent = Math.round(ini + (fim - ini) * suave);
+              if (k < 1) requestAnimationFrame(passo);
+            })(performance.now());
+          });
+        }, { threshold: 0.6 });
+        contas.forEach(function (el) { obsConta.observe(el); });
+      }
+
       /* ---------- 1.1 Capas e cartas na seção Gostos ---------- */
-      /* Um cartao de profissao/projeto recebe o foco ao atravessar o centro da tela. */
-      var focaveis = document.querySelectorAll('.profissao .bloco, .projetos .cartao');
+      /* Uma parada da Jornada ou um cartão de projeto recebe o foco ao atravessar o centro da tela. */
+      var focaveis = document.querySelectorAll('.jornada .etapa, .projetos .cartao');
       if (!reduzir && focaveis.length) {
         var focoAtual = null, focoPendente = false;
         function atualizarFocoRolagem() {

@@ -400,3 +400,43 @@ Resultado: resolveu totalmente. Rótulos com 14 px; o texto já tinha 18 px
 (até 21 px no desktop). Sem rolagem horizontal em 320 e 390 px.
 Aprendizado: definir no prompt inicial um tamanho mínimo de fonte para
 todo o site (inclusive rótulos), e não só para o texto corrido.
+
+---------------------------------------------------------------------
+FICHA 3 - FASE 1, PASSO 3: JORNADA
+---------------------------------------------------------------------
+PROBLEMA:
+Minha história estava espalhada em duas seções ("Sobre mim" e
+"Profissão"), sem uma ordem clara de começo, meio e destino. O
+visitante não via de forma escaneável o caminho colégio e inglês,
+FIAP, ONE e o que eu quero agora.
+
+PROMPT DE CORREÇÃO:
+Passo 2 validado, com um ajuste antes do commit: aumente os rótulos dos marcos ("QUEM SOU" etc.) para 14 px e o texto deles para 16 px ou mais, sem quebrar o layout em 320 e 390 px. Confira com um print em 320, 390 e 1280 px. Depois faça o commit "Passo 2: hero com marcos, selo e currículo" (sem push) e siga para o passo 3, a Jornada.
+
+Na Jornada, conte meu caminho em ordem, de forma curta e escaneável: colégio e inglês (CNA), FIAP, ONE e o que quero agora. Use só os fatos do prompt mestre, sem inventar datas ou números. Mantenha a trilha de pegadas funcionando e passando por baixo do conteúdo.
+
+Inclua 1366×768 nas larguras de teste daqui em diante. Mostre prints antes e depois, rode a regressão, acrescente a ficha 3 ao registro e espere meu "validado". Não faça push.
+
+O QUE FOI FEITO:
+- "Sobre mim" e "Profissão" viraram uma única seção, "Jornada"
+  (#jornada), com título centralizado.
+- Números que contam ao entrar na tela, só com fatos reais:
+  3 projetos publicados, 5 anos de inglês, 2029 previsão de formatura.
+  Sem JavaScript ou com "reduzir movimento", aparecem prontos.
+- Quatro paradas numeradas, em ordem: (1) Colégio Anglo e CNA,
+  (2) FIAP, (3) ONE e (X) o próximo destino, meu primeiro estágio em
+  desenvolvimento de software, com o botão "Falar comigo". No desktop,
+  as paradas alternam de lado, como o caminho em "S" da trilha.
+- A barra da base trocou "Sobre" e "Profissão" por um item "Jornada";
+  os links "Me conhecer" e "role" agora levam a #jornada.
+
+RESULTADO:
+Resolveu (aguardando validação). Regressão da seção 4 sem falhas em
+10 larguras (incluindo 1366x768). A trilha passa por baixo dos cartões
+em todos os pontos medidos.
+
+APRENDIZADO:
+Pedir "só fatos do prompt mestre" evitou inventar textos: cada frase
+da Jornada saiu do currículo. No prompt inicial, eu já definiria a
+lista fixa de larguras de teste (incluindo 1366x768, comum em
+notebooks), em vez de acrescentar no meio do caminho.
