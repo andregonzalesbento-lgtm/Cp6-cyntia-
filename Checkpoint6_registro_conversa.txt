@@ -344,3 +344,59 @@ No prompt inicial, eu pediria desde o começo um teste automático de
 "largura da página = largura da janela" no celular. O problema da barra
 "solta" não estava na barra, e sim em outra seção que alargava a
 página. Pedir medição, e não só olhar o código, encontrou a causa.
+
+---------------------------------------------------------------------
+FICHA 2 - FASE 1, PASSO 2: HERO
+---------------------------------------------------------------------
+PROBLEMA:
+O topo da página não dizia em poucos segundos quem eu sou, onde estou
+e onde quero chegar: havia um parágrafo corrido e uma faixa escura
+com assuntos soltos ("Software, comex, jogos, séries, RPG e Pokémon").
+Não havia selo de disponibilidade nem botão de currículo. No celular,
+sobrava uma faixa de céu vazio de 281 px entre a ficha e o
+"oi, eu sou o" (253 px em 768 px).
+
+PROMPT DE CORREÇÃO:
+Passo 1 validado. Faça o commit "Passo 1: remove Minha mente e FORJA" (sem push) e siga para o passo 2, o Hero.
+
+No Hero, o visitante precisa entender em 5 segundos quem eu sou, onde estou e onde quero chegar, em três marcadores curtos e legíveis: Engenharia de Software na FIAP, 19 anos; Finanças e comércio exterior na ONE; em busca do primeiro estágio em tecnologia. Inclua o selo "Disponível para estágio" e o botão de baixar o currículo (assets/Andre_Gonzales_Bento_Curriculo.pdf).
+
+Mantenha a descida do nome atrás da montanha exatamente como está. Reduza a faixa de céu vazio entre a ficha e o "oi, eu sou o" no celular.
+
+Mostre prints antes e depois em 320, 390, 768, 1280 e 1920 px, rode a regressão da seção 4, acrescente a ficha 2 ao registro e espere meu "validado". Não faça push.
+
+O QUE FOI FEITO:
+- No topo (primeira coisa que se vê): selo "Disponível para estágio"
+  com ponto verde pulsando (parado com "reduzir movimento") e três
+  marcos ligados por um caminho tracejado, com o X no último (Quem sou
+  / Onde estou / Onde quero chegar).
+- Botões: "Baixar currículo (PDF)" (destaque, com download), "Me
+  conhecer" e "Falar comigo", todos com 48 px de altura.
+- Removida a faixa escura com os assuntos soltos.
+- Celular e tablet: cena das montanhas mais baixa, o que reduziu o céu
+  vazio de 281 para 135 px (320 e 390 px) e de 253 para 168 px (768 px).
+- Desktop: a cena sobe sobre o próprio céu para o nome continuar acima
+  da dobra, e o sol deixou de ser cortado reto no topo e não encosta
+  nos botões.
+- A lógica da descida do nome não foi alterada: o fim da descida ficou
+  igual ao de antes nos prints comparados.
+
+RESULTADO:
+Resolveu (aguardando validação). Regressão da seção 4 sem falhas em
+todas as larguras.
+
+APRENDIZADO:
+Pedir "mantenha exatamente como está" ajudou, mas o teste automático
+também precisava saber que o site rola com animação (scroll suave):
+sem isso, a medição da descida do nome saía errada. No prompt inicial,
+eu diria onde cada informação deve aparecer (no topo, sem rolar), e
+não só o texto.
+
+AJUSTE NA VALIDAÇÃO DO PASSO 2:
+Problema: os rótulos dos marcos ("QUEM SOU" etc.) estavam com 13 px.
+Prompt de correção:
+Passo 2 validado, com um ajuste antes do commit: aumente os rótulos dos marcos ("QUEM SOU" etc.) para 14 px e o texto deles para 16 px ou mais, sem quebrar o layout em 320 e 390 px. Confira com um print em 320, 390 e 1280 px.
+Resultado: resolveu totalmente. Rótulos com 14 px; o texto já tinha 18 px
+(até 21 px no desktop). Sem rolagem horizontal em 320 e 390 px.
+Aprendizado: definir no prompt inicial um tamanho mínimo de fonte para
+todo o site (inclusive rótulos), e não só para o texto corrido.
