@@ -440,3 +440,180 @@ Pedir "só fatos do prompt mestre" evitou inventar textos: cada frase
 da Jornada saiu do currículo. No prompt inicial, eu já definiria a
 lista fixa de larguras de teste (incluindo 1366x768, comum em
 notebooks), em vez de acrescentar no meio do caminho.
+
+---------------------------------------------------------------------
+FICHA 4 - FASE 1, PASSO 4: PROJETOS (MUDANÇA DE PLANO)
+---------------------------------------------------------------------
+PROBLEMA:
+Os projetos ficavam no meio da página, misturando projetos no ar com
+projetos parados ou básicos (Pokébox, RADAR, Smart Sense Cam), sem
+destaque para o trabalho mais forte, sem links para o código, sem
+mídia dos sites e sem foto no hero. O número "projetos publicados"
+estava fixo. (Uma primeira versão deste passo foi refeita a partir do
+pedido revisado abaixo.)
+
+PROMPT DE CORREÇÃO:
+Passo 3 validado. Faça o commit "Passo 3: jornada em ordem com números" (sem push).
+
+## Método (mais rápido)
+- Durante o trabalho teste só em 390, 768, 1280 e 1366 px, no modo normal. A bateria completa (10 larguras, reduzir movimento, sem JS e a regressão inteira da seção 4) roda só no fim de cada fase.
+- Guarde só os prints de antes e depois que importam. Junte mudanças pequenas que não mexam em movimento.
+- Suba um servidor local (`npx serve` ou `python -m http.server 5500`), me diga o endereço e como abri-lo no VS Code com "Simple Browser: Show". Deixe ligado.
+
+## Passo 4: Projetos (mudança de plano)
+
+### 4.1 Ordem da página
+Hero, Projetos, Jornada, Experiência (virá no passo 5), Skills, Formação, Gostos, Contato. Projetos sobe para logo depois do hero. Ajuste a barra da base, os links internos (inclusive o "Em paralelo, projetos publicados →" da Jornada) e a trilha. Confirme que a trilha ainda começa com a pá e termina no X.
+
+### 4.2 Foto no hero
+Se existir `assets/foto-andre.jpg` (ou .png), use na ficha do hero: recorte vertical com cantos arredondados, rosto centralizado, WebP leve (até uns 60 KB), `alt="Foto de André Gonzales Bento"`, com `width` e `height` para não saltar o layout. Se o arquivo não existir, pare e me avise, sem inventar imagem.
+
+### 4.3 Projetos em destaque (cartões grandes)
+**SumaUma**
+- Etiqueta: "FIAP · Global Solution (CitizenTech)". Sem tecnologias, sem nomes de pessoas, sem papéis.
+- Texto: "Rede de inteligência comunitária de saúde e prevenção climática, com foco em Manaus e nas queimadas da Amazônia. Um site que reúne informações científicas e dados de ponta."
+- Botões: "Ver site" https://gs-sumauma-taskflow.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/GS_SUMAUMA_TaskFlow
+
+**OceanGuard**
+- Etiqueta: "FIAP · primeira Global Solution · conceito".
+- Texto: "Conceito de monitoramento do mar com dados de satélite, para identificar riscos que afetam a vida local e os pescadores."
+- Só o botão "Ver código" https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026 (não tem site no ar).
+
+### 4.4 Cartões menores
+- **A Escolha Certa**: React, Vite, react-icons, localStorage, fetch API. "Ver site" https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/CP1---2TRI--tv-time-do-andre-kayto-richard
+- **TechStore**: projeto pessoal, sem stack. "Ver site" https://cp5-andre.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/cp5-caio . Leia o site e o repositório e me proponha UMA frase honesta do que ele é. Mostre para eu aprovar antes de colocar na página.
+
+### 4.5 O que sai
+Remova Pokébox, RADAR, Smart Sense Cam, a faixa "Também no mapa" e qualquer menção a projetos parados ou básicos: no HTML, meta description, `og:`, JSON-LD, comentários, textos da Jornada e da dock. Procure por esses nomes com grep e me mostre o resultado limpo. Pokémon em Gostos fica (é gosto, não projeto).
+
+### 4.6 Número "projetos publicados"
+O contador da Jornada passa a ser calculado a partir da lista real de projetos que têm site no ar (hoje: SumaUma, A Escolha Certa, TechStore = 3). Se a lista mudar, o número muda sozinho.
+
+### 4.7 Mídia
+1. Teste cada link (site e código): abre sem login e sem erro 404? Me diga o resultado. Se algum falhar, esconda o botão e avise.
+2. Com Playwright, tire prints dos três sites no ar (desktop 1280 px e celular 390 px) e grave a tela de cada um (15 a 25 s, rolagem lenta, sem mostrar barras de ferramentas da Vercel nem dados pessoais). Converta com `ffmpeg` para MP4 (H.264) e WebM, até 3 MB cada, sem áudio, e crie o quadro de imagem em WebP. Se não houver `ffmpeg`, me avise.
+3. Comportamento do vídeo de gravação: carrega só perto da tela, toca sozinho, mudo e em loop só quando está visível, pausa quando sai da tela, nunca dois ao mesmo tempo. Com "reduzir movimento" ou sem JS mostra só a imagem. `aria-label` descrevendo o conteúdo.
+4. Vídeos do YouTube (SumaUma 9sFEyiV4t1I, OceanGuard rVrxmxncjmQ): por enquanto só um link "Ver apresentação", abrindo em nova aba. Deixe no código um campo `videoArquivo` por projeto vazio: quando eu tiver o arquivo original, ponho em `assets/video/` e peço um trecho de 20 a 30 s com botão de som (mudo por padrão), sem YouTube.
+5. Prints com `alt` descritivo, `width` e `height`, `loading="lazy"`.
+
+### 4.8 Botões
+Todos com pelo menos 44 px de altura, `target="_blank"` com `rel="noopener noreferrer"`, foco visível e rótulo claro ("Ver site do SumaUma", "Ver código do SumaUma" etc.).
+
+## Entrega do passo
+Mostre prints antes e depois (390, 768, 1280 e 1366), rode a regressão rápida, acrescente a FICHA 4 ao Checkpoint6_registro_conversa.txt copiando minhas palavras exatamente (sem telefone e sem links privados) e espere meu "validado". Não faça push.
+
+MENSAGEM COMPLEMENTAR (durante o passo):
+Antes de começar: copie o arquivo Retrato formal com fundo branco.png da minha pasta Downloads (%USERPROFILE%\Downloads) para assets/foto-andre.png dentro do projeto. Não apague o original. Use essa foto no item 4.2 (hero). Converta para WebP leve, até uns 60 KB, e remova os dados escondidos da imagem. Não guarde o PNG original de 1,58 MB no repositório, só o WebP.
+
+O QUE FOI FEITO:
+- Ordem: Hero, Projetos, Jornada, Skills, Gostos, Contato (Experiência
+  e Formação entram nos próximos passos). Barra da base e links
+  ajustados; a trilha começa com a pá (Projetos) e termina no X
+  (Gostos).
+- Foto na ficha do hero: recorte vertical 4:5 com o rosto centralizado,
+  WebP de 22 KB, sem os dados escondidos do PNG (bloco de credenciais
+  de conteúdo removido), com width/height e o alt pedido. O PNG não
+  ficou no repositório; o original continua na pasta Downloads.
+- Destaques: SumaUma (gravação de tela numa moldura de navegador) e
+  OceanGuard (só texto, sem imagem inventada). Cartões menores:
+  A Escolha Certa e TechStore (gravações em moldura de celular).
+  A frase e a etiqueta do TechStore aguardam aprovação.
+- Grep limpo: nenhuma menção a Pokébox, RADAR, Smart Sense Cam,
+  FORJA ou "Também no mapa"; meta description e og:description
+  atualizadas.
+- Contador "projetos publicados" calculado pelos cartões com site no
+  ar: 3.
+- Todos os 9 links testados: abrem sem login e sem 404.
+- scripts/capturar-prints.mjs: prints em 1280 e 390 px, gravações de
+  ~17 s com rolagem lenta (parando antes do rodapé), WebM de até 3 MB
+  sem áudio e quadros em WebP. Depois da instalação do ffmpeg
+  (9.1, full build), também MP4 (H.264): 1,56 / 1,06 / 0,41 MB.
+  O MP4 entra primeiro (menor e compatível com Safari/iPhone) e o WebM
+  fica de reserva; testado no Edge (toca o MP4) e no Chromium (WebM).
+- Gravações: carregam perto da tela, tocam mudas e em loop só com mais
+  de 50% visível, pausam fora da tela, uma por vez; com "reduzir
+  movimento" ou sem JS fica só a imagem. Campo videoArquivo vazio por
+  projeto e links "Ver apresentação" para os vídeos.
+- Botões com 44 px ou mais, nova aba com rel="noopener noreferrer",
+  rótulos como "Ver site do SumaUma (abre em nova aba)".
+
+MENSAGEM COMPLEMENTAR 2 (durante o passo):
+obre o passo 4:
+
+Mostre de novo a frase proposta para o TechStore, baseada no que o site e o repositório realmente têm, para eu aprovar.
+Links com nomes de terceiros: mantenha os botões "Ver código" do A Escolha Certa e do TechStore, e eu aviso meus colegas. Se eu pedir depois, escondo ou troco o link.
+Instale o ffmpeg (por exemplo, winget install Gyan.FFmpeg), confirme que funciona com ffmpeg -version e gere o MP4 e o WebM das gravações de tela.
+Depois mostre o resultado do passo 4 na página local, com prints, e espere meu "validado". Quando eu validar, faça o commit e suba só a preview-v2.
+
+RESULTADO:
+Resolveu em parte (aguardando validação): falta a aprovação da frase
+do TechStore. Os botões "Ver código" com nomes de colegas na URL
+foram mantidos, por decisão do André.
+
+REVISÃO DO PASSO 4 (pedido do André, prevalece sobre o que conflitar):
+Passo 4 REVISADO. Tudo do prompt anterior do passo 4 continua valendo (ordem das seções, links, testes dos links, prints, gravações de tela, ffmpeg, método leve, preview-v2). Estas mudanças PREVALECEM sobre o que conflitar.
+
+## Fotos
+- Copie de Downloads (%USERPROFILE%\Downloads): `foto-descontraida.png` -> assets/foto-descontraida.webp (uso no hero) e `Retrato formal com fundo branco.png` -> assets/foto-formal.webp (uso no Contato). Não apague os originais, não versione os PNGs. WebP leve (até uns 80 KB cada), sem metadados, com width/height. O hero usa a descontraída; a foto formal vai num cartão do Contato ("Vamos conversar").
+
+## Hero (substitui os marcos e o selo do passo 2)
+- Remova o selo "Disponível para estágio", os três marcos (Quem sou / Onde estou / Onde quero chegar) e a ficha de personagem.
+- O começo da página fica só com "oi, eu sou o" + "André Bento" (mantenha a descida do nome atrás da montanha exatamente como está) e a minha foto descontraída num cartão de papel com fita (identidade do site), levemente inclinado, com legenda discreta: "André Bento · Engenharia de Software · FIAP".
+- Um único botão pequeno e discreto "Currículo (PDF)" (assets/Andre_Gonzales_Bento_Curriculo.pdf). Sem "Me conhecer" e sem "Falar comigo" no hero.
+- Atualize os links internos que apontavam para os marcos e a regressão correspondente. Reduza o espaço vazio do hero em 320/390.
+
+## Projetos
+- Só os 4 com link: SumaUma e OceanGuard em destaque grande (com vídeo); A Escolha Certa e TechStore abaixo, com prints passando (apresentação de imagens que troca sozinha a cada ~3,5 s com transição suave, pausa ao passar o mouse ou receber foco, tem setas e pontinhos, e com "reduzir movimento" fica parada). Os prints vêm das capturas do Playwright.
+- OceanGuard (sem site no ar): enquanto eu não tiver o arquivo do vídeo, mostre a miniatura do YouTube (https://i.ytimg.com/vi/rVrxmxncjmQ/hqdefault.jpg) com um botão "Ver apresentação" abrindo o YouTube em nova aba. Deixe pronto o campo `videoArquivo`.
+- RADAR e Pokébox saem como cartões. Entram só numa linha discreta e profissional logo abaixo, tipo "Também no radar: RADAR (estação ambiental com ESP32, FIAP) · Pokébox (fichário digital de cards, em construção)". Sem destaque, sem links.
+- Brilho nos cartões em destaque: borda com brilho suave animado (use `@property` com `conic-gradient`, com fallback estático), que aumenta ao passar o mouse, mais um brilho que segue o cursor (só em dispositivos com hover). Respeite "reduzir movimento".
+
+## X do tesouro (substitui o "clique aqui")
+- Tire o texto "clique aqui". O X fica discreto, com um pulso suave, e tem `aria-label` ("Descobrir o fim do mapa").
+- Ao clicar, o diálogo muda: sem moedas. Título "Você chegou ao fim do mapa", texto curto e caloroso "Que bom que explorou até aqui. Vamos conversar?" e botões: Enviar e-mail (mailto com assunto), LinkedIn, GitHub e Currículo (PDF). Mantenha o foco preso, Esc fecha e o foco volta ao X.
+
+## Entrega
+Método leve (390, 768, 1280 e 1366). Mostre prints antes e depois, acrescente a FICHA 4 ao registro com as minhas palavras exatas, e quando eu validar faça o commit e suba só a `preview-v2`. Não faça push na `main`.
+
+O QUE FOI FEITO NA REVISÃO:
+- Fotos: a descontraída (o arquivo em Downloads se chama
+  "foto-descontraida.png.jpeg") virou assets/foto-descontraida.webp
+  (37 KB, recorte 4:5) e o retrato formal virou assets/foto-formal.webp
+  (22 KB). Sem metadados, com width/height; os originais ficaram em
+  Downloads e nenhum PNG/JPEG entrou no projeto.
+- Hero: saíram o selo, os marcos, a ficha e os botões "Me conhecer" e
+  "Falar comigo". Ficaram "oi, eu sou o" + "André Bento" (descida
+  igual), a foto descontraída num cartão de papel com fita, inclinado,
+  com a legenda pedida, e o botão pequeno "Currículo (PDF)" no topo.
+  Espaço entre a foto e o nome no celular: cerca de 85 px.
+- Projetos: SumaUma (gravação de tela) e OceanGuard (miniatura do
+  YouTube com o botão "Ver apresentação") em destaque, com borda de
+  brilho animada (@property + conic-gradient, estática como reserva) e
+  brilho que segue o cursor só com mouse. A Escolha Certa e TechStore
+  com apresentação de 4 prints cada (troca a cada 3,5 s, pausa com
+  mouse ou foco, setas e pontinhos de 44 px). Linha "Também no radar"
+  com RADAR e Pokébox, sem links. Gravações de A Escolha Certa e
+  TechStore removidas (viraram prints).
+- X do tesouro: sem "clique aqui", pulso discreto, aria-label
+  "Descobrir o fim do mapa". Diálogo novo sem moedas, com Enviar
+  e-mail, LinkedIn, GitHub e Currículo (PDF), foco preso, Esc fecha e
+  o foco volta ao X. Foi mantido um botão "×" para fechar (acessível
+  para quem não usa teclado).
+- Contato: foto formal num cartão de papel com fita.
+
+RESULTADO DA REVISÃO:
+Resolveu totalmente. Validado pelo André, com o "×" mantido no
+diálogo e a frase do TechStore aprovada:
+Etiqueta: "FIAP · avaliação prática"
+Frase: "Avaliação prática da FIAP: em 1h30, assumi a manutenção de uma loja virtual em React já publicada e resolvi pedidos de correção, como o total do carrinho e os produtos esgotados."
+
+APRENDIZADO DA REVISÃO:
+Mudar o hero depois de pronto custou retrabalho (marcos, ficha,
+testes). No prompt inicial, eu já definiria o visual do topo com a
+foto, e não só o texto.
+
+APRENDIZADO:
+Ler o repositório antes de escrever a descrição evitou um erro: o
+TechStore era uma avaliação prática, não um projeto pessoal. No prompt
+inicial, eu já entregaria a foto, os links e as ferramentas (ffmpeg)
+junto com o pedido.

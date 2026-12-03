@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>André Bento · Portfólio</title>
-  <meta name="description" content="André Bento, 19 anos. Estudante de Engenharia de Software na FIAP em busca de estágio em tecnologia. Financeiro de comex na ONE. Projetos, skills e contato.">
+  <meta name="description" content="André Gonzales Bento, 19 anos. Estudante de Engenharia de Software na FIAP em busca do primeiro estágio. Jovem Aprendiz em Finanças na ONE. Projetos publicados, jornada e contato.">
   <meta name="theme-color" content="#DAF1DE">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="André Bento · Portfólio">
-  <meta property="og:description" content="Engenharia de Software na FIAP, financeiro na ONE. Projetos, skills e um pouco do que passa pela minha cabeça.">
+  <meta property="og:description" content="Estudante de Engenharia de Software na FIAP em busca do primeiro estágio. Projetos publicados, jornada e contato.">
   <meta property="og:image" content="https://portifolio-andre-mu.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -141,81 +141,20 @@
     .topo__links a { text-decoration: none; }
     .topo__links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
-    .intro { position: relative; z-index: 3; max-width: 560px; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-bottom: 30px; }
-    .intro__botoes { display: flex; flex-wrap: wrap; gap: 12px; }
-    .intro__botoes .btn { min-height: 48px; display: inline-flex; align-items: center; }
+    .btn--mini { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; font-size: 14px; border-width: 1.5px; align-self: center; }
 
-    /* Selo de disponibilidade com ponto verde pulsando */
-    .selo {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 8px 16px 8px 12px;
-      border: 1.5px solid var(--v5); border-radius: 999px;
-      background: #f5fbf4;
-      font-size: 15px; font-weight: 700; letter-spacing: .02em; color: var(--v7);
+    /* Retrato: foto num cartão de papel levemente inclinado, com fita */
+    .retrato {
+      position: relative; z-index: 4; width: min(58vw, 230px); margin: 4px auto 0;
+      padding: 12px 12px 10px; background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 4px;
+      transform: rotate(-2.5deg); box-shadow: 0 14px 30px rgba(5, 31, 32, .16);
     }
-    .selo__ponto { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #1f9d55; flex: none; }
-    .selo__ponto::after {                       /* o anel que pulsa (só transform e opacity) */
-      content: ''; position: absolute; inset: 0; border-radius: 50%; background: #1f9d55;
-      animation: pulso 1.8s ease-out infinite;
+    .retrato::before {                         /* a fita */
+      content: ''; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; margin-left: -48px;
+      background: rgba(233, 185, 73, .75); transform: rotate(3deg);
     }
-    @keyframes pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(2.8); opacity: 0; } }
-
-    /* Marcos: três paradas ligadas por um caminho tracejado; a última é o X */
-    .marcos { position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
-    .marcos::before {                           /* o caminho entre as paradas */
-      content: ''; position: absolute; left: 7px; top: 12px; bottom: 14px;
-      border-left: 2px dashed #B8821A;
-    }
-    .marcos li {
-      position: relative; padding-left: 34px;
-      font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; line-height: 1.3; color: var(--v8);
-    }
-    .marcos li::before {                        /* a parada */
-      content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--v1); border: 3px solid var(--v5); box-sizing: border-box;
-    }
-    .marcos li:last-child::before {             /* destino: um X dourado */
-      top: 2px; width: 18px; height: 18px; left: -1px; border: 0; border-radius: 0; background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 3 L15 15 M15 3 L3 15' stroke='%23D69E1E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
-    }
-    .marcos__rotulo {
-      display: block; margin-bottom: 2px;
-      font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--v5);
-    }
-
-    /* Ficha de personagem: papel colado com fita */
-    .ficha {
-      position: relative;
-      z-index: 4;
-      width: min(100%, 360px);
-      margin: 0 auto 36px;
-      padding: 30px 26px 26px;
-      background: #f5fbf4;
-      border: 1.5px solid var(--v8);
-      border-radius: 4px;
-      transform: rotate(-1.5deg);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .ficha::before {                           /* a fita */
-      content: '';
-      position: absolute;
-      top: -14px; left: 50%;
-      width: 110px; height: 28px;
-      margin-left: -55px;
-      background: rgba(233, 185, 73, .75);
-      transform: rotate(3deg);
-    }
-    .ficha__titulo { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
-    .ficha__nome { font-weight: 800; font-size: 38px; line-height: 1; letter-spacing: -.03em; }
-    .ficha__classe { font-size: 16px; color: var(--v5); margin-top: 4px; }
-    .ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; padding-top: 14px; border-top: 1.5px dashed var(--v5); font-size: 17px; }
-    .ficha dt { font-weight: 600; color: var(--v5); }
-    .ficha dd { font-weight: 500; }
-    .ficha__attrs { padding-top: 14px; border-top: 1.5px dashed var(--v5); }
-    .ficha__attrs strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); margin-bottom: 4px; }
-    .ficha__attrs span { font-family: var(--f-mao); font-weight: 600; font-size: 26px; line-height: 1.15; }
+    .retrato img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+    .retrato figcaption { margin-top: 8px; font-family: var(--f-mao); font-weight: 600; font-size: 19px; line-height: 1.15; text-align: center; color: var(--v6); }
 
     /* Cena: cordilheira de trás (z1) -> NOME (z2) -> cordilheira da frente (z3) */
     .cena { position: relative; height: clamp(480px, 44vw, 640px); margin-top: clamp(32px, 4vw, 56px); }
@@ -255,20 +194,17 @@
     .role::after { content: ''; width: 1px; height: 50px; background: var(--v1); }
 
     @media (min-width: 960px) {
-      .hero { padding-top: 104px; }
-      .cena { margin-top: clamp(-80px, 17.2vw - 300px, 40px); }   /* sobe sobre o próprio céu vazio (mais em telas menores) para o nome continuar à vista */
-      .ficha { position: absolute; top: 120px; right: var(--gutter); margin: 0; width: 350px; }
+      .hero { padding-top: 96px; }
+      .cena { margin-top: 0; }
+      .retrato { position: absolute; top: 92px; right: var(--gutter); margin: 0; width: clamp(210px, 17vw, 260px); transform: rotate(2.5deg); }
     }
     @media (max-width: 959px) {
       .role { display: none; }
       .cena__nome { bottom: 28%; }
-      .cena { height: clamp(300px, 46vw, 480px); margin-top: 0; }   /* menos céu vazio entre a ficha e o nome */
+      .cena { height: clamp(300px, 46vw, 480px); margin-top: -40px; }   /* o topo da cena é céu vazio: sobe para encostar no retrato */
     }
     @media (max-width: 640px) {
-      .hero { padding-top: 96px; }
-      .topo__links { gap: 4px 16px; font-size: 15px; }
-      .ficha { padding: 24px 20px 20px; gap: 12px; margin-bottom: 8px; }
-      .ficha__nome { font-size: 32px; }
+      .hero { padding-top: 84px; }
     }
 
     /* =========================================================
@@ -308,10 +244,7 @@
     .cab .mao { margin-bottom: .3em; }
 
     /* 6.1 Jornada: números + paradas em ordem, centralizadas sobre a trilha */
-    .jornada {
-      background: linear-gradient(180deg, var(--v1) 0%, #bfe0c8 100%);
-      padding-top: clamp(130px, 14vw, 190px);
-    }
+    .jornada { background: linear-gradient(180deg, #c9e8d0 0%, #b3d8bd 100%); }
     .borda { position: absolute; top: -1px; left: 0; width: 100%; height: clamp(40px, 6vw, 90px); display: block; z-index: 2; }
     .jornada .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(40px, 5vw, 56px); }
     .cab--centro { flex-direction: column; align-items: center; text-align: center; }
@@ -352,25 +285,118 @@
       .etapa:nth-child(even) { align-self: flex-end; }
     }
 
-    /* 6.3 Projetos e 6.4 Skills (continuam o degradê: #bfe0c8 -> #b3d8bd -> #a9d0b5) */
-    .projetos { background: linear-gradient(180deg, #bfe0c8 0%, #b3d8bd 100%); }
-    .skills   { background: linear-gradient(180deg, #b3d8bd 0%, #a9d0b5 100%); }
-    .projetos .wrap, .skills .wrap { display: flex; flex-direction: column; gap: 56px; }
-    .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 24px; align-items: start; }
-    @media (min-width: 1050px) {
-      .grade { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-      .grade .cartao { grid-column: span 2; }
-      .grade .cartao:nth-child(4) { grid-column: 3 / span 2; }  /* 3 em cima + 1 centralizado embaixo */
+    /* 6.0 Projetos (primeira seção depois do hero) e 6.4 Skills */
+    .projetos {
+      background: linear-gradient(180deg, var(--v1) 0%, #c9e8d0 100%);
+      padding-top: clamp(130px, 14vw, 190px);
     }
-    .cartao { padding: clamp(22px, 3vw, 32px); background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 4px; display: flex; flex-direction: column; gap: 12px; }
-    .cartao--escuro { background: var(--v7); color: var(--v1); border-color: var(--v7); }
-    .cartao small { font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
-    .cartao--escuro small { color: var(--sol); }
-    .cartao h3 { font-weight: 800; font-size: clamp(30px, 3.2vw, 44px); line-height: 1; letter-spacing: -.04em; }
-    .cartao p { font-size: 18px; line-height: 1.45; }
+    .skills   { background: linear-gradient(180deg, #b3d8bd 0%, #a9d0b5 100%); }
+    .projetos .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4vw, 44px); }
+    .skills .wrap { display: flex; flex-direction: column; gap: 56px; }
+
+    .projeto {
+      width: min(100%, 1080px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center;
+      padding: clamp(24px, 4vw, 48px); border-radius: 8px; border: 1.5px solid var(--v8); background: #f5fbf4;
+    }
+    .projeto__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+    .projeto__selo { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
+    .projeto h3 { font-weight: 800; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -.04em; }
+    .projeto__texto > p:not(.projeto__selo) { font-size: 18px; line-height: 1.5; max-width: 34em; }
+    .projeto__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 4px; }
+    .projeto__acoes .btn { min-height: 48px; display: inline-flex; align-items: center; gap: 6px; }
+    .projeto__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-weight: 700; text-underline-offset: 4px; }
+    .projeto__acoes [hidden] { display: none; }
+    .destaque { background: var(--v7); color: var(--v1); border-color: var(--v7); }
+    .destaque .projeto__selo { color: var(--sol); }
+    .destaque h3 { font-size: clamp(44px, 6vw, 80px); }
+    .destaque .projeto__texto > p:not(.projeto__selo) { font-size: clamp(18px, 1.5vw, 21px); color: #cfe6d4; }
+    .destaque .btn:not(.btn--sol):not(.btn--cheio) { color: var(--v1); border-color: var(--v1); }
+    .destaque .btn:not(.btn--sol):not(.btn--cheio):hover { background: var(--v1); color: var(--v8); }
+    .destaque--claro { background: #f5fbf4; color: var(--v7); border-color: var(--v8); }
+    .destaque--claro .projeto__selo { color: var(--v5); }
+    .destaque--claro .projeto__texto > p:not(.projeto__selo) { color: var(--v6); }
+    .menores { width: min(100%, 1080px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(20px, 3vw, 28px); align-items: stretch; }
+    .menores .projeto { width: 100%; align-items: start; }
+    @media (min-width: 900px) {
+      .destaque:has(.midia) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); }
+    }
+    @media (min-width: 1100px) {
+      .menores .projeto { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
+      .menores .midia__caixa--celular { width: 150px; border-width: 6px; border-radius: 22px; }
+    }
+
+    /* Mídia: print numa moldura (navegador ou celular); o JS troca pela gravação de tela quando ela chega perto */
+    .midia { margin: 0; justify-self: center; width: 100%; display: flex; justify-content: center; }
+    .midia__caixa { position: relative; background: var(--v8); box-shadow: 0 18px 40px rgba(5, 31, 32, .28); }
+    .midia__tela { position: relative; overflow: hidden; aspect-ratio: var(--ar); background: var(--v8); }
+    .midia__tela img, .midia__tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .midia__tela video { opacity: 0; transition: opacity .4s ease; }
+    .midia__tela video.pronto { opacity: 1; }
+    .midia__caixa--navegador { width: min(100%, 620px); padding-top: 26px; border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(218, 241, 222, .25); }
+    .midia__caixa--navegador::before {          /* barra do navegador com três bolinhas */
+      content: ''; position: absolute; top: 9px; left: 12px; width: 44px; height: 8px;
+      background: radial-gradient(circle at 4px 4px, #e9b949 3.5px, transparent 4px) 0 0 / 16px 8px repeat-x;
+    }
+    .midia__caixa--celular { width: clamp(170px, 18vw, 200px); border: 8px solid var(--v8); border-radius: 28px; overflow: hidden; }
+    .midia { flex-direction: column; align-items: center; }
+    .midia__caixa--video { width: min(100%, 620px); border-radius: 12px; overflow: hidden; }
+    .midia__ver {                               /* botão sobre a miniatura do vídeo */
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: linear-gradient(180deg, rgba(5, 31, 32, .05), rgba(5, 31, 32, .55)); color: #fff;
+      font-weight: 800; font-size: 18px; text-decoration: none; text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
+    }
+    .midia__caixa--video img { object-position: center; }   /* corta as faixas pretas da miniatura 4:3 do YouTube */
+    .midia__rotulo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(5, 31, 32, .88); font-size: 16px; white-space: nowrap; text-shadow: none; }
+    .midia__play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--sol); color: var(--v8); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); transition: transform .25s ease; }
+    .midia__play svg { width: 26px; height: 26px; margin-left: 3px; }
+    .midia__ver:hover .midia__play, .midia__ver:focus-visible .midia__play { transform: scale(1.08); }
+    .midia__ver:focus-visible { outline: 3px solid var(--sol); outline-offset: -3px; }
+
+    /* Apresentação de prints: sem JS mostra só o primeiro; com JS as telas trocam com transição suave */
+    .slides .slide:not(:first-child) { display: none; }
+    .js .slides .slide { display: block; opacity: 0; transition: opacity .7s ease; }
+    .js .slides .slide.ativo { opacity: 1; }
+    .slides__ctrl { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 10px; }
+    .slides__seta, .slides__ponto { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--v7); cursor: pointer; border-radius: 50%; }
+    .slides__seta svg { width: 22px; height: 22px; }
+    .slides__seta:hover { background: rgba(11, 43, 38, .08); }
+    .slides__ponto { width: 44px; }
+    .slides__ponto::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: rgba(11, 43, 38, .28); transition: transform .3s, background .3s; }
+    .slides__ponto[aria-current="true"]::before { background: var(--sol-escuro); transform: scale(1.3); }
+    .slides__seta:focus-visible, .slides__ponto:focus-visible { outline: 3px solid var(--sol-escuro); outline-offset: 0; }
+
+    .tambem {
+      position: relative; z-index: 2; max-width: 46em; padding: 10px 18px; text-align: center;
+      font-size: 16px; line-height: 1.5; color: var(--v6); background: rgba(245, 251, 244, .7); border-radius: 999px;
+    }
+    .tambem strong { font-weight: 700; color: var(--v7); }
+
+    /* Brilho dos destaques: borda com luz que gira (@property) + brilho que segue o cursor */
+    @property --brilho { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+    .destaque { position: relative; }
+    .destaque > * { position: relative; z-index: 1; }
+    .destaque::before {
+      content: ''; position: absolute; inset: -2px; z-index: 2; border-radius: 10px; padding: 2px; pointer-events: none;
+      background: conic-gradient(from var(--brilho), rgba(233, 185, 73, 0) 0deg, rgba(233, 185, 73, .9) 60deg, rgba(218, 241, 222, .7) 100deg, rgba(233, 185, 73, 0) 170deg, rgba(233, 185, 73, 0) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      opacity: .5; transition: opacity .4s ease; animation: brilho-gira 7s linear infinite;
+    }
+    .destaque:hover::before, .destaque:focus-within::before { opacity: 1; }
+    @keyframes brilho-gira { to { --brilho: 360deg; } }
+    .destaque::after {
+      content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 185, 73, .16), transparent 60%);
+    }
+    @media (hover: hover) and (pointer: fine) { .destaque:hover::after { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .destaque::before { animation: none; }
+      .destaque::after { display: none; }
+      .js .slides .slide { transition: none; }
+    }
+
     .chips { display: flex; flex-wrap: wrap; gap: 6px 14px; }
     .chips span { font-family: var(--f-mao); font-weight: 600; font-size: 24px; line-height: 1.1; border-bottom: 2px solid var(--sol-escuro); }
-    .cartao--escuro .chips span { border-color: rgba(233, 185, 73, .8); }
     .chips span { display: inline-flex; align-items: center; gap: .3em; }
     .chips svg { width: .85em; height: .85em; flex: none; }
     .grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 40px; }
@@ -469,7 +495,7 @@
     .cordilheira { display: block; width: 100%; height: clamp(120px, 16vw, 240px); margin-top: -1px; background: var(--v2); }
 
     @media (prefers-reduced-motion: reduce) {
-      .js .etapa.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
+      .js .etapa.aparece:hover, .js .projeto.aparece:hover { transform: none; box-shadow: none; }
     }
 
     /* 6.5 Contato */
@@ -479,6 +505,12 @@
       padding-block: clamp(110px, 12vw, 160px) 40px;
     }
     .contato__corpo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; }
+    .contato__foto {                            /* cartão de papel com fita, como o retrato do topo */
+      position: relative; flex: none; width: clamp(130px, 14vw, 180px); margin: 0; padding: 9px 9px 12px;
+      background: #f5fbf4; border-radius: 4px; transform: rotate(2deg); box-shadow: 0 14px 30px rgba(0, 0, 0, .3);
+    }
+    .contato__foto::before { content: ''; position: absolute; top: -12px; left: 50%; width: 78px; height: 22px; margin-left: -39px; background: rgba(233, 185, 73, .75); transform: rotate(-3deg); }
+    .contato__foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
     .contato__texto { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
     .contato__titulo { font-weight: 800; font-size: clamp(56px, 11vw, 160px); line-height: .86; letter-spacing: -.055em; }
     .contato__email { font-size: 20px; color: #cfe6d4; overflow-wrap: anywhere; }
@@ -497,21 +529,21 @@
     .js .papel--2.entrou { transform: rotate(1.8deg); }
     .js .papel--3.entrou { transform: rotate(1.2deg); }
     .js .papel--4.entrou { transform: rotate(-2deg); }
-    .js .etapa.aparece, .js .cartao.aparece { transition: opacity .7s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
-    .js .etapa.aparece.em-foco, .js .cartao.aparece.em-foco { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
+    .js .etapa.aparece, .js .projeto.aparece { transition: opacity .7s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
+    .js .etapa.aparece.em-foco, .js .projeto.aparece.em-foco { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
     @media (hover: hover) {
-      .js .etapa.aparece:hover, .js .cartao.aparece:hover { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
+      .js .etapa.aparece:hover, .js .projeto.aparece:hover { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .js .aparece { opacity: 1; transition: none; }
       .js .papel--1.aparece, .js .papel--2.aparece, .js .papel--3.aparece, .js .papel--4.aparece { transition: none; }
-      .js .etapa.aparece, .js .cartao.aparece { transition: none; }
-      .js .etapa.aparece.em-foco, .js .cartao.aparece.em-foco { transform: none; box-shadow: none; }
+      .js .etapa.aparece, .js .projeto.aparece { transition: none; }
+      .js .etapa.aparece.em-foco, .js .projeto.aparece.em-foco { transform: none; box-shadow: none; }
     }
     @media (prefers-reduced-motion: reduce) and (hover: hover) {
-      .js .etapa.aparece:hover, .js .cartao.aparece:hover { transform: none; box-shadow: none; }
+      .js .etapa.aparece:hover, .js .projeto.aparece:hover { transform: none; box-shadow: none; }
     }
 
     /* =========================================================
@@ -521,7 +553,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .cab, .zona .numeros, .zona .etapa, .zona .cartao, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
+    .zona .cab, .zona .numeros, .zona .etapa, .zona .projeto, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -546,8 +578,8 @@
 
     .x-tesouro { pointer-events: auto; cursor: pointer; outline: none; }
     .x-tesouro:focus-visible .x-foco { stroke: var(--v8); stroke-width: 3; }
-    .x-onda { animation: pulso 2.2s ease-out infinite; }
-    @keyframes pulso { 0% { r: 16; opacity: .9; } 100% { r: 40; opacity: 0; } }
+    .x-onda { animation: pulso 2.8s ease-out infinite; stroke-width: 1.5; }   /* pulso discreto em volta do X */
+    @keyframes pulso { 0% { r: 14; opacity: .6; } 100% { r: 34; opacity: 0; } }
     .tesouro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: rgba(5, 31, 32, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
     .tesouro[hidden] { display: none; }
     .tesouro__card { max-width: 460px; width: 100%; padding: 34px 28px 28px; text-align: center; background: var(--v1); color: var(--v8); border: 2px solid var(--sol-escuro); border-radius: 8px; box-shadow: 0 0 44px rgba(233, 185, 73, .4); animation: abre .45s cubic-bezier(.2, 1.3, .4, 1); }
@@ -556,10 +588,12 @@
     .tesouro__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     .tbtn { padding: 12px 20px; min-height: 44px; font: 500 16px var(--f-texto); color: var(--v8); background: transparent; border: 1.5px solid var(--v8); border-radius: 5px; text-decoration: none; cursor: pointer; }
     .tbtn--ouro { background: var(--sol); border-color: var(--sol); }
-    .moeda { position: fixed; top: -24px; width: 14px; height: 14px; border-radius: 50%; background: var(--sol); border: 2px solid var(--sol-escuro); z-index: 101; pointer-events: none; animation: cai linear forwards; }
-    @keyframes cai { to { transform: translateY(112vh) rotate(540deg); } }
+    .tesouro__card { position: relative; }
+    .tesouro__fechar { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--v6); font-size: 26px; line-height: 1; cursor: pointer; }
+    .tesouro__fechar:hover { background: rgba(11, 43, 38, .08); }
+    .tesouro__card a:focus-visible, .tesouro__card button:focus-visible { outline: 3px solid var(--v7); outline-offset: 2px; }
     @keyframes abre { from { opacity: 0; transform: scale(.8) translateY(20px); } }
-    @media (prefers-reduced-motion: reduce) { .selo__ponto::after { animation: none; opacity: 0; } .dock { animation: none; } .dock span { transition: none; } .x-onda { animation: none; opacity: .5; } .tesouro__card { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .dock { animation: none; } .dock span { transition: none; } .x-onda { animation: none; opacity: .5; } .tesouro__card { animation: none; } }
   </style>
 </head>
 
@@ -572,42 +606,17 @@
       <nav class="topo" aria-label="Principal">
         <div class="wrap">
           <a class="topo__logo" href="#topo">André Bento</a>
+          <a class="btn btn--mini" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download>Currículo (PDF)</a>
         </div>
       </nav>
 
+      <!-- Foto num cartão de papel com fita (identidade do site) -->
       <div class="wrap">
-        <div class="intro">
-          <p class="selo"><span class="selo__ponto" aria-hidden="true"></span>Disponível para estágio</p>
-          <!-- Três marcos do mapa: quem sou, onde estou e onde quero chegar (o último é o X) -->
-          <ol class="marcos">
-            <li><span class="marcos__rotulo">Quem sou</span> Engenharia de Software na FIAP, 19 anos</li>
-            <li><span class="marcos__rotulo">Onde estou</span> Finanças e comércio exterior na ONE</li>
-            <li><span class="marcos__rotulo">Onde quero chegar</span> Em busca do primeiro estágio em tecnologia</li>
-          </ol>
-          <div class="intro__botoes">
-            <a class="btn btn--cheio" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download>Baixar currículo (PDF)</a>
-            <a class="btn" href="#jornada">Me conhecer</a>
-            <a class="btn" href="#contato">Falar comigo</a>
-          </div>
-        </div>
-
-        <!-- Ficha de personagem -->
-        <aside class="ficha" aria-label="Ficha do personagem">
-          <div class="ficha__titulo">Ficha do personagem · nível 19</div>
-          <div>
-            <div class="ficha__nome">André Bento</div>
-            <div class="ficha__classe">Engenheiro de Software em formação</div>
-          </div>
-          <dl>
-            <dt>Academia</dt><dd>FIAP</dd>
-            <dt>Guilda</dt><dd>ONE, financeiro</dd>
-            <dt>Idioma</dt><dd>Inglês avançado</dd>
-          </dl>
-          <div class="ficha__attrs">
-            <strong>Atributos</strong>
-            <span>simpático, fácil de conversar, pensativo, prestativo</span>
-          </div>
-        </aside>
+        <figure class="retrato">
+          <img src="assets/foto-descontraida.webp" width="520" height="650" decoding="async" fetchpriority="high"
+               alt="Foto de André Gonzales Bento sorrindo, de gorro e jaqueta, com um lago e montanhas nevadas ao fundo">
+          <figcaption>André Bento · Engenharia de Software · FIAP</figcaption>
+        </figure>
       </div>
 
       <!-- Paisagem: cordilheira de trás (z1) -> NOME (z2) -> cordilheira da frente (z3) -->
@@ -643,19 +652,132 @@
           </g>
         </svg>
 
-        <a class="role" href="#jornada">role</a>
+        <a class="role" href="#projetos">role</a>
       </div>
     </header>
 
-    <!-- Zona da trilha: de Sobre mim até Gostos (seções claras) -->
+    <!-- Zona da trilha: de Projetos até Gostos (seções claras) -->
     <div class="zona" id="zona">
 
-    <!-- ============ JORNADA ============ -->
-    <section class="secao jornada parada" id="jornada">
+    <!-- ============ PROJETOS ============ -->
+    <section class="secao projetos parada" id="projetos">
       <svg class="borda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0 H1440 V52 L1330 84 L1190 46 L1060 90 L910 50 L770 88 L630 52 L470 90 L350 44 L190 84 L96 54 L0 80Z" fill="#507D5A"/>
         <path d="M0 0 H1440 V38 L1330 66 L1190 32 L1060 72 L910 34 L770 70 L630 36 L470 72 L350 30 L190 66 L96 40 L0 62Z" fill="#235347"/>
       </svg>
+      <div class="wrap">
+        <div class="cab cab--centro aparece">
+          <h2 class="titulo">Projetos</h2>
+          <span class="mao">o que já saiu do papel</span>
+        </div>
+
+        <!-- Destaques. A gravação de tela e o futuro trecho de vídeo ficam na lista PROJETOS, no começo do JavaScript. -->
+        <article class="projeto destaque aparece" data-slug="sumauma">
+          <div class="projeto__texto">
+            <p class="projeto__selo">FIAP · Global Solution (CitizenTech)</p>
+            <h3>SumaUma</h3>
+            <p>Rede de inteligência comunitária de saúde e prevenção climática, com foco em Manaus e nas queimadas da Amazônia. Um site que reúne informações científicas e dados de ponta.</p>
+            <div class="projeto__acoes">
+              <a class="btn btn--sol" data-tipo="site" href="https://gs-sumauma-taskflow.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do SumaUma (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+              <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_SUMAUMA_TaskFlow" target="_blank" rel="noopener noreferrer" aria-label="Ver código do SumaUma (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+              <a class="projeto__link" data-tipo="apresentacao" href="https://www.youtube.com/watch?v=9sFEyiV4t1I" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação do SumaUma (abre em nova aba)">Ver apresentação <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="midia" data-descricao="Gravação do site do SumaUma rolando devagar: página inicial “Juntos contra as queimadas”, painel de alertas e a seção “Como medimos”.">
+            <div class="midia__caixa midia__caixa--navegador">
+              <div class="midia__tela" style="--ar: 1280 / 800">
+                <img src="assets/projetos/sumauma-desktop.webp" width="1280" height="800" loading="lazy" decoding="async"
+                     alt="Página inicial do site do SumaUma no computador: título “Juntos contra as queimadas”, texto sobre informação e prevenção na Amazônia e botões “Ver o risco na região” e “Avisar sobre fogo”.">
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <article class="projeto destaque destaque--claro aparece" data-slug="oceanguard">
+          <div class="projeto__texto">
+            <p class="projeto__selo">FIAP · primeira Global Solution · conceito</p>
+            <h3>OceanGuard</h3>
+            <p>Conceito de monitoramento do mar com dados de satélite, para identificar riscos que afetam a vida local e os pescadores.</p>
+            <div class="projeto__acoes">
+              <a class="btn btn--cheio" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026" target="_blank" rel="noopener noreferrer" aria-label="Ver código do OceanGuard (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <!-- Enquanto não houver o arquivo do vídeo (videoArquivo), fica a miniatura do YouTube com o link -->
+          <figure class="midia">
+            <div class="midia__caixa midia__caixa--video">
+              <div class="midia__tela" style="--ar: 16 / 9">
+                <img src="https://i.ytimg.com/vi/rVrxmxncjmQ/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async"
+                     alt="Miniatura do vídeo de apresentação do OceanGuard">
+                <a class="midia__ver" data-tipo="apresentacao" href="https://www.youtube.com/watch?v=rVrxmxncjmQ" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação do OceanGuard no YouTube (abre em nova aba)">
+                  <span class="midia__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13 -8z"/></svg></span>
+                  <span class="midia__rotulo">Ver apresentação</span>
+                </a>
+              </div>
+            </div>
+          </figure>
+        </article>
+
+        <div class="menores">
+          <article class="projeto cartao aparece" data-slug="a-escolha-certa">
+            <div class="projeto__texto">
+              <p class="projeto__selo">FIAP · WebDev · em trio</p>
+              <h3>A Escolha Certa</h3>
+              <p>MVP inspirado no TV Time, para organizar séries e filmes assistidos, acompanhar episódios, descobrir onde assistir e registrar opiniões.</p>
+              <div class="chips"><span>React</span><span>Vite</span><span>react-icons</span><span>localStorage</span><span>fetch API</span></div>
+              <div class="projeto__acoes">
+                <a class="btn" data-tipo="site" href="https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do A Escolha Certa (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+                <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/CP1---2TRI--tv-time-do-andre-kayto-richard" target="_blank" rel="noopener noreferrer" aria-label="Ver código do A Escolha Certa (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do A Escolha Certa no celular">
+              <div class="midia__caixa midia__caixa--celular">
+                <div class="midia__tela slides" style="--ar: 390 / 844">
+                  <img class="slide" src="assets/projetos/a-escolha-certa-1.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="Início do A Escolha Certa no celular: carrossel com pôster em destaque, nota e botão “Ver detalhes”.">
+                  <img class="slide" src="assets/projetos/a-escolha-certa-2.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="A Escolha Certa: listas “Recomendados / Mais populares” e “Ação”, com pôsteres de filmes.">
+                  <img class="slide" src="assets/projetos/a-escolha-certa-3.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="A Escolha Certa: mais listas de filmes e a categoria “Comédia”.">
+                  <img class="slide" src="assets/projetos/a-escolha-certa-4.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="A Escolha Certa: categoria “Animes” e o começo de “Próximos lançamentos”.">
+                </div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="projeto cartao aparece" data-slug="techstore">
+            <div class="projeto__texto">
+              <p class="projeto__selo">FIAP · avaliação prática</p>
+              <h3>TechStore</h3>
+              <p>Avaliação prática da FIAP: em 1h30, assumi a manutenção de uma loja virtual em React já publicada e resolvi pedidos de correção, como o total do carrinho e os produtos esgotados.</p>
+              <div class="projeto__acoes">
+                <a class="btn" data-tipo="site" href="https://cp5-andre.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do TechStore (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+                <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/cp5-caio" target="_blank" rel="noopener noreferrer" aria-label="Ver código do TechStore (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+            <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do TechStore no celular">
+              <div class="midia__caixa midia__caixa--celular">
+                <div class="midia__tela slides" style="--ar: 390 / 844">
+                  <img class="slide" src="assets/projetos/techstore-1.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="TechStore no celular: vitrine “Produtos” com filtros por categoria, camiseta e tênis com preços.">
+                  <img class="slide" src="assets/projetos/techstore-2.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="TechStore: fone sem fio e carregador, com preço promocional e selo de frete grátis.">
+                  <img class="slide" src="assets/projetos/techstore-3.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="TechStore: mochila, brinco, óculos e luminária, com notas e preços.">
+                  <img class="slide" src="assets/projetos/techstore-4.webp" width="780" height="1688" loading="lazy" decoding="async"
+                       alt="TechStore: copo térmico, porta-temperos e vaso de planta, no fim da vitrine.">
+                </div>
+              </div>
+            </figure>
+          </article>
+        </div>
+
+        <p class="tambem aparece">Também no radar: <strong>RADAR</strong> (estação ambiental com ESP32, FIAP) · <strong>Pokébox</strong> (fichário digital de cards, em construção)</p>
+      </div>
+    </section>
+
+    <!-- ============ JORNADA ============ -->
+    <section class="secao jornada parada" id="jornada">
       <div class="wrap">
         <div class="cab cab--centro aparece">
           <h2 class="titulo">Jornada</h2>
@@ -664,7 +786,7 @@
 
         <!-- Números reais que contam ao entrar na tela (sem JS, já aparecem prontos) -->
         <dl class="numeros aparece">
-          <div><dt>projetos publicados</dt><dd><span class="sr">3</span><span class="conta" data-fim="3" data-ini="0" aria-hidden="true">3</span></dd></div>
+          <div><dt>projetos publicados</dt><dd><span class="sr" data-calc="projetos">3</span><span class="conta" data-calc="projetos" data-fim="3" data-ini="0" aria-hidden="true">3</span></dd></div>
           <div><dt>anos de inglês</dt><dd><span class="sr">5</span><span class="conta" data-fim="5" data-ini="0" aria-hidden="true">5</span></dd></div>
           <div><dt>previsão de formatura</dt><dd><span class="sr">2029</span><span class="conta" data-fim="2029" data-ini="2026" aria-hidden="true">2029</span></dd></div>
         </dl>
@@ -688,7 +810,7 @@
             <p class="etapa__quando">2026 até hoje · trabalho</p>
             <h3>Ocean Network Express (ONE)</h3>
             <p>Jovem Aprendiz em Finanças (Contas a Receber): baixas de D&amp;D, B/L, frete e SWIFT em comércio exterior, com prazos e rigor em processos financeiros.</p>
-            <a class="etapa__link" href="#projetos">Em paralelo, projetos publicados <span aria-hidden="true">→</span></a>
+            <a class="etapa__link" href="#projetos">Ver os projetos publicados <span aria-hidden="true">↑</span></a>
           </li>
           <li class="etapa etapa--destino aparece">
             <span class="etapa__marco" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span>
@@ -698,42 +820,6 @@
             <a class="btn btn--sol" href="#contato">Falar comigo</a>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <!-- ============ PROJETOS ============ -->
-    <section class="secao projetos parada" id="projetos">
-      <div class="wrap">
-        <div class="cab aparece">
-          <h2 class="titulo">Projetos</h2>
-          <span class="mao">o que já saiu do papel</span>
-        </div>
-        <div class="grade">
-          <article class="cartao cartao--escuro aparece">
-            <small>FIAP · WebDev · em trio</small>
-            <h3>A Escolha Certa</h3>
-            <p>MVP em React inspirado no TV Time: organizar o que já assisti, acompanhar séries e episódios, descobrir onde assistir e registrar opiniões.</p>
-            <div class="chips"><span>React</span><span>Vite</span><span>react-icons</span><span>localStorage</span></div>
-          </article>
-          <article class="cartao aparece">
-            <small>FIAP · ESP32</small>
-            <h3>RADAR</h3>
-            <p>Estação de monitoramento ambiental com ESP32, simulada no Wokwi. Mede temperatura, umidade, luminosidade e distância e envia os dados ao ThingSpeak.</p>
-            <div class="chips"><span>ESP32</span><span>DHT22</span><span>LDR</span><span>HC-SR04</span><span>ThingSpeak</span></div>
-          </article>
-          <article class="cartao aparece">
-            <small>FIAP · Challenge JOVI · em grupo</small>
-            <h3>Smart Sense Cam</h3>
-            <p>Conceito de app de câmera com IA para a JOVI, desenvolvido com o grupo TaskFlow. Fiz o protótipo e a apresentação animada.</p>
-            <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          </article>
-          <article class="cartao aparece">
-            <small>Pessoal · em andamento</small>
-            <h3>Pokébox</h3>
-            <p>Fichário digital da minha coleção de cards Pokémon TCG: o que já tenho, o que falta e quanto vale.</p>
-            <div class="chips"><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -810,14 +896,17 @@
     <section class="contato escuro" id="contato">
       <div class="wrap">
         <div class="contato__corpo aparece">
+          <figure class="contato__foto">
+            <img src="assets/foto-formal.webp" width="480" height="600" loading="lazy" decoding="async" alt="Foto de André Gonzales Bento">
+          </figure>
           <div class="contato__texto">
             <h2 class="contato__titulo">Vamos conversar?</h2>
             <span class="contato__email" id="email">andregonzales.bento@gmail.com</span>
           </div>
           <div class="contato__botoes">
             <a class="btn" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a>
-            <a class="btn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener">GitHub</a>
-            <a class="btn btn--sol" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--sol" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
         <footer class="rodape">
@@ -833,22 +922,24 @@
 
   <nav class="dock" id="dock" aria-label="Seções do portfólio">
     <ul>
-      <li><a href="#jornada" data-sec="jornada" aria-label="Jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span>Jornada</span></a></li>
       <li><a href="#projetos" data-sec="projetos" aria-label="Projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg><span>Projetos</span></a></li>
+      <li><a href="#jornada" data-sec="jornada" aria-label="Jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span>Jornada</span></a></li>
       <li><a href="#skills" data-sec="skills" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></svg><span>Skills</span></a></li>
       <li><a href="#gostos" data-sec="gostos" aria-label="Gostos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></svg><span>Gostos</span></a></li>
       <li><a href="#contato" data-sec="contato" aria-label="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg><span>Contato</span></a></li>
     </ul>
   </nav>
 
-  <div class="tesouro" id="tesouro" role="dialog" aria-modal="true" aria-labelledby="tesouro-titulo" hidden>
+  <div class="tesouro" id="tesouro" role="dialog" aria-modal="true" aria-labelledby="tesouro-titulo" aria-describedby="tesouro-texto" hidden>
     <div class="tesouro__card">
-      <h2 id="tesouro-titulo">Você achou o tesouro!</h2>
-      <p>Chegou ao fim do mapa. O tesouro aqui sou eu: estudante de Engenharia de Software em busca da primeira oportunidade de estágio em tecnologia. Vamos conversar?</p>
+      <button class="tesouro__fechar" type="button" data-fechar aria-label="Fechar"><span aria-hidden="true" data-fechar>×</span></button>
+      <h2 id="tesouro-titulo">Você chegou ao fim do mapa</h2>
+      <p id="tesouro-texto">Que bom que explorou até aqui. Vamos conversar?</p>
       <div class="tesouro__acoes">
         <a class="tbtn tbtn--ouro" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a>
-        <a class="tbtn" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener">LinkedIn</a>
-        <button class="tbtn" type="button" data-fechar>Fechar</button>
+        <a class="tbtn" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)">LinkedIn</a>
+        <a class="tbtn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)">GitHub</a>
+        <a class="tbtn" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download>Currículo (PDF)</a>
       </div>
     </div>
   </div>
@@ -859,6 +950,120 @@
        ========================================================= */
     (function () {
       var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- 0. Dados dos projetos (EDITE AQUI) ----------
+         gravacao: gravação de tela do site (WebM, e MP4 quando houver), tocada sem som
+         videoArquivo: trecho de 20 a 30 s do vídeo original (em assets/video/), com botão de som; vazio por enquanto */
+      var PROJETOS = {
+        'sumauma':         { gravacao: { webm: 'assets/projetos/sumauma-gravacao.webm', mp4: 'assets/projetos/sumauma-gravacao.mp4' }, videoArquivo: '' },
+        'oceanguard':      { gravacao: null, videoArquivo: '' },   // por enquanto: miniatura do YouTube + link
+        'a-escolha-certa': { gravacao: null, videoArquivo: '' },   // apresentação de prints (assets/projetos/a-escolha-certa-1..4.webp)
+        'techstore':       { gravacao: null, videoArquivo: '' }
+      };
+      var cartoesProjeto = document.querySelectorAll('.projetos .projeto');
+
+      /* "projetos publicados" na Jornada = projetos com botão "Ver site" ativo (site no ar) */
+      var publicados = Array.prototype.filter.call(cartoesProjeto, function (c) {
+        var a = c.querySelector('a[data-tipo="site"]'); return a && !a.hidden && a.getAttribute('href');
+      }).length;
+      document.querySelectorAll('[data-calc="projetos"]').forEach(function (el) {
+        el.textContent = publicados;
+        if (el.dataset.fim) el.dataset.fim = publicados;
+      });
+
+      /* ---------- 0.1 Gravações de tela nos cartões ----------
+         Carrega só perto da tela; toca mudo e em loop só com mais de 50% visível; pausa fora da tela;
+         nunca duas ao mesmo tempo. Com "reduzir movimento" (ou sem JS) fica só a imagem. */
+      var gravacoes = [];
+      function escolherGravacao() {
+        var melhor = null;
+        gravacoes.forEach(function (g) { if (g.video && g.visivel > 0.5 && (!melhor || g.visivel > melhor.visivel)) melhor = g; });
+        gravacoes.forEach(function (g) {
+          if (!g.video) return;
+          if (g === melhor) { var pr = g.video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          else g.video.pause();
+        });
+      }
+      if (!reduzir && 'IntersectionObserver' in window) {
+        cartoesProjeto.forEach(function (c) {
+          var d = PROJETOS[c.dataset.slug], fig = c.querySelector('.midia');
+          if (!d || !d.gravacao || !fig) return;
+          var tela = fig.querySelector('.midia__tela'), img = tela.querySelector('img');
+          var g = { video: null, visivel: 0 };
+          gravacoes.push(g);
+          var perto = new IntersectionObserver(function (es) {
+            if (!es[0].isIntersecting) return;
+            perto.disconnect();
+            var v = document.createElement('video');
+            v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+            v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', fig.dataset.descricao);
+            v.poster = img.currentSrc || img.src;
+            /* MP4 primeiro: é o menor arquivo e toca também no Safari/iPhone; WebM fica de reserva */
+            if (d.gravacao.mp4) v.insertAdjacentHTML('beforeend', '<source src="' + d.gravacao.mp4 + '" type="video/mp4">');
+            if (d.gravacao.webm) v.insertAdjacentHTML('beforeend', '<source src="' + d.gravacao.webm + '" type="video/webm">');
+            v.addEventListener('playing', function () { v.classList.add('pronto'); img.setAttribute('aria-hidden', 'true'); }, { once: true });
+            tela.appendChild(v);
+            g.video = v; escolherGravacao();
+          }, { rootMargin: '300px 0px' });
+          perto.observe(fig);
+          new IntersectionObserver(function (es) {
+            g.visivel = es[0].isIntersecting ? es[0].intersectionRatio : 0; escolherGravacao();
+          }, { threshold: [0, 0.25, 0.5, 0.51, 0.75, 1] }).observe(tela);
+        });
+      }
+
+      /* ---------- 0.2 Apresentação de prints nos cartões menores ----------
+         Troca a cada 3,5 s com transição suave, só quando está na tela; pausa com o mouse em cima ou com foco;
+         setas e pontinhos. Com "reduzir movimento" não troca sozinha (as setas continuam funcionando). */
+      var SETA = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+      document.querySelectorAll('[data-slides]').forEach(function (fig) {
+        var imgs = fig.querySelectorAll('.slide'), n = imgs.length, atual = 0, timer = null, visivel = false, pausado = false;
+        if (n < 2) return;
+        var nome = fig.getAttribute('aria-label');
+        var ctrl = document.createElement('div'); ctrl.className = 'slides__ctrl';
+        ctrl.innerHTML = '<button class="slides__seta" type="button" aria-label="Tela anterior">' + SETA('M15 6l-6 6l6 6') + '</button>';
+        for (var i = 0; i < n; i++) ctrl.innerHTML += '<button class="slides__ponto" type="button" aria-label="Mostrar a tela ' + (i + 1) + ' de ' + n + '"></button>';
+        ctrl.innerHTML += '<button class="slides__seta" type="button" aria-label="Próxima tela">' + SETA('M9 6l6 6l-6 6') + '</button>';
+        fig.appendChild(ctrl);
+        var pontos = ctrl.querySelectorAll('.slides__ponto'), setas = ctrl.querySelectorAll('.slides__seta');
+        function mostrar(k) {
+          atual = (k + n) % n;
+          imgs.forEach(function (im, j) { im.classList.toggle('ativo', j === atual); if (j === atual) im.removeAttribute('aria-hidden'); else im.setAttribute('aria-hidden', 'true'); });
+          pontos.forEach(function (pt, j) { pt.setAttribute('aria-current', j === atual ? 'true' : 'false'); });
+        }
+        function parar() { clearInterval(timer); timer = null; }
+        function talvezTocar() {
+          parar();
+          if (!reduzir && visivel && !pausado) timer = setInterval(function () { mostrar(atual + 1); }, 3500);
+        }
+        setas[0].addEventListener('click', function () { mostrar(atual - 1); talvezTocar(); });
+        setas[1].addEventListener('click', function () { mostrar(atual + 1); talvezTocar(); });
+        pontos.forEach(function (pt, j) { pt.addEventListener('click', function () { mostrar(j); talvezTocar(); }); });
+        fig.addEventListener('mouseenter', function () { pausado = true; parar(); });
+        fig.addEventListener('mouseleave', function () { pausado = fig.contains(document.activeElement); talvezTocar(); });
+        fig.addEventListener('focusin', function () { pausado = true; parar(); });
+        fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) { pausado = fig.matches(':hover'); talvezTocar(); } });
+        imgs.forEach(function (im, j) { if (j > 0) im.loading = 'eager'; });   // as próximas telas já ficam prontas
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { visivel = es[0].isIntersecting && es[0].intersectionRatio > 0.5; talvezTocar(); }, { threshold: [0, 0.5, 0.51, 1] }).observe(fig);
+        }
+        mostrar(0);
+      });
+
+      /* ---------- 0.3 Brilho que segue o cursor nos destaques (só mouse/caneta) ---------- */
+      if (!reduzir && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        document.querySelectorAll('.destaque').forEach(function (c) {
+          var pend = false, ex = 0, ey = 0;
+          c.addEventListener('pointermove', function (e) {
+            ex = e.clientX; ey = e.clientY;
+            if (pend) return; pend = true;
+            requestAnimationFrame(function () {
+              var r = c.getBoundingClientRect();
+              c.style.setProperty('--mx', (ex - r.left) + 'px'); c.style.setProperty('--my', (ey - r.top) + 'px'); pend = false;
+            });
+          });
+        });
+      }
 
       /* ---------- 1. Entrada suave ao rolar ---------- */
       var itens = document.querySelectorAll('.aparece');
@@ -902,7 +1107,7 @@
 
       /* ---------- 1.1 Capas e cartas na seção Gostos ---------- */
       /* Uma parada da Jornada ou um cartão de projeto recebe o foco ao atravessar o centro da tela. */
-      var focaveis = document.querySelectorAll('.jornada .etapa, .projetos .cartao');
+      var focaveis = document.querySelectorAll('.jornada .etapa, .projetos .projeto');
       if (!reduzir && focaveis.length) {
         var focoAtual = null, focoPendente = false;
         function atualizarFocoRolagem() {
@@ -1051,11 +1256,11 @@
         t.appendChild(pa);
         var xg = document.createElementNS(NS, 'g');   // X no fim = botão secreto do tesouro
         xg.setAttribute('class', 'x-tesouro'); xg.setAttribute('tabindex', '0'); xg.setAttribute('role', 'button');
-        xg.setAttribute('aria-label', 'Abrir o tesouro');
+        xg.setAttribute('aria-label', 'Descobrir o fim do mapa');
         var cx = W / 2;
         xg.innerHTML = '<circle class="x-onda" cx="' + cx + '" cy="' + y1 + '" fill="none" stroke="#D69E1E" stroke-width="2"/><circle class="x-foco" cx="' + cx + '" cy="' + y1 + '" r="30" fill="rgba(0,0,0,0)" stroke="none"/>'
           + '<path d="M' + (cx - 14) + ' ' + (y1 - 14) + 'L' + (cx + 14) + ' ' + (y1 + 14) + 'M' + (cx + 14) + ' ' + (y1 - 14) + 'L' + (cx - 14) + ' ' + (y1 + 14) + '" stroke="#D69E1E" stroke-width="6" stroke-linecap="round" fill="none"/>'
-          + '<text x="' + (cx + 34) + '" y="' + (y1 + 6) + '" font-family="Caveat, cursive" font-weight="600" font-size="24" fill="' + OURO + '">clique aqui</text>';
+          + '';
         xg.addEventListener('click', function () { abrirTesouro(); });
         xg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirTesouro(); } });
         t.appendChild(xg);
@@ -1082,20 +1287,11 @@
         if (window.scrollY < 200) linksDock.forEach(function (a) { a.removeAttribute('aria-current'); });
       }, { passive: true });
 
-      /* ---------- 6. Surpresa: o tesouro no X do mapa ---------- */
+      /* ---------- 6. O fim do mapa: diálogo ao clicar no X ---------- */
       var tesouro = document.getElementById('tesouro'), focoAntes = null;
       function abrirTesouro() {
         focoAntes = document.activeElement; tesouro.hidden = false;
         tesouro.querySelector('.tbtn--ouro').focus();
-        if (reduzir) return;
-        for (var i = 0; i < 28; i++) {   // chuva de moedas
-          var m = document.createElement('span'); m.className = 'moeda';
-          m.style.left = (Math.random() * 100) + 'vw';
-          m.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
-          m.style.animationDelay = (Math.random() * 0.5) + 's';
-          document.body.appendChild(m);
-          setTimeout(function (el) { return function () { el.remove(); }; }(m), 4300);
-        }
       }
       function fecharTesouro() { tesouro.hidden = true; if (focoAntes) focoAntes.focus(); }
       tesouro.addEventListener('click', function (e) { if (e.target === tesouro || e.target.hasAttribute('data-fechar')) fecharTesouro(); });
