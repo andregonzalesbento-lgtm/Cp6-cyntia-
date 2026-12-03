@@ -371,8 +371,24 @@
     /* 6.0 Projetos (primeira seção depois do hero) e 6.4 Skills */
     .projetos {
       background: linear-gradient(180deg, var(--v1) 0%, #c9e8d0 100%);
-      padding-top: clamp(130px, 14vw, 190px);
+      padding-top: clamp(64px, 8vw, 110px);     /* o topo com a borda agora é o "Quem sou eu" */
     }
+    /* Quem sou eu: um cartão de papel com fita, entre o hero e os Projetos.
+       .apresentacao (de fora) = entrada ao rolar; .apresentacao__papel (de dentro) = leve inclinação */
+    .quem-sou { background: var(--v1); padding-top: clamp(120px, 13vw, 180px); padding-bottom: 0; }
+    @media (min-width: 700px) { .quem-sou { padding-top: clamp(176px, 13vw, 184px); } }   /* espaço para a pá (início da trilha) aparecer acima da fita */
+    .apresentacao { width: fit-content; max-width: 100%; margin-inline: auto; }
+    .apresentacao__papel {
+      position: relative; padding: calc(var(--pad-conteiner) + 8px) var(--pad-conteiner) var(--pad-conteiner);
+      background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 4px;
+      box-shadow: 0 16px 34px rgba(5, 31, 32, .14); transform: rotate(-.6deg);
+    }
+    .apresentacao__papel::before {              /* a fita dourada, como nos cartões dos Projetos */
+      content: ''; position: absolute; top: -14px; left: 50%; width: 112px; height: 28px; margin-left: -56px;
+      background: rgba(233, 185, 73, .75); transform: rotate(-2deg);
+    }
+    .apresentacao__titulo { margin-bottom: 10px; font-family: var(--f-mao); font-weight: 700; font-size: clamp(32px, 3.4vw, 40px); line-height: 1; text-align: center; color: var(--v7); }
+    .apresentacao__papel p { max-width: 62ch; font-size: 18px; line-height: 1.6; color: var(--v6); }
     .skills   { background: linear-gradient(180deg, #b3d8bd 0%, #a9d0b5 100%); }
     .projetos .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4vw, 44px); }
     .skills .wrap { display: flex; flex-direction: column; gap: 56px; }
@@ -765,7 +781,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
+    .zona .apresentacao, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -1000,15 +1016,27 @@
       </div>
     </header>
 
-    <!-- Zona da trilha: de Projetos até Gostos (seções claras) -->
+    <!-- Zona da trilha: de "Quem sou eu" até Gostos (seções claras) -->
     <div class="zona" id="zona">
 
-    <!-- ============ PROJETOS ============ -->
-    <section class="secao projetos parada" id="projetos">
+    <!-- ============ QUEM SOU EU ============ -->
+    <section class="secao quem-sou" id="quem-sou" aria-labelledby="quem-sou-titulo">
       <svg class="borda" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 0 H1440 V52 L1330 84 L1190 46 L1060 90 L910 50 L770 88 L630 52 L470 90 L350 44 L190 84 L96 54 L0 80Z" fill="#507D5A"/>
         <path d="M0 0 H1440 V38 L1330 66 L1190 32 L1060 72 L910 34 L770 70 L630 36 L470 72 L350 30 L190 66 L96 40 L0 62Z" fill="#235347"/>
       </svg>
+      <div class="wrap">
+        <div class="apresentacao aparece">
+          <article class="apresentacao__papel">
+            <h2 class="apresentacao__titulo" id="quem-sou-titulo">Quem sou eu</h2>
+            <p>Tenho 19 anos, moro em São Paulo e estou indo para o 3º semestre de Engenharia de Software na FIAP. De dia, trabalho como jovem aprendiz de Finanças na ONE, onde cuido de contas a receber e já uso Excel e Python para automatizar o que é repetitivo. Além do trabalho e da faculdade, construo projetos como o SumaUma, que foi meu destaque na Global Solution. Agora procuro meu primeiro estágio em tecnologia, para juntar o que aprendi nos dois mundos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="secao projetos parada" id="projetos">
       <div class="wrap">
         <div class="cab cab--centro aparece">
           <h2 class="titulo"><span class="titulo__mascara"><span class="titulo__texto">Projetos</span><svg class="titulo__crista" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V9l18-5 14 6 20-8 16 7 18-5 14 6 22-9 16 8 18-6 14 5 20-7 16 6 16-4 18 6V14Z"/></svg></span></h2>
@@ -1940,12 +1968,14 @@
         t.setAttribute('class', 'trilha'); t.setAttribute('viewBox', '0 0 ' + W + ' ' + H); t.setAttribute('role', 'presentation');   // só o desenho fica escondido; o X continua acessível
         var movel = W < 700, y0 = 150, y1 = H - 44, n = Math.max(3, Math.round((y1 - y0) / 460));
         var sx = movel ? W - 6 : W / 2;               // no celular: pela margem direita, sem cruzar títulos nem cartões
-        var d = 'M' + sx + ' ' + y0, ax = sx, ay = y0;
+        var d = 'M' + sx + ' ' + y0, ax = sx, ay = y0, trechos = [];   // trechos: cada pedaço do caminho, para medir as pegadas
         if (movel) {
-          d += ' L' + sx + ' ' + (y1 - 34) + ' C' + sx + ' ' + (y1 - 4) + ' ' + (W / 2 + 40) + ' ' + y1 + ' ' + (W / 2) + ' ' + y1;   // a curva até o X fica abaixo dos últimos cartões
+          var reta = ' L' + sx + ' ' + (y1 - 34), curva = ' C' + sx + ' ' + (y1 - 4) + ' ' + (W / 2 + 40) + ' ' + y1 + ' ' + (W / 2) + ' ' + y1;   // a curva até o X fica abaixo dos últimos cartões
+          d += reta + curva; trechos.push('M' + sx + ' ' + y0 + reta, 'M' + sx + ' ' + (y1 - 34) + curva);
         } else for (var k = 1; k <= n; k++) {        // curvas em "S": o caminho vai de um lado ao outro da página
           var bx = (k === n) ? W / 2 : (k % 2 ? W * 0.17 : W * 0.83), by = y0 + (y1 - y0) * k / n, my = (ay + by) / 2;
-          d += ' C' + ax + ' ' + my + ' ' + bx + ' ' + my + ' ' + bx + ' ' + by; ax = bx; ay = by;
+          var c = ' C' + ax + ' ' + my + ' ' + bx + ' ' + my + ' ' + bx + ' ' + by;
+          d += c; trechos.push('M' + ax + ' ' + ay + c); ax = bx; ay = by;
         }
         var linha = document.createElementNS(NS, 'path');
         linha.setAttribute('aria-hidden', 'true'); linha.setAttribute('d', d); linha.setAttribute('fill', 'none'); linha.setAttribute('stroke', OURO);
@@ -1958,16 +1988,21 @@
           t.appendChild(defs); desenho.setAttribute('mask', 'url(#trilha-revela)');
         }
         t.appendChild(desenho); desenho.appendChild(linha);
-        var L = linha.getTotalLength(), lado = 1;
-        for (var len = 75; len < L - 70; len += (movel ? 170 : 72)) {  // pegadas, uma de cada lado do caminho
-          var a = linha.getPointAtLength(len), b = linha.getPointAtLength(len + 3);
-          var ang = Math.atan2(b.y - a.y, b.x - a.x), dx = -Math.sin(ang) * (movel ? 4 : 8) * lado, dy = Math.cos(ang) * (movel ? 4 : 8) * lado;
-          var g = document.createElementNS(NS, 'g'); g.setAttribute('aria-hidden', 'true'); lado = -lado;
-          g.setAttribute('transform', 'translate(' + (a.x + dx) + ' ' + (a.y + dy) + ') rotate(' + (ang * 180 / Math.PI) + ')');
-          g.setAttribute('fill', OURO); g.setAttribute('opacity', movel ? '.4' : '.85'); if (movel) g.setAttribute('transform', g.getAttribute('transform') + ' scale(.8)');
-          g.innerHTML = '<ellipse cx="2" rx="5" ry="3.2"/><ellipse cx="-6" rx="2.6" ry="2.4"/><circle cx="8.5" cy="-2.2" r="1.2"/><circle cx="9.3" r="1.2"/><circle cx="8.5" cy="2.2" r="1.2"/>';
-          desenho.appendChild(g);
+        /* Mede cada trecho separado: achar um ponto num trecho curto é muito mais barato do que no caminho inteiro */
+        var partes = trechos.map(function (td) { var e = document.createElementNS(NS, 'path'); e.setAttribute('d', td); t.appendChild(e); return { e: e, L: e.getTotalLength() }; });
+        function ponto(l) {
+          for (var i = 0; i < partes.length; i++) { if (l <= partes[i].L || i === partes.length - 1) return partes[i].e.getPointAtLength(Math.min(l, partes[i].L)); l -= partes[i].L; }
         }
+        var L = partes.reduce(function (s, p) { return s + p.L; }, 0), lado = 1, pegadas = '';
+        var PEGADA = '<ellipse cx="2" rx="5" ry="3.2"/><ellipse cx="-6" rx="2.6" ry="2.4"/><circle cx="8.5" cy="-2.2" r="1.2"/><circle cx="9.3" r="1.2"/><circle cx="8.5" cy="2.2" r="1.2"/>';
+        for (var len = 75; len < L - 70; len += (movel ? 170 : 72)) {  // pegadas, uma de cada lado do caminho
+          var a = ponto(len), b = ponto(len + 3);
+          var ang = Math.atan2(b.y - a.y, b.x - a.x), dx = -Math.sin(ang) * (movel ? 4 : 8) * lado, dy = Math.cos(ang) * (movel ? 4 : 8) * lado;
+          lado = -lado;
+          pegadas += '<g aria-hidden="true" fill="' + OURO + '" opacity="' + (movel ? '.4' : '.85') + '" transform="translate(' + (a.x + dx) + ' ' + (a.y + dy) + ') rotate(' + (ang * 180 / Math.PI) + ')' + (movel ? ' scale(.8)' : '') + '">' + PEGADA + '</g>';
+        }
+        desenho.insertAdjacentHTML('beforeend', pegadas);   // todas as pegadas de uma vez (bem mais leve que uma por uma)
+        partes.forEach(function (p) { p.e.remove(); });
         var pa = document.createElementNS(NS, 'g'); pa.setAttribute('aria-hidden', 'true');   // pá cravada no começo
         pa.setAttribute('transform', 'translate(' + (movel ? sx - 30 : sx - 18) + ' ' + (y0 - 46) + ') rotate(-14 18 46)');
         pa.innerHTML = '<g fill="none" stroke="' + OURO + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2H26M18 2V26"/><path d="M9 26H27L24 44Q18 48 12 44Z" fill="#E9B949" stroke-width="2.5"/></g>';
