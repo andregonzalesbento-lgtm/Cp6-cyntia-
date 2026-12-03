@@ -91,7 +91,7 @@
     /* O excesso lateral (capas, painéis) é cortado aqui dentro, e não na janela: assim a página nunca desliza para o lado */
     main { overflow-x: clip; }
     /* Seções abaixo do hero só são desenhadas quando chegam perto da tela (acelera a primeira pintura no celular) */
-    .secao, .contato { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
+    .contato { content-visibility: auto; contain-intrinsic-size: auto 1200px; }   /* só fora da área da trilha: nas seções claras isso isolaria as camadas e a trilha passaria por cima */
     h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
     ul { list-style: none; }
     a { color: inherit; }
@@ -765,7 +765,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel { position: relative; z-index: 2; }
+    .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -861,6 +861,40 @@
       .dock__indicador { transition: none; }
       .btn { transform: none; transition: none; }
     }
+
+    /* ---------- Ritmo das seções Experiência, Skills e Formação ----------
+       Um único espaçamento entre cartões (--espaco-cartao), um único preenchimento por tipo de contêiner. */
+    :root { --espaco-cartao: 20px; --espaco-caixinha: 10px; --pad-conteiner: clamp(18px, 2.4vw, 26px); }
+    .experiencia .wrap, .skills .wrap, .formacao .wrap { gap: 48px; }
+    .skcards { gap: var(--espaco-cartao); }
+    .skcard { padding: var(--pad-conteiner); }
+    .skcards--exp, .skcards--formacao { grid-template-columns: minmax(0, 1fr); }
+    .skcard--largo { grid-column: 1 / -1; }
+
+    /* Experiência: 3 x 2 (dia a dia) e 4 em fileira (pontos fortes), todos com a mesma altura */
+    .skgrade--dia, .skgrade--fortes { gap: var(--espaco-cartao); grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .skgrade--dia, .skgrade--fortes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .skgrade--dia { grid-template-columns: repeat(3, minmax(0, 1fr)); } .skgrade--fortes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .skill--frase { padding: 18px; }
+
+    /* Skills: 6 cartões, 3 por fileira (2 no tablet, 1 no celular), mesma altura por fileira;
+       quadradinhos iguais, 3 por linha, com 104 px de altura (crescem só se o nome precisar); o conteúdo fica centralizado na altura do cartão */
+    #skcards { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+    @media (min-width: 640px) { #skcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1100px) { #skcards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    #skcards .skcard { display: flex; flex-direction: column; }
+    #skcards .skgrade { flex: 1; gap: var(--espaco-caixinha); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(104px, auto); align-content: center; }
+    #skcards .skill { min-height: 0; padding: 10px 6px; }
+    #skcards .skill__nome { max-width: 100%; hyphens: manual; }   /* palavras longas têm hífens invisíveis (­) na lista SKILLS: quebram só ali */
+
+    /* Formação: disciplinas em grade uniforme com a última fileira centralizada; cursos e idiomas em 3 x 2 */
+    .skgrade--disciplinas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-caixinha); }
+    .skgrade--disciplinas > .skill { flex: 0 0 100%; }
+    @media (min-width: 640px) { .skgrade--disciplinas > .skill { flex-basis: calc((100% - var(--espaco-caixinha)) / 2); } }
+    @media (min-width: 1024px) { .skgrade--disciplinas > .skill { flex-basis: calc((100% - 3 * var(--espaco-caixinha)) / 4); } }
+    .skgrade--cursos { gap: var(--espaco-caixinha); grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 640px) { .skgrade--cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .skgrade--cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   </style>
 </head>
 
@@ -1193,20 +1227,22 @@
         <div class="skcards skcards--exp">
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span>O que faço no dia a dia</h3>
-            <ul class="skgrade skgrade--frase">
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><span class="skill__nome">Baixas de D&amp;D</span><span class="skill__frase">Baixa das cobranças de demurrage and detention.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></svg></span><span class="skill__nome">Baixas de B/L e frete</span><span class="skill__frase">Baixa dos pagamentos de B/L e de frete.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span><span class="skill__nome">Baixas de SWIFT</span><span class="skill__frase">Baixa dos pagamentos recebidos por SWIFT.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></span><span class="skill__nome">Contas a receber e payment application</span><span class="skill__frase">Aplicação dos pagamentos recebidos às faturas certas.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg></span><span class="skill__nome">Demandas jurídicas e de terceirizada</span><span class="skill__frase">Baixas de demandas jurídicas e de uma empresa terceirizada.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span><span class="skill__nome">Conferência de baixas</span><span class="skill__frase">Conferência das baixas feitas, para garantir que estão corretas.</span></li>
+            <ul class="skgrade skgrade--frase skgrade--dia">
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><span class="skill__nome">Baixas de D&amp;D</span><span class="skill__frase">Baixa das cobranças de demurrage and detention nos processos de comércio exterior.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></svg></span><span class="skill__nome">Baixas de B/L e frete</span><span class="skill__frase">Baixa dos pagamentos de B/L (conhecimento de embarque) e de frete.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span><span class="skill__nome">Baixas de SWIFT</span><span class="skill__frase">Baixa dos pagamentos internacionais recebidos por transferência SWIFT.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></span><span class="skill__nome">Contas a receber e payment application</span><span class="skill__frase">Aplicação de cada pagamento recebido às faturas certas (payment application).</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg></span><span class="skill__nome">Demandas jurídicas e de terceirizada</span><span class="skill__frase">Baixas ligadas a demandas jurídicas e a uma empresa terceirizada.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span><span class="skill__nome">Conferência de baixas</span><span class="skill__frase">Conferência das baixas já feitas, para garantir que estão todas corretas.</span></li>
             </ul>
           </article>
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></span>Pontos fortes</h3>
-            <ul class="skgrade skgrade--frase">
+            <ul class="skgrade skgrade--frase skgrade--fortes">
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg></span><span class="skill__nome">Excel no uso diário</span><span class="skill__frase">Fórmulas, tabelas dinâmicas e afins, todos os dias.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="skill__nome">Automação em Python</span><span class="skill__frase">Automação de planilhas e da conferência de baixas.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span class="skill__nome">Treinamento constante</span><span class="skill__frase">Liderança, comportamental, comunicação e sistemas da empresa.</span></li>
+                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span><span class="skill__nome">Clientes do mundo todo</span><span class="skill__frase">Contato frequente com clientes de vários países, em vários idiomas, com inglês avançado.</span></li>
             </ul>
           </article>
         </div>
@@ -1228,8 +1264,8 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-HTML"/></svg></span><span class="skill__nome">HTML</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-CSS"/></svg></span><span class="skill__nome">CSS</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-JavaScript"/></svg></span><span class="skill__nome">JavaScript</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-TypeScript"/></svg></span><span class="skill__nome">TypeScript</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-JavaScript"/></svg></span><span class="skill__nome">Java­Script</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-TypeScript"/></svg></span><span class="skill__nome">Type­Script</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-React"/></svg></span><span class="skill__nome">React</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Tailwind"/></svg></span><span class="skill__nome">Tailwind</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Vite"/></svg></span><span class="skill__nome">Vite</span></li>
@@ -1240,23 +1276,18 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Python"/></svg></span><span class="skill__nome">Python</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-tabela"/></svg></span><span class="skill__nome">Excel</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-pizza"/></svg></span><span class="skill__nome">Power BI (estudando)</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-engrenagem"/></svg></span><span class="skill__nome">automação de processos</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-pizza"/></svg></span><span class="skill__nome">Power BI (estu­dando)</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-engrenagem"/></svg></span><span class="skill__nome">auto­ma­ção de pro­ces­sos</span></li>
               </ul>
             </article>
             <article class="skcard">
               <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-ferramenta"/></svg></span>Ferramentas</h3>
               <ul class="skgrade">
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-GitHub"/></svg></span><span class="skill__nome">Git/GitHub</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-GitHub"/></svg></span><span class="skill__nome">Git/​GitHub</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-editor"/></svg></span><span class="skill__nome">VS Code</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Obsidian"/></svg></span><span class="skill__nome">Obsidian</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-n8n"/></svg></span><span class="skill__nome">n8n</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-triangulo"/></svg></span><span class="skill__nome">Vercel</span></li>
-              </ul>
-            </article>
-            <article class="skcard">
-              <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-banco"/></svg></span>Banco de dados e nuvem</h3>
-              <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Supabase"/></svg></span><span class="skill__nome">Supabase</span></li>
               </ul>
             </article>
@@ -1265,9 +1296,9 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-ESP32"/></svg></span><span class="skill__nome">ESP32</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-chip"/></svg></span><span class="skill__nome">Wokwi</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-nuvem"/></svg></span><span class="skill__nome">ThingSpeak</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-nuvem"/></svg></span><span class="skill__nome">Thing­Speak</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-termometro"/></svg></span><span class="skill__nome">sensores (DHT22, LDR, HC-SR04)</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-servidor"/></svg></span><span class="skill__nome">computação de borda (Edge Computing)</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-servidor"/></svg></span><span class="skill__nome">com­pu­ta­ção de borda</span></li>
               </ul>
             </article>
             <article class="skcard">
@@ -1275,23 +1306,18 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-esquema"/></svg></span><span class="skill__nome">UML (Astah)</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lista"/></svg></span><span class="skill__nome">backlog e escopo</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-olho"/></svg></span><span class="skill__nome">heurísticas de Nielsen</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-olho"/></svg></span><span class="skill__nome">heu­rís­ti­cas de Nielsen</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-certo"/></svg></span><span class="skill__nome">boas práticas</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-logica"/></svg></span><span class="skill__nome">lógica de programação</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-logica"/></svg></span><span class="skill__nome">lógica de pro­gra­ma­ção</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lampada"/></svg></span><span class="skill__nome">Design Thinking</span></li>
               </ul>
             </article>
             <article class="skcard">
-              <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-brilhos"/></svg></span>IA</h3>
+              <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-brilhos"/></svg></span>IA e comunicação</h3>
               <ul class="skgrade">
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-cerebro"/></svg></span><span class="skill__nome">inteligência artificial</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-cerebro"/></svg></span><span class="skill__nome">inte­li­gên­cia artificial</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-balao"/></svg></span><span class="skill__nome">prompts para IA</span></li>
-              </ul>
-            </article>
-            <article class="skcard">
-              <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-apresentacao"/></svg></span>Comunicação</h3>
-              <ul class="skgrade">
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-apresentacao"/></svg></span><span class="skill__nome">storytelling e pitch</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-apresentacao"/></svg></span><span class="skill__nome">story­telling e pitch</span></li>
               </ul>
             </article>
         </div>
@@ -1308,7 +1334,7 @@
         <div class="skcards skcards--formacao">
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span>FIAP · Engenharia de Software<span class="skcard__sub">2026 a 2029 · 1º ano · disciplinas</span></span></h3>
-            <ul class="skgrade skgrade--texto">
+            <ul class="skgrade skgrade--texto skgrade--disciplinas">
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Computational Thinking with Python</span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Differentiated Problem Solving</span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Edge Computing &amp; Computer Systems</span></li>
@@ -1322,20 +1348,15 @@
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Design Thinking - Process</span></li>
             </ul>
           </article>
-          <article class="skcard">
-            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span>Cursos</h3>
-            <ul class="skgrade skgrade--texto">
+          <article class="skcard skcard--largo">
+            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span>Cursos e idiomas</h3>
+            <ul class="skgrade skgrade--texto skgrade--cursos">
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Do Zero ao 100 em IA<span class="skill__inst">Daxus</span></span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Pleno Conhecimento sobre Automação em IA<span class="skill__inst">HashtagCursos</span></span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Conhecendo o Claude<span class="skill__inst">Alura</span></span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Landing Page e Front-end<span class="skill__inst">Alura</span></span></li>
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Python Completo<span class="skill__inst">Alura</span></span></li>
-            </ul>
-          </article>
-          <article class="skcard">
-            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span>CNA</h3>
-            <ul class="skgrade skgrade--texto">
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span><span class="skill__nome">Inglês avançado<span class="skill__inst">5 anos de formação</span></span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span><span class="skill__nome">Inglês avançado<span class="skill__inst">CNA, 5 anos de formação</span></span></li>
             </ul>
           </article>
         </div>
@@ -1653,16 +1674,14 @@
 
       /* ---------- 0.4 Skills em cartões (EDITE A LISTA) ----------
          Cada categoria: nome, ícone do cabeçalho e itens [nome, ícone]. Para acrescentar algo (ex.: matérias do
-         1º ano), é só pôr outra linha aqui. Os ícones disponíveis são os <symbol id="ic-..."> do sprite no começo do <body>. */
+         1º ano), é só pôr outra linha aqui. Palavras longas podem levar ­ (hífen invisível) onde podem quebrar. Os ícones disponíveis são os <symbol id="ic-..."> do sprite no começo do <body>. */
       var SKILLS = [
-        { categoria: "Front-end", icone: 'codigo', itens: [["HTML", 'HTML'], ["CSS", 'CSS'], ["JavaScript", 'JavaScript'], ["TypeScript", 'TypeScript'], ["React", 'React'], ["Tailwind", 'Tailwind'], ["Vite", 'Vite']] },
-        { categoria: "Dados e automação", icone: 'grafico', itens: [["Python", 'Python'], ["Excel", 'tabela'], ["Power BI (estudando)", 'pizza'], ["automação de processos", 'engrenagem']] },
-        { categoria: "Ferramentas", icone: 'ferramenta', itens: [["Git/GitHub", 'GitHub'], ["VS Code", 'editor'], ["Obsidian", 'Obsidian'], ["n8n", 'n8n'], ["Vercel", 'triangulo']] },
-        { categoria: "Banco de dados e nuvem", icone: 'banco', itens: [["Supabase", 'Supabase']] },
-        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["ThingSpeak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro'], ["computação de borda (Edge Computing)", 'servidor']] },
-        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heurísticas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de programação", 'logica'], ["Design Thinking", 'lampada']] },
-        { categoria: "IA", icone: 'brilhos', itens: [["inteligência artificial", 'cerebro'], ["prompts para IA", 'balao']] },
-        { categoria: "Comunicação", icone: 'apresentacao', itens: [["storytelling e pitch", 'apresentacao']] }
+        { categoria: "Front-end", icone: 'codigo', itens: [["HTML", 'HTML'], ["CSS", 'CSS'], ["Java­Script", 'JavaScript'], ["Type­Script", 'TypeScript'], ["React", 'React'], ["Tailwind", 'Tailwind'], ["Vite", 'Vite']] },
+        { categoria: "Dados e automação", icone: 'grafico', itens: [["Python", 'Python'], ["Excel", 'tabela'], ["Power BI (estu­dando)", 'pizza'], ["auto­ma­ção de pro­ces­sos", 'engrenagem']] },
+        { categoria: "Ferramentas", icone: 'ferramenta', itens: [["Git/​GitHub", 'GitHub'], ["VS Code", 'editor'], ["Obsidian", 'Obsidian'], ["n8n", 'n8n'], ["Vercel", 'triangulo'], ["Supabase", 'Supabase']] },
+        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["Thing­Speak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro'], ["com­pu­ta­ção de borda", 'servidor']] },
+        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heu­rís­ti­cas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de pro­gra­ma­ção", 'logica'], ["Design Thinking", 'lampada']] },
+        { categoria: "IA e comunicação", icone: 'brilhos', itens: [["inte­li­gên­cia artificial", 'cerebro'], ["prompts para IA", 'balao'], ["story­telling e pitch", 'apresentacao']] }
       ];
       /* Ícones: ficam uma vez só no sprite do HTML (<symbol id="ic-chave">). Para um ícone novo, acrescente um <symbol> lá. */
       var ICONE = function (k) { return '<svg aria-hidden="true"><use href="#ic-' + k + '"/></svg>'; };
