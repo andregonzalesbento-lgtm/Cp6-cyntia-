@@ -310,7 +310,6 @@ PENDÊNCIAS ANTES DE JUNTAR COM A MAIN (lista mantida e atualizada)
     variável --recorte no CSS.
 [ ] Segundos dos trechos dos vídeos (SumaUma e OceanGuard, hoje 0 a
     25 s, provisórios): campos inicio e fim na lista PROJETOS.
-[ ] Atualizar o PDF do currículo (assets/Andre_Gonzales_Bento_Curriculo.pdf).
 
 ---------------------------------------------------------------------
 FICHA 1 - FASE 1, PASSO 1: REMOVER MINHA MENTE E FORJA
