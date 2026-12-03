@@ -4,7 +4,8 @@
 //   - prints no desktop (1280 x 800) e no celular (390 x 844), em WebP (os extras vão para PASTA_PRINTS);
 //   - midia 'gravacao': gravação da tela com rolagem lenta (~17 s), convertida para MP4 (H.264) e
 //     WebM (VP8), sem áudio, até 3 MB cada, mais o quadro de imagem (poster) em WebP;
-//   - midia 'slides': N prints do celular em pontos diferentes da página, para a apresentação de imagens.
+//   - midia 'slides': N prints em pontos diferentes da página (na tela 'formato'), para a apresentação de
+//     imagens, e um print do celular para o papel colado no canto do cartão (<slug>-celular.webp).
 // A rolagem sempre para antes do rodapé (lá podem aparecer nomes e contatos).
 //
 // Como rodar (o Playwright não é dependência do projeto; use um já instalado):
@@ -21,10 +22,11 @@ import { pathToFileURL } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_PATH ? pathToFileURL(process.env.PLAYWRIGHT_PATH).href : 'playwright');
 
 // Edite aqui. formato = moldura do cartão: 'desktop' (navegador) ou 'celular'
+// (SumaUma e OceanGuard usam o vídeo do YouTube; para voltar à gravação de tela, use midia: 'gravacao'.)
 const PROJETOS = [
-  { slug: 'sumauma', url: 'https://gs-sumauma-taskflow.vercel.app', formato: 'desktop', midia: 'gravacao' },
-  { slug: 'a-escolha-certa', url: 'https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app', formato: 'celular', midia: 'slides', quantos: 4 },
-  { slug: 'techstore', url: 'https://cp5-andre.vercel.app', formato: 'celular', midia: 'slides', quantos: 4 },
+  { slug: 'a-escolha-certa', url: 'https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app', formato: 'desktop', midia: 'slides', quantos: 4 },
+  // ocultar: textos que não devem aparecer nos prints (ex.: a saudação com o nome do cliente de teste)
+  { slug: 'techstore', url: 'https://cp5-andre.vercel.app', formato: 'desktop', midia: 'slides', quantos: 4, ocultar: ['Olá,'] },
 ];
 const TELAS = { desktop: { width: 1280, height: 800, isMobile: false }, celular: { width: 390, height: 844, isMobile: true } };
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
@@ -58,6 +60,16 @@ async function abrir(tela, extra = {}) {
   const page = await ctx.newPage();
   return { ctx, page };
 }
+// Esconde (visibility: hidden) os menores elementos cujo texto começa com um dos trechos pedidos
+async function ocultar(page, trechos) {
+  if (!trechos || !trechos.length) return;
+  await page.evaluate((trechos) => {
+    document.querySelectorAll('body *').forEach((el) => {
+      const t = el.textContent.trim();
+      if (trechos.some((x) => t.startsWith(x)) && ![...el.children].some((f) => trechos.some((x) => f.textContent.trim().startsWith(x)))) el.style.visibility = 'hidden';
+    });
+  }, trechos);
+}
 const fimDaRolagem = (page) => page.evaluate((folga) => Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight - folga, innerHeight * 4)), FOLGA_RODAPE);
 
 for (const p of PROJETOS) {
@@ -65,18 +77,19 @@ for (const p of PROJETOS) {
   for (const tela of ['desktop', 'celular']) {
     const { ctx, page } = await abrir(tela, { deviceScaleFactor: tela === 'celular' ? 2 : 1 });
     await page.goto(p.url, { waitUntil: 'networkidle', timeout: 60000 }); await page.waitForTimeout(1500);
-    const usado = tela === p.formato && p.midia === 'gravacao';
+    await ocultar(page, p.ocultar);
+    const usado = (tela === p.formato && p.midia === 'gravacao') || (tela === 'celular' && p.midia === 'slides');
     const destino = path.join(usado ? pastaAssets : pastaPrints, `${p.slug}-${tela}.webp`);
     console.log(`${p.slug} print ${tela}: ${await paraWebp(await page.screenshot(), tela === 'celular' ? 780 : 1280, destino)} KB${usado ? ' (poster do cartão)' : ''}`);
 
-    // apresentação de imagens: vários pontos da página no celular
-    if (tela === 'celular' && p.midia === 'slides') {
+    // apresentação de imagens: vários pontos da página
+    if (tela === p.formato && p.midia === 'slides') {
       await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
       const fim = await fimDaRolagem(page);
       for (let i = 0; i < p.quantos; i++) {
         await page.evaluate((y) => scrollTo(0, y), Math.round(fim * i / (p.quantos - 1)));
         await page.waitForTimeout(1200);
-        const kb = await paraWebp(await page.screenshot(), 780, path.join(pastaAssets, `${p.slug}-${i + 1}.webp`));
+        const kb = await paraWebp(await page.screenshot(), tela === 'celular' ? 780 : 1280, path.join(pastaAssets, `${p.slug}-${i + 1}.webp`));
         console.log(`${p.slug} slide ${i + 1}: ${kb} KB`);
       }
     }

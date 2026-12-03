@@ -51,6 +51,13 @@
 
       --gutter: clamp(16px, 4vw, 56px);
       --largura: 1200px;
+
+      /* Movimento (reutilizar nos próximos passos) */
+      --ease-saida: cubic-bezier(.22, 1, .36, 1);
+      --ease-mola: cubic-bezier(.34, 1.56, .64, 1);
+      --dur-curta: .25s;
+      --dur-media: .5s;
+      --dur-longa: .9s;
     }
 
     /* =========================================================
@@ -141,7 +148,13 @@
     .topo__links a { text-decoration: none; }
     .topo__links a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 
-    .btn--mini { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; font-size: 14px; border-width: 1.5px; align-self: center; }
+    /* Botão principal do currículo (hero e contato) */
+    .btn--cv { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; font-size: 17px; background: var(--v7); color: var(--v1); border-color: var(--v7); }
+    .btn--cv svg { width: 20px; height: 20px; flex: none; }
+    .btn--cv:hover { background: var(--v5); border-color: var(--v5); color: var(--v1); }
+    .escuro .btn--cv { background: var(--sol); color: var(--v8); border-color: var(--sol); }   /* no fundo escuro, o destaque é o dourado */
+    .escuro .btn--cv:hover { background: #f3c862; border-color: #f3c862; color: var(--v8); }
+    .hero__lado { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 18px; }
 
     /* Retrato: foto num cartão de papel levemente inclinado, com fita */
     .retrato {
@@ -196,7 +209,8 @@
     @media (min-width: 960px) {
       .hero { padding-top: 96px; }
       .cena { margin-top: 0; }
-      .retrato { position: absolute; top: 92px; right: var(--gutter); margin: 0; width: clamp(210px, 17vw, 260px); transform: rotate(2.5deg); }
+      .hero__lado { position: absolute; top: 88px; right: var(--gutter); width: auto; padding: 0; gap: 22px; }
+      .retrato { margin: 0; width: clamp(210px, 17vw, 260px); transform: rotate(2.5deg); }
     }
     @media (max-width: 959px) {
       .role { display: none; }
@@ -294,104 +308,154 @@
     .projetos .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4vw, 44px); }
     .skills .wrap { display: flex; flex-direction: column; gap: 56px; }
 
-    .projeto {
-      width: min(100%, 1080px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center;
-      padding: clamp(24px, 4vw, 48px); border-radius: 8px; border: 1.5px solid var(--v8); background: #f5fbf4;
-    }
-    .projeto__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+    /* Partes comuns do texto dos projetos */
     .projeto__selo { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--v5); }
-    .projeto h3 { font-weight: 800; font-size: clamp(32px, 3.6vw, 46px); line-height: 1; letter-spacing: -.04em; }
-    .projeto__texto > p:not(.projeto__selo) { font-size: 18px; line-height: 1.5; max-width: 34em; }
     .projeto__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 4px; }
     .projeto__acoes .btn { min-height: 48px; display: inline-flex; align-items: center; gap: 6px; }
-    .projeto__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-weight: 700; text-underline-offset: 4px; }
-    .projeto__acoes [hidden] { display: none; }
-    .destaque { background: var(--v7); color: var(--v1); border-color: var(--v7); }
-    .destaque .projeto__selo { color: var(--sol); }
-    .destaque h3 { font-size: clamp(44px, 6vw, 80px); }
-    .destaque .projeto__texto > p:not(.projeto__selo) { font-size: clamp(18px, 1.5vw, 21px); color: #cfe6d4; }
-    .destaque .btn:not(.btn--sol):not(.btn--cheio) { color: var(--v1); border-color: var(--v1); }
-    .destaque .btn:not(.btn--sol):not(.btn--cheio):hover { background: var(--v1); color: var(--v8); }
-    .destaque--claro { background: #f5fbf4; color: var(--v7); border-color: var(--v8); }
-    .destaque--claro .projeto__selo { color: var(--v5); }
-    .destaque--claro .projeto__texto > p:not(.projeto__selo) { color: var(--v6); }
-    .menores { width: min(100%, 1080px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: clamp(20px, 3vw, 28px); align-items: stretch; }
-    .menores .projeto { width: 100%; align-items: start; }
-    @media (min-width: 900px) {
-      .destaque:has(.midia) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); }
+
+    /* Cartões de papel com fita. .pcard (de fora) = entrada ao rolar; .pcard__papel (de dentro) = inclinação com o mouse */
+    .pcards { width: min(100%, 1080px); display: flex; flex-direction: column; gap: clamp(44px, 6vw, 76px); }
+    .pcard { position: relative; z-index: 2; width: 100%; }
+    .pcard__papel {
+      --inclina: -1.5deg;
+      position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: center;
+      padding: clamp(22px, 3.5vw, 40px); background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 4px;
+      box-shadow: 0 16px 34px rgba(5, 31, 32, .14);
+      transform: perspective(900px) rotate(var(--inclina)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--sobe, 0px));
+      transition: transform var(--dur-media) var(--ease-saida), box-shadow var(--dur-media) var(--ease-saida);
     }
-    @media (min-width: 1100px) {
-      .menores .projeto { grid-template-columns: minmax(0, 1fr) auto; gap: 24px; }
-      .menores .midia__caixa--celular { width: 150px; border-width: 6px; border-radius: 22px; }
+    .pcard:nth-child(even) .pcard__papel { --inclina: 1.5deg; }
+    .pcard__papel::before {                     /* a fita dourada */
+      content: ''; position: absolute; z-index: 3; top: -14px; left: 50%; width: 112px; height: 28px; margin-left: -56px;
+      background: rgba(233, 185, 73, .75); transform: rotate(-2deg); transform-origin: 50% 0;
+    }
+    .pcard:nth-child(even) .pcard__papel::before { transform: rotate(2.5deg); }
+    .pcard__papel > :not(.pcard__luz) { position: relative; z-index: 1; min-width: 0; }
+    .pcard__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .pcard h3 { font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1; letter-spacing: -.04em; }
+    .pcard--destaque h3 { font-size: clamp(42px, 5.4vw, 72px); }
+    .pcard__texto > p:not(.projeto__selo) { font-size: 18px; line-height: 1.5; max-width: 34em; color: var(--v6); }
+    .pcard__luz {                               /* brilho dourado que segue o cursor */
+      position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity var(--dur-curta) ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 185, 73, .2), transparent 60%);
+    }
+    @media (min-width: 900px) {
+      .pcard { width: 92%; }
+      .pcard--pequeno { width: 80%; }
+      .pcard:nth-child(odd) { align-self: flex-start; }
+      .pcard:nth-child(even) { align-self: flex-end; }
+      .pcard--destaque .pcard__papel { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: clamp(28px, 4vw, 52px); }
+      .pcard--pequeno .pcard__papel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 44px); }
+      .pcard:nth-child(even) .pcard__midia { order: 2; }       /* zigue-zague: mídia de um lado, depois do outro */
     }
 
-    /* Mídia: print numa moldura (navegador ou celular); o JS troca pela gravação de tela quando ela chega perto */
-    .midia { margin: 0; justify-self: center; width: 100%; display: flex; justify-content: center; }
-    .midia__caixa { position: relative; background: var(--v8); box-shadow: 0 18px 40px rgba(5, 31, 32, .28); }
+    /* Foto revelada: o vídeo do YouTube numa moldura de foto, com legenda à mão */
+    .pcard__midia { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .revelada { margin: 0; width: 100%; padding: 10px 10px 0; background: #fff; box-shadow: 0 6px 18px rgba(5, 31, 32, .18); transform: rotate(-1deg); }
+    .pcard:nth-child(even) .revelada { transform: rotate(1deg); }
+    .revelada figcaption { padding: 8px 4px 10px; text-align: center; font-family: var(--f-mao); font-weight: 600; font-size: 26px; line-height: 1; color: var(--v7); }
+    .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--v8); }
+    .video__mini, .video iframe, .video__alvo { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video__mini { object-fit: cover; object-position: center; transition: opacity var(--dur-media) ease; }
+    .video iframe { pointer-events: none; }
+    .video.tocando .video__mini { opacity: 0; }
+    .video__play {
+      position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--sol); color: var(--v8); box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+      border: 0; cursor: pointer; transition: transform var(--dur-curta) var(--ease-mola);
+    }
+    .video__play svg { width: 26px; height: 26px; margin-left: 3px; }
+    .video__play:hover, .video__play:focus-visible { transform: scale(1.08); }
+    .video--auto .video__play { display: none; }
+    .video__som {
+      position: absolute; right: 10px; bottom: 10px; z-index: 2; min-width: 44px; height: 44px; padding: 0 12px;
+      display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; cursor: pointer;
+      background: rgba(5, 31, 32, .85); color: var(--v1); font: 700 14px/1 var(--f-texto);
+    }
+    .video__som svg { width: 20px; height: 20px; }
+    .video__som[aria-pressed="true"] { background: var(--sol); color: var(--v8); }
+    .video__som[hidden] { display: none; }
+    .video__yt { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--v7); text-underline-offset: 4px; }
+    .video a:focus-visible, .video button:focus-visible { outline: 3px solid var(--sol); outline-offset: 2px; }
+
+    /* Cartões menores: prints do computador passando + print do celular colado no canto */
+    .colagem { position: relative; width: 100%; padding-right: 18px; }
+    .colado {                                   /* fica acima da linha de setas e pontinhos, para não cobrir os controles */
+      position: absolute; right: 0; bottom: 34px; width: 27%; height: auto; padding: 5px; background: #fff;
+      box-shadow: 0 8px 20px rgba(5, 31, 32, .25); transform: rotate(4deg); border-radius: 3px;
+    }
+    .midia { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .midia__caixa { position: relative; width: 100%; background: var(--v8); box-shadow: 0 12px 28px rgba(5, 31, 32, .22); }
     .midia__tela { position: relative; overflow: hidden; aspect-ratio: var(--ar); background: var(--v8); }
-    .midia__tela img, .midia__tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-    .midia__tela video { opacity: 0; transition: opacity .4s ease; }
-    .midia__tela video.pronto { opacity: 1; }
-    .midia__caixa--navegador { width: min(100%, 620px); padding-top: 26px; border-radius: 12px; overflow: hidden; border: 1.5px solid rgba(218, 241, 222, .25); }
+    .midia__tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .midia__caixa--navegador { padding-top: 22px; border-radius: 10px; overflow: hidden; }
     .midia__caixa--navegador::before {          /* barra do navegador com três bolinhas */
-      content: ''; position: absolute; top: 9px; left: 12px; width: 44px; height: 8px;
-      background: radial-gradient(circle at 4px 4px, #e9b949 3.5px, transparent 4px) 0 0 / 16px 8px repeat-x;
+      content: ''; position: absolute; top: 7px; left: 10px; width: 40px; height: 8px;
+      background: radial-gradient(circle at 4px 4px, #e9b949 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
     }
-    .midia__caixa--celular { width: clamp(170px, 18vw, 200px); border: 8px solid var(--v8); border-radius: 28px; overflow: hidden; }
-    .midia { flex-direction: column; align-items: center; }
-    .midia__caixa--video { width: min(100%, 620px); border-radius: 12px; overflow: hidden; }
-    .midia__ver {                               /* botão sobre a miniatura do vídeo */
-      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-      background: linear-gradient(180deg, rgba(5, 31, 32, .05), rgba(5, 31, 32, .55)); color: #fff;
-      font-weight: 800; font-size: 18px; text-decoration: none; text-shadow: 0 1px 6px rgba(0, 0, 0, .5);
-    }
-    .midia__caixa--video img { object-position: center; }   /* corta as faixas pretas da miniatura 4:3 do YouTube */
-    .midia__rotulo { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: rgba(5, 31, 32, .88); font-size: 16px; white-space: nowrap; text-shadow: none; }
-    .midia__play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--sol); color: var(--v8); box-shadow: 0 6px 18px rgba(0, 0, 0, .3); transition: transform .25s ease; }
-    .midia__play svg { width: 26px; height: 26px; margin-left: 3px; }
-    .midia__ver:hover .midia__play, .midia__ver:focus-visible .midia__play { transform: scale(1.08); }
-    .midia__ver:focus-visible { outline: 3px solid var(--sol); outline-offset: -3px; }
 
     /* Apresentação de prints: sem JS mostra só o primeiro; com JS as telas trocam com transição suave */
     .slides .slide:not(:first-child) { display: none; }
     .js .slides .slide { display: block; opacity: 0; transition: opacity .7s ease; }
     .js .slides .slide.ativo { opacity: 1; }
-    .slides__ctrl { display: flex; align-items: center; justify-content: center; gap: 2px; margin-top: 10px; }
+    .slides__ctrl { display: flex; align-items: center; justify-content: center; margin-top: 8px; }
     .slides__seta, .slides__ponto { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--v7); cursor: pointer; border-radius: 50%; }
     .slides__seta svg { width: 22px; height: 22px; }
     .slides__seta:hover { background: rgba(11, 43, 38, .08); }
-    .slides__ponto { width: 44px; }
     .slides__ponto::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: rgba(11, 43, 38, .28); transition: transform .3s, background .3s; }
     .slides__ponto[aria-current="true"]::before { background: var(--sol-escuro); transform: scale(1.3); }
     .slides__seta:focus-visible, .slides__ponto:focus-visible { outline: 3px solid var(--sol-escuro); outline-offset: 0; }
 
     .tambem {
-      position: relative; z-index: 2; max-width: 46em; padding: 10px 18px; text-align: center;
+      position: relative; z-index: 2; max-width: 46em; padding: 8px 18px; text-align: center;
       font-size: 16px; line-height: 1.5; color: var(--v6); background: rgba(245, 251, 244, .7); border-radius: 999px;
     }
     .tambem strong { font-weight: 700; color: var(--v7); }
 
-    /* Brilho dos destaques: borda com luz que gira (@property) + brilho que segue o cursor */
+    /* Brilho na borda dos destaques (@property + conic-gradient; sem suporte, fica estático) */
     @property --brilho { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-    .destaque { position: relative; }
-    .destaque > * { position: relative; z-index: 1; }
-    .destaque::before {
-      content: ''; position: absolute; inset: -2px; z-index: 2; border-radius: 10px; padding: 2px; pointer-events: none;
-      background: conic-gradient(from var(--brilho), rgba(233, 185, 73, 0) 0deg, rgba(233, 185, 73, .9) 60deg, rgba(218, 241, 222, .7) 100deg, rgba(233, 185, 73, 0) 170deg, rgba(233, 185, 73, 0) 360deg);
+    .pcard--destaque .pcard__papel::after {
+      content: ''; position: absolute; inset: -2px; z-index: 2; border-radius: 6px; padding: 2px; pointer-events: none;
+      background: conic-gradient(from var(--brilho), rgba(233, 185, 73, 0) 0deg, rgba(233, 185, 73, .95) 60deg, rgba(218, 241, 222, .8) 100deg, rgba(233, 185, 73, 0) 170deg, rgba(233, 185, 73, 0) 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-      opacity: .5; transition: opacity .4s ease; animation: brilho-gira 7s linear infinite;
+      opacity: .55; transition: opacity var(--dur-media) ease; animation: brilho-gira 7s linear infinite;
     }
-    .destaque:hover::before, .destaque:focus-within::before { opacity: 1; }
+    .pcard--destaque:hover .pcard__papel::after, .pcard--destaque:focus-within .pcard__papel::after { opacity: 1; }
     @keyframes brilho-gira { to { --brilho: 360deg; } }
-    .destaque::after {
-      content: ''; position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s ease;
-      background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(233, 185, 73, .16), transparent 60%);
+
+    /* Mouse: o cartão inclina, levanta, a luz segue o cursor e a fita balança (só com hover de verdade) */
+    @media (hover: hover) and (pointer: fine) {
+      .pcard.ativo .pcard__papel { --sobe: -6px; box-shadow: 0 28px 54px rgba(5, 31, 32, .22); transition: transform .14s linear, box-shadow var(--dur-media) var(--ease-saida); }
+      .pcard.ativo .pcard__luz { opacity: 1; }
+      .pcard.ativo .pcard__papel::before { animation: fita-balanca 1.4s var(--ease-saida); }
     }
-    @media (hover: hover) and (pointer: fine) { .destaque:hover::after { opacity: 1; } }
+    .pcard:focus-within .pcard__papel { --sobe: -4px; }
+    @keyframes fita-balanca { 30% { rotate: 4deg; } 60% { rotate: -2deg; } 100% { rotate: 0deg; } }
+
+    /* Entrada ao rolar: sobe de baixo em perspectiva e se endireita perto do centro da tela */
+    @keyframes pcard-entra {
+      from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(10deg) scale(.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .pcard { animation: pcard-entra linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+        .pcard:nth-child(2) { animation-range: entry 4% cover 41%; }      /* cada um começa um pouco depois */
+        .pcard:nth-child(3) { animation-range: entry 8% cover 44%; }
+        .pcard:nth-child(4) { animation-range: entry 12% cover 47%; }
+      }
+      @supports not (animation-timeline: view()) {                         /* plano B: IntersectionObserver no JS */
+        .js .pcard { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(10deg) scale(.96);
+          transition: opacity var(--dur-longa) var(--ease-saida), transform var(--dur-longa) var(--ease-saida); transition-delay: var(--atraso, 0ms); }
+        .js .pcard.entrou { opacity: 1; transform: none; }
+      }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .destaque::before { animation: none; }
-      .destaque::after { display: none; }
+      .pcard { animation: none; opacity: 1; transform: none; }
+      .pcard__papel { transition: none; --rx: 0deg; --ry: 0deg; --sobe: 0px; }
+      .pcard--destaque .pcard__papel::after { animation: none; }
+      .pcard__luz { display: none; }
       .js .slides .slide { transition: none; }
     }
 
@@ -514,7 +578,9 @@
     .contato__texto { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
     .contato__titulo { font-weight: 800; font-size: clamp(56px, 11vw, 160px); line-height: .86; letter-spacing: -.055em; }
     .contato__email { font-size: 20px; color: #cfe6d4; overflow-wrap: anywhere; }
-    .contato__botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contato__botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .contato__botoes .btn { min-height: 48px; display: inline-flex; align-items: center; }
+    .contato__botoes .btn--cv { min-height: 52px; }
     .rodape { margin-top: 64px; padding-top: 20px; border-top: 1px solid rgba(218, 241, 222, .2); font-size: 15px; color: #9fc4a9; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; }
     .rodape a { text-decoration: none; }
     .rodape a:hover { color: var(--v1); text-decoration: underline; text-underline-offset: 4px; }
@@ -553,7 +619,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .cab, .zona .numeros, .zona .etapa, .zona .projeto, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
+    .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .grupo, .zona .papel { position: relative; z-index: 2; }
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -606,17 +672,17 @@
       <nav class="topo" aria-label="Principal">
         <div class="wrap">
           <a class="topo__logo" href="#topo">André Bento</a>
-          <a class="btn btn--mini" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download>Currículo (PDF)</a>
         </div>
       </nav>
 
       <!-- Foto num cartão de papel com fita (identidade do site) -->
-      <div class="wrap">
+      <div class="wrap hero__lado">
         <figure class="retrato">
           <img src="assets/foto-descontraida.webp" width="520" height="650" decoding="async" fetchpriority="high"
                alt="Foto de André Gonzales Bento sorrindo, de gorro e jaqueta, com um lago e montanhas nevadas ao fundo">
           <figcaption>André Bento · Engenharia de Software · FIAP</figcaption>
         </figure>
+        <a class="btn btn--cv" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Baixar currículo (PDF)</a>
       </div>
 
       <!-- Paisagem: cordilheira de trás (z1) -> NOME (z2) -> cordilheira da frente (z3) -->
@@ -671,108 +737,121 @@
           <span class="mao">o que já saiu do papel</span>
         </div>
 
-        <!-- Destaques. A gravação de tela e o futuro trecho de vídeo ficam na lista PROJETOS, no começo do JavaScript. -->
-        <article class="projeto destaque aparece" data-slug="sumauma">
-          <div class="projeto__texto">
-            <p class="projeto__selo">FIAP · Global Solution (CitizenTech)</p>
-            <h3>SumaUma</h3>
-            <p>Rede de inteligência comunitária de saúde e prevenção climática, com foco em Manaus e nas queimadas da Amazônia. Um site que reúne informações científicas e dados de ponta.</p>
-            <div class="projeto__acoes">
-              <a class="btn btn--sol" data-tipo="site" href="https://gs-sumauma-taskflow.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do SumaUma (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
-              <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_SUMAUMA_TaskFlow" target="_blank" rel="noopener noreferrer" aria-label="Ver código do SumaUma (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
-              <a class="projeto__link" data-tipo="apresentacao" href="https://www.youtube.com/watch?v=9sFEyiV4t1I" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação do SumaUma (abre em nova aba)">Ver apresentação <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <figure class="midia" data-descricao="Gravação do site do SumaUma rolando devagar: página inicial “Juntos contra as queimadas”, painel de alertas e a seção “Como medimos”.">
-            <div class="midia__caixa midia__caixa--navegador">
-              <div class="midia__tela" style="--ar: 1280 / 800">
-                <img src="assets/projetos/sumauma-desktop.webp" width="1280" height="800" loading="lazy" decoding="async"
-                     alt="Página inicial do site do SumaUma no computador: título “Juntos contra as queimadas”, texto sobre informação e prevenção na Amazônia e botões “Ver o risco na região” e “Avisar sobre fogo”.">
+        <!-- Cada projeto é um cartão de papel com fita. O elemento de fora (.pcard) faz a entrada ao rolar;
+             o de dentro (.pcard__papel) faz a inclinação com o mouse. Vídeos: lista PROJETOS no JavaScript. -->
+        <div class="pcards">
+          <article class="pcard pcard--destaque" data-slug="sumauma">
+            <div class="pcard__papel">
+              <span class="pcard__luz" aria-hidden="true"></span>
+              <div class="pcard__midia">
+                <figure class="revelada">
+                  <div class="video" data-video="9sFEyiV4t1I">
+                    <img class="video__mini" src="https://i.ytimg.com/vi/9sFEyiV4t1I/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="Miniatura do vídeo de apresentação do SumaUma">
+                    <a class="video__play" href="https://www.youtube.com/watch?v=9sFEyiV4t1I" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao vídeo do SumaUma no YouTube (abre em nova aba)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+                  </div>
+                  <figcaption>SumaUma</figcaption>
+                </figure>
+                <a class="video__yt" href="https://www.youtube.com/watch?v=9sFEyiV4t1I" target="_blank" rel="noopener noreferrer">Assistir no YouTube <span aria-hidden="true">↗</span><span class="sr"> (vídeo do SumaUma, abre em nova aba)</span></a>
               </div>
-            </div>
-          </figure>
-        </article>
-
-        <article class="projeto destaque destaque--claro aparece" data-slug="oceanguard">
-          <div class="projeto__texto">
-            <p class="projeto__selo">FIAP · primeira Global Solution · conceito</p>
-            <h3>OceanGuard</h3>
-            <p>Conceito de monitoramento do mar com dados de satélite, para identificar riscos que afetam a vida local e os pescadores.</p>
-            <div class="projeto__acoes">
-              <a class="btn btn--cheio" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026" target="_blank" rel="noopener noreferrer" aria-label="Ver código do OceanGuard (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <!-- Enquanto não houver o arquivo do vídeo (videoArquivo), fica a miniatura do YouTube com o link -->
-          <figure class="midia">
-            <div class="midia__caixa midia__caixa--video">
-              <div class="midia__tela" style="--ar: 16 / 9">
-                <img src="https://i.ytimg.com/vi/rVrxmxncjmQ/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async"
-                     alt="Miniatura do vídeo de apresentação do OceanGuard">
-                <a class="midia__ver" data-tipo="apresentacao" href="https://www.youtube.com/watch?v=rVrxmxncjmQ" target="_blank" rel="noopener noreferrer" aria-label="Ver apresentação do OceanGuard no YouTube (abre em nova aba)">
-                  <span class="midia__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13 -8z"/></svg></span>
-                  <span class="midia__rotulo">Ver apresentação</span>
-                </a>
-              </div>
-            </div>
-          </figure>
-        </article>
-
-        <div class="menores">
-          <article class="projeto cartao aparece" data-slug="a-escolha-certa">
-            <div class="projeto__texto">
-              <p class="projeto__selo">FIAP · WebDev · em trio</p>
-              <h3>A Escolha Certa</h3>
-              <p>MVP inspirado no TV Time, para organizar séries e filmes assistidos, acompanhar episódios, descobrir onde assistir e registrar opiniões.</p>
-              <div class="chips"><span>React</span><span>Vite</span><span>react-icons</span><span>localStorage</span><span>fetch API</span></div>
-              <div class="projeto__acoes">
-                <a class="btn" data-tipo="site" href="https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do A Escolha Certa (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
-                <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/CP1---2TRI--tv-time-do-andre-kayto-richard" target="_blank" rel="noopener noreferrer" aria-label="Ver código do A Escolha Certa (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-            <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do A Escolha Certa no celular">
-              <div class="midia__caixa midia__caixa--celular">
-                <div class="midia__tela slides" style="--ar: 390 / 844">
-                  <img class="slide" src="assets/projetos/a-escolha-certa-1.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="Início do A Escolha Certa no celular: carrossel com pôster em destaque, nota e botão “Ver detalhes”.">
-                  <img class="slide" src="assets/projetos/a-escolha-certa-2.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="A Escolha Certa: listas “Recomendados / Mais populares” e “Ação”, com pôsteres de filmes.">
-                  <img class="slide" src="assets/projetos/a-escolha-certa-3.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="A Escolha Certa: mais listas de filmes e a categoria “Comédia”.">
-                  <img class="slide" src="assets/projetos/a-escolha-certa-4.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="A Escolha Certa: categoria “Animes” e o começo de “Próximos lançamentos”.">
+              <div class="pcard__texto">
+                <p class="projeto__selo">FIAP · Global Solution (CitizenTech)</p>
+                <h3>SumaUma</h3>
+                <p>Rede de inteligência comunitária de saúde e prevenção climática, com foco em Manaus e nas queimadas da Amazônia. Um site que reúne informações científicas e dados de ponta.</p>
+                <div class="projeto__acoes">
+                  <a class="btn btn--cheio" data-tipo="site" href="https://gs-sumauma-taskflow.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do SumaUma (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+                  <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_SUMAUMA_TaskFlow" target="_blank" rel="noopener noreferrer" aria-label="Ver código do SumaUma (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-            </figure>
+            </div>
           </article>
 
-          <article class="projeto cartao aparece" data-slug="techstore">
-            <div class="projeto__texto">
-              <p class="projeto__selo">FIAP · avaliação prática</p>
-              <h3>TechStore</h3>
-              <p>Avaliação prática da FIAP: em 1h30, assumi a manutenção de uma loja virtual em React já publicada e resolvi pedidos de correção, como o total do carrinho e os produtos esgotados.</p>
-              <div class="projeto__acoes">
-                <a class="btn" data-tipo="site" href="https://cp5-andre.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do TechStore (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
-                <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/cp5-caio" target="_blank" rel="noopener noreferrer" aria-label="Ver código do TechStore (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+          <article class="pcard pcard--destaque" data-slug="oceanguard">
+            <div class="pcard__papel">
+              <span class="pcard__luz" aria-hidden="true"></span>
+              <div class="pcard__midia">
+                <figure class="revelada">
+                  <div class="video" data-video="rVrxmxncjmQ">
+                    <img class="video__mini" src="https://i.ytimg.com/vi/rVrxmxncjmQ/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="Miniatura do vídeo de apresentação do OceanGuard">
+                    <a class="video__play" href="https://www.youtube.com/watch?v=rVrxmxncjmQ" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao vídeo do OceanGuard no YouTube (abre em nova aba)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13 -8z"/></svg></a>
+                  </div>
+                  <figcaption>OceanGuard</figcaption>
+                </figure>
+                <a class="video__yt" href="https://www.youtube.com/watch?v=rVrxmxncjmQ" target="_blank" rel="noopener noreferrer">Assistir no YouTube <span aria-hidden="true">↗</span><span class="sr"> (vídeo do OceanGuard, abre em nova aba)</span></a>
               </div>
-            </div>
-            <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do TechStore no celular">
-              <div class="midia__caixa midia__caixa--celular">
-                <div class="midia__tela slides" style="--ar: 390 / 844">
-                  <img class="slide" src="assets/projetos/techstore-1.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="TechStore no celular: vitrine “Produtos” com filtros por categoria, camiseta e tênis com preços.">
-                  <img class="slide" src="assets/projetos/techstore-2.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="TechStore: fone sem fio e carregador, com preço promocional e selo de frete grátis.">
-                  <img class="slide" src="assets/projetos/techstore-3.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="TechStore: mochila, brinco, óculos e luminária, com notas e preços.">
-                  <img class="slide" src="assets/projetos/techstore-4.webp" width="780" height="1688" loading="lazy" decoding="async"
-                       alt="TechStore: copo térmico, porta-temperos e vaso de planta, no fim da vitrine.">
+              <div class="pcard__texto">
+                <p class="projeto__selo">FIAP · primeira Global Solution · conceito</p>
+                <h3>OceanGuard</h3>
+                <p>Conceito de monitoramento do mar com dados de satélite, para identificar riscos que afetam a vida local e os pescadores.</p>
+                <div class="projeto__acoes">
+                  <a class="btn btn--cheio" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026" target="_blank" rel="noopener noreferrer" aria-label="Ver código do OceanGuard (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
-            </figure>
+            </div>
+          </article>
+
+          <article class="pcard pcard--pequeno" data-slug="a-escolha-certa">
+            <div class="pcard__papel">
+              <span class="pcard__luz" aria-hidden="true"></span>
+              <div class="pcard__midia">
+                <div class="colagem">
+                  <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do A Escolha Certa no computador">
+                    <div class="midia__caixa midia__caixa--navegador">
+                      <div class="midia__tela slides" style="--ar: 1280 / 800">
+                        <img class="slide" src="assets/projetos/a-escolha-certa-1.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Início do A Escolha Certa no computador: banner com pôster em destaque, nota, botão “Ver detalhes” e busca de filmes e séries.">
+                        <img class="slide" src="assets/projetos/a-escolha-certa-2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A Escolha Certa: listas “Recomendados / Mais populares” e “Ação”, com pôsteres de filmes.">
+                        <img class="slide" src="assets/projetos/a-escolha-certa-3.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A Escolha Certa: mais filmes e a categoria “Comédia”.">
+                        <img class="slide" src="assets/projetos/a-escolha-certa-4.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A Escolha Certa: categoria “Animes” e o começo de “Próximos lançamentos”.">
+                      </div>
+                    </div>
+                  </figure>
+                  <img class="colado" src="assets/projetos/a-escolha-certa-celular.webp" width="780" height="1688" loading="lazy" decoding="async" alt="A Escolha Certa no celular: carrossel de filmes em destaque e botão “Ver detalhes”.">
+                </div>
+              </div>
+              <div class="pcard__texto">
+                <p class="projeto__selo">FIAP · WebDev · em trio</p>
+                <h3>A Escolha Certa</h3>
+                <p>MVP inspirado no TV Time, para organizar séries e filmes assistidos, acompanhar episódios, descobrir onde assistir e registrar opiniões.</p>
+                <div class="chips"><span>React</span><span>Vite</span><span>react-icons</span><span>localStorage</span><span>fetch API</span></div>
+                <div class="projeto__acoes">
+                  <a class="btn btn--cheio" data-tipo="site" href="https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do A Escolha Certa (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+                  <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/cp1_tvtime" target="_blank" rel="noopener noreferrer" aria-label="Ver código do A Escolha Certa (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="pcard pcard--pequeno" data-slug="techstore">
+            <div class="pcard__papel">
+              <span class="pcard__luz" aria-hidden="true"></span>
+              <div class="pcard__midia">
+                <div class="colagem">
+                  <figure class="midia" data-slides role="region" aria-roledescription="carrossel" aria-label="Telas do TechStore no computador">
+                    <div class="midia__caixa midia__caixa--navegador">
+                      <div class="midia__tela slides" style="--ar: 1280 / 800">
+                        <img class="slide" src="assets/projetos/techstore-1.webp" width="1280" height="800" loading="lazy" decoding="async" alt="TechStore no computador: vitrine “Produtos” com filtros por categoria e roupas com preços e botões “Adicionar ao carrinho”.">
+                        <img class="slide" src="assets/projetos/techstore-2.webp" width="1280" height="800" loading="lazy" decoding="async" alt="TechStore: roupas com preço promocional, fones, carregador e bateria portátil.">
+                        <img class="slide" src="assets/projetos/techstore-3.webp" width="1280" height="800" loading="lazy" decoding="async" alt="TechStore: fones, carregador e bateria, mais mochila, brinco, óculos e luminária.">
+                        <img class="slide" src="assets/projetos/techstore-4.webp" width="1280" height="800" loading="lazy" decoding="async" alt="TechStore: mochila, brinco, óculos e luminária de mesa, com notas e preços.">
+                      </div>
+                    </div>
+                  </figure>
+                  <img class="colado" src="assets/projetos/techstore-celular.webp" width="780" height="1688" loading="lazy" decoding="async" alt="TechStore no celular: vitrine “Produtos” com camiseta e tênis.">
+                </div>
+              </div>
+              <div class="pcard__texto">
+                <p class="projeto__selo">FIAP · avaliação prática</p>
+                <h3>TechStore</h3>
+                <p>Avaliação prática da FIAP: em 1h30, assumi a manutenção de uma loja virtual em React já publicada e resolvi pedidos de correção, como o total do carrinho e os produtos esgotados.</p>
+                <div class="projeto__acoes">
+                  <a class="btn btn--cheio" data-tipo="site" href="https://cp5-andre.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Ver site do TechStore (abre em nova aba)">Ver site <span aria-hidden="true">↗</span></a>
+                  <a class="btn" data-tipo="codigo" href="https://github.com/andregonzalesbento-lgtm/cp5-techstore" target="_blank" rel="noopener noreferrer" aria-label="Ver código do TechStore (abre em nova aba)">Ver código <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
 
-        <p class="tambem aparece">Também no radar: <strong>RADAR</strong> (estação ambiental com ESP32, FIAP) · <strong>Pokébox</strong> (fichário digital de cards, em construção)</p>
+        <p class="tambem aparece">Também no radar: <strong>RADAR</strong> · <strong>Pokébox</strong></p>
       </div>
     </section>
 
@@ -904,9 +983,10 @@
             <span class="contato__email" id="email">andregonzales.bento@gmail.com</span>
           </div>
           <div class="contato__botoes">
+            <a class="btn btn--cv" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Baixar currículo (PDF)</a>
             <a class="btn" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a>
-            <a class="btn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a class="btn btn--sol" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)">LinkedIn</a>
+            <a class="btn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)">GitHub</a>
           </div>
         </div>
         <footer class="rodape">
@@ -952,17 +1032,18 @@
       var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       /* ---------- 0. Dados dos projetos (EDITE AQUI) ----------
-         gravacao: gravação de tela do site (WebM, e MP4 quando houver), tocada sem som
+         youtube: ID do vídeo de apresentação (vazio = sem vídeo)
+         inicio / fim: trecho (em segundos) que repete mudo no cartão; com som, o vídeo toca inteiro desde o 0
          videoArquivo: trecho de 20 a 30 s do vídeo original (em assets/video/), com botão de som; vazio por enquanto */
       var PROJETOS = {
-        'sumauma':         { gravacao: { webm: 'assets/projetos/sumauma-gravacao.webm', mp4: 'assets/projetos/sumauma-gravacao.mp4' }, videoArquivo: '' },
-        'oceanguard':      { gravacao: null, videoArquivo: '' },   // por enquanto: miniatura do YouTube + link
-        'a-escolha-certa': { gravacao: null, videoArquivo: '' },   // apresentação de prints (assets/projetos/a-escolha-certa-1..4.webp)
-        'techstore':       { gravacao: null, videoArquivo: '' }
+        'sumauma':         { youtube: '9sFEyiV4t1I', inicio: 0, fim: 25, videoArquivo: '' },
+        'oceanguard':      { youtube: 'rVrxmxncjmQ', inicio: 0, fim: 25, videoArquivo: '' },
+        'a-escolha-certa': { youtube: '', videoArquivo: '' },
+        'techstore':       { youtube: '', videoArquivo: '' }
       };
-      var cartoesProjeto = document.querySelectorAll('.projetos .projeto');
+      var cartoesProjeto = document.querySelectorAll('.projetos .pcard');
 
-      /* "projetos publicados" na Jornada = projetos com botão "Ver site" ativo (site no ar) */
+      /* "projetos publicados" na Jornada = projetos com botão "Ver site" (site no ar) */
       var publicados = Array.prototype.filter.call(cartoesProjeto, function (c) {
         var a = c.querySelector('a[data-tipo="site"]'); return a && !a.hidden && a.getAttribute('href');
       }).length;
@@ -971,46 +1052,106 @@
         if (el.dataset.fim) el.dataset.fim = publicados;
       });
 
-      /* ---------- 0.1 Gravações de tela nos cartões ----------
-         Carrega só perto da tela; toca mudo e em loop só com mais de 50% visível; pausa fora da tela;
-         nunca duas ao mesmo tempo. Com "reduzir movimento" (ou sem JS) fica só a imagem. */
-      var gravacoes = [];
-      function escolherGravacao() {
+      /* ---------- 0.1 Vídeos do YouTube nos cartões grandes ----------
+         Perto da tela: miniatura -> player (youtube-nocookie, mudo, em loop, sem controles).
+         Toca com mais de 50% visível, pausa fora da tela e nunca toca dois ao mesmo tempo.
+         Mudo, repete só o trecho inicio..fim. Botão de som: recomeça do segundo 0 e toca inteiro, com áudio;
+         ao silenciar ou quando o cartão sai da tela, volta ao trecho mudo.
+         Com "reduzir movimento": só a miniatura, o botão de play e o link (sem JS, o play abre o YouTube). */
+      var videos = [], filaApi = [], apiPedida = false;
+      function comApi(cb) {
+        if (window.YT && window.YT.Player) return cb();
+        filaApi.push(cb);
+        if (apiPedida) return;
+        apiPedida = true;
+        var antes = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () { if (antes) antes(); filaApi.forEach(function (f) { f(); }); filaApi = []; };
+        var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc);
+      }
+      var ICONE_MUDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/><path d="M16 10l4 4m0 -4l-4 4"/></svg>';
+      var ICONE_SOM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>';
+      function depoisDoLoad(cb) {                 // o player (~1,5 MB) nunca disputa a rede com o começo da página
+        if (document.readyState === 'complete') return setTimeout(cb, 0);
+        window.addEventListener('load', function () { setTimeout(cb, 0); }, { once: true });
+      }
+      function escolherQuemToca() {               // o mais visível (acima de 50%) toca; os outros pausam
         var melhor = null;
-        gravacoes.forEach(function (g) { if (g.video && g.visivel > 0.5 && (!melhor || g.visivel > melhor.visivel)) melhor = g; });
-        gravacoes.forEach(function (g) {
-          if (!g.video) return;
-          if (g === melhor) { var pr = g.video.play(); if (pr && pr.catch) pr.catch(function () {}); }
-          else g.video.pause();
+        videos.forEach(function (v) { if (v.pronto && v.visivel > 0.5 && (!melhor || v.visivel > melhor.visivel)) melhor = v; });
+        videos.forEach(function (v) {
+          if (!v.pronto) return;
+          if (v === melhor) v.player.playVideo();
+          else { if (v.modo === 'inteiro') v.voltarAoTrecho(); v.player.pauseVideo(); }   // saiu da tela: volta ao trecho mudo
         });
       }
-      if (!reduzir && 'IntersectionObserver' in window) {
-        cartoesProjeto.forEach(function (c) {
-          var d = PROJETOS[c.dataset.slug], fig = c.querySelector('.midia');
-          if (!d || !d.gravacao || !fig) return;
-          var tela = fig.querySelector('.midia__tela'), img = tela.querySelector('img');
-          var g = { video: null, visivel: 0 };
-          gravacoes.push(g);
-          var perto = new IntersectionObserver(function (es) {
-            if (!es[0].isIntersecting) return;
-            perto.disconnect();
-            var v = document.createElement('video');
-            v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-            v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', fig.dataset.descricao);
-            v.poster = img.currentSrc || img.src;
-            /* MP4 primeiro: é o menor arquivo e toca também no Safari/iPhone; WebM fica de reserva */
-            if (d.gravacao.mp4) v.insertAdjacentHTML('beforeend', '<source src="' + d.gravacao.mp4 + '" type="video/mp4">');
-            if (d.gravacao.webm) v.insertAdjacentHTML('beforeend', '<source src="' + d.gravacao.webm + '" type="video/webm">');
-            v.addEventListener('playing', function () { v.classList.add('pronto'); img.setAttribute('aria-hidden', 'true'); }, { once: true });
-            tela.appendChild(v);
-            g.video = v; escolherGravacao();
-          }, { rootMargin: '300px 0px' });
-          perto.observe(fig);
-          new IntersectionObserver(function (es) {
-            g.visivel = es[0].isIntersecting ? es[0].intersectionRatio : 0; escolherGravacao();
-          }, { threshold: [0, 0.25, 0.5, 0.51, 0.75, 1] }).observe(tela);
+      cartoesProjeto.forEach(function (c) {
+        var d = PROJETOS[c.dataset.slug], caixa = c.querySelector('.video');
+        if (!d || !d.youtube || !caixa) return;
+        var id = d.youtube, nome = c.querySelector('h3').textContent, play = caixa.querySelector('.video__play');
+        function novoPlayer(vars, eventos) {
+          var alvo = document.createElement('div'); alvo.className = 'video__alvo'; caixa.insertBefore(alvo, caixa.querySelector('.video__play'));
+          comApi(function () { new YT.Player(alvo, { host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: vars, events: eventos }); });
+        }
+        if (reduzir) {                            // o visitante decide: o play carrega o vídeo aqui mesmo, com controles e som
+          play.addEventListener('click', function (e) {
+            e.preventDefault();
+            novoPlayer({ autoplay: 1, playsinline: 1, controls: 1, rel: 0, modestbranding: 1 },
+              { onStateChange: function (ev) { if (ev.data === YT.PlayerState.PLAYING) caixa.classList.add('tocando'); } });
+            play.remove();
+          });
+          return;
+        }
+        caixa.classList.add('video--auto');
+        var inicio = d.inicio || 0, fim = d.fim || 0;   // fim 0 = sem trecho (o vídeo inteiro repete)
+        var v = { player: null, pronto: false, visivel: 0, modo: 'trecho', relogio: null };
+        videos.push(v);
+        function vigiarTrecho(ligado) {           // confere o tempo 4x por segundo só enquanto o trecho toca
+          clearInterval(v.relogio); v.relogio = null;
+          if (!ligado || !fim) return;
+          v.relogio = setInterval(function () {
+            if (v.modo !== 'trecho') return vigiarTrecho(false);
+            var t = v.player.getCurrentTime();
+            if (t >= fim || t < inicio - 0.5) v.player.seekTo(inicio, true);
+          }, 250);
+        }
+        var som = document.createElement('button');
+        som.type = 'button'; som.className = 'video__som'; som.hidden = true; som.innerHTML = ICONE_MUDO;
+        som.setAttribute('aria-pressed', 'false'); som.setAttribute('aria-label', 'Ativar o som do vídeo do ' + nome + ' (recomeça do início)');
+        caixa.appendChild(som);
+        function botaoSom(ligado) {
+          som.setAttribute('aria-pressed', ligado ? 'true' : 'false');
+          som.setAttribute('aria-label', ligado ? 'Silenciar o vídeo do ' + nome : 'Ativar o som do vídeo do ' + nome + ' (recomeça do início)');
+          som.innerHTML = ligado ? ICONE_SOM : ICONE_MUDO;
+        }
+        v.voltarAoTrecho = function () {          // mudo, de volta ao trecho em loop
+          v.modo = 'trecho'; v.player.mute(); v.player.seekTo(inicio, true); botaoSom(false);
+        };
+        som.addEventListener('click', function () {   // unMute dentro do próprio clique (exigência dos navegadores)
+          if (!v.pronto) return;
+          if (som.getAttribute('aria-pressed') !== 'true') {
+            v.modo = 'inteiro'; vigiarTrecho(false);   // sem limite de fim
+            v.player.seekTo(0, true); v.player.unMute(); v.player.setVolume(100); v.player.playVideo();
+            botaoSom(true);
+          } else { v.voltarAoTrecho(); }
         });
-      }
+        function criar() {
+          novoPlayer({ autoplay: 1, mute: 1, playsinline: 1, start: inicio, loop: 1, playlist: id, controls: 0, rel: 0, modestbranding: 1, cc_load_policy: 0, iv_load_policy: 3 }, {
+            onReady: function (e) { v.player = e.target; e.target.mute(); try { e.target.unloadModule('captions'); } catch (er) {} v.pronto = true; som.hidden = false; escolherQuemToca(); },
+            onStateChange: function (e) {
+              if (e.data === YT.PlayerState.PLAYING) caixa.classList.add('tocando');
+              vigiarTrecho(e.data === YT.PlayerState.PLAYING && v.modo === 'trecho');
+              if (e.data === YT.PlayerState.ENDED && v.modo === 'trecho') { v.player.seekTo(inicio, true); v.player.playVideo(); }
+            }
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          var perto = new IntersectionObserver(function (es) {   // só carrega quando entra na tela e depois da página pronta
+            if (!es[0].isIntersecting) return; perto.disconnect(); depoisDoLoad(criar);
+          }, { rootMargin: '0px 0px 80px 0px' });
+          perto.observe(caixa);
+          new IntersectionObserver(function (es) { v.visivel = es[0].isIntersecting ? es[0].intersectionRatio : 0; escolherQuemToca(); },
+            { threshold: [0, 0.25, 0.5, 0.51, 0.75, 1] }).observe(caixa);
+        } else { criar(); }
+      });
 
       /* ---------- 0.2 Apresentação de prints nos cartões menores ----------
          Troca a cada 3,5 s com transição suave, só quando está na tela; pausa com o mouse em cima ou com foco;
@@ -1043,24 +1184,47 @@
         fig.addEventListener('mouseleave', function () { pausado = fig.contains(document.activeElement); talvezTocar(); });
         fig.addEventListener('focusin', function () { pausado = true; parar(); });
         fig.addEventListener('focusout', function (e) { if (!fig.contains(e.relatedTarget)) { pausado = fig.matches(':hover'); talvezTocar(); } });
-        imgs.forEach(function (im, j) { if (j > 0) im.loading = 'eager'; });   // as próximas telas já ficam prontas
+        var carregou = false;
         if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (es) { visivel = es[0].isIntersecting && es[0].intersectionRatio > 0.5; talvezTocar(); }, { threshold: [0, 0.5, 0.51, 1] }).observe(fig);
+          new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting && !carregou) { carregou = true; imgs.forEach(function (im) { im.loading = 'eager'; }); }   // as próximas telas só baixam quando a apresentação aparece
+            visivel = es[0].isIntersecting && es[0].intersectionRatio > 0.5; talvezTocar();
+          }, { threshold: [0, 0.5, 0.51, 1] }).observe(fig);
         }
         mostrar(0);
       });
 
-      /* ---------- 0.3 Brilho que segue o cursor nos destaques (só mouse/caneta) ---------- */
+      /* ---------- 0.3 Cartões: entrada (plano B) e inclinação com o mouse ---------- */
+      if (!reduzir && 'IntersectionObserver' in window && !(window.CSS && CSS.supports('animation-timeline: view()'))) {
+        var obsCartao = new IntersectionObserver(function (es) {
+          var k = 0;
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.style.setProperty('--atraso', (k++ * 100) + 'ms');   // um depois do outro
+            e.target.classList.add('entrou'); obsCartao.unobserve(e.target);
+          });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        cartoesProjeto.forEach(function (c) { obsCartao.observe(c); });
+      }
       if (!reduzir && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.destaque').forEach(function (c) {
-          var pend = false, ex = 0, ey = 0;
+        cartoesProjeto.forEach(function (c) {
+          var papel = c.querySelector('.pcard__papel'), pend = false, ex = 0, ey = 0;
+          c.addEventListener('pointerenter', function () { papel.style.willChange = 'transform'; c.classList.add('ativo'); });
           c.addEventListener('pointermove', function (e) {
             ex = e.clientX; ey = e.clientY;
             if (pend) return; pend = true;
             requestAnimationFrame(function () {
-              var r = c.getBoundingClientRect();
-              c.style.setProperty('--mx', (ex - r.left) + 'px'); c.style.setProperty('--my', (ey - r.top) + 'px'); pend = false;
+              var r = papel.getBoundingClientRect(), nx = (ex - r.left) / r.width - .5, ny = (ey - r.top) / r.height - .5;
+              papel.style.setProperty('--ry', (nx * 12).toFixed(2) + 'deg');      // até 6° para cada lado
+              papel.style.setProperty('--rx', (-ny * 12).toFixed(2) + 'deg');
+              papel.style.setProperty('--mx', (ex - r.left) + 'px'); papel.style.setProperty('--my', (ey - r.top) + 'px');
+              pend = false;
             });
+          });
+          c.addEventListener('pointerleave', function () {
+            c.classList.remove('ativo');
+            papel.style.setProperty('--rx', '0deg'); papel.style.setProperty('--ry', '0deg');
+            setTimeout(function () { if (!c.classList.contains('ativo')) papel.style.willChange = ''; }, 600);   // will-change só durante o movimento
           });
         });
       }
@@ -1107,7 +1271,7 @@
 
       /* ---------- 1.1 Capas e cartas na seção Gostos ---------- */
       /* Uma parada da Jornada ou um cartão de projeto recebe o foco ao atravessar o centro da tela. */
-      var focaveis = document.querySelectorAll('.jornada .etapa, .projetos .projeto');
+      var focaveis = document.querySelectorAll('.jornada .etapa');
       if (!reduzir && focaveis.length) {
         var focoAtual = null, focoPendente = false;
         function atualizarFocoRolagem() {
@@ -1228,7 +1392,7 @@
         var velha = zona.querySelector('.trilha'); if (velha) velha.remove();
         var W = zona.clientWidth, H = zona.clientHeight, OURO = '#B8821A';
         var t = document.createElementNS(NS, 'svg');
-        t.setAttribute('class', 'trilha'); t.setAttribute('viewBox', '0 0 ' + W + ' ' + H); t.setAttribute('aria-hidden', 'true');
+        t.setAttribute('class', 'trilha'); t.setAttribute('viewBox', '0 0 ' + W + ' ' + H); t.setAttribute('role', 'presentation');   // só o desenho fica escondido; o X continua acessível
         var movel = W < 700, y0 = 150, y1 = H - 44, n = Math.max(3, Math.round((y1 - y0) / 460));
         var sx = movel ? W * 0.84 : W / 2;            // no celular a pá fica à direita, longe do título
         var d = 'M' + sx + ' ' + y0, ax = sx, ay = y0;
@@ -1237,20 +1401,20 @@
           d += ' C' + ax + ' ' + my + ' ' + bx + ' ' + my + ' ' + bx + ' ' + by; ax = bx; ay = by;
         }
         var linha = document.createElementNS(NS, 'path');
-        linha.setAttribute('d', d); linha.setAttribute('fill', 'none'); linha.setAttribute('stroke', OURO);
+        linha.setAttribute('aria-hidden', 'true'); linha.setAttribute('d', d); linha.setAttribute('fill', 'none'); linha.setAttribute('stroke', OURO);
         linha.setAttribute('stroke-width', movel ? '2.5' : '3'); linha.setAttribute('opacity', movel ? '.5' : '1'); linha.setAttribute('stroke-linecap', 'round'); linha.setAttribute('stroke-dasharray', '0.5 9');
         t.appendChild(linha);
         var L = linha.getTotalLength(), lado = 1;
         for (var len = 75; len < L - 70; len += (movel ? 150 : 72)) {  // pegadas, uma de cada lado do caminho
           var a = linha.getPointAtLength(len), b = linha.getPointAtLength(len + 3);
           var ang = Math.atan2(b.y - a.y, b.x - a.x), dx = -Math.sin(ang) * 8 * lado, dy = Math.cos(ang) * 8 * lado;
-          var g = document.createElementNS(NS, 'g'); lado = -lado;
+          var g = document.createElementNS(NS, 'g'); g.setAttribute('aria-hidden', 'true'); lado = -lado;
           g.setAttribute('transform', 'translate(' + (a.x + dx) + ' ' + (a.y + dy) + ') rotate(' + (ang * 180 / Math.PI) + ')');
           g.setAttribute('fill', OURO); g.setAttribute('opacity', movel ? '.5' : '.85');
           g.innerHTML = '<ellipse cx="2" rx="5" ry="3.2"/><ellipse cx="-6" rx="2.6" ry="2.4"/><circle cx="8.5" cy="-2.2" r="1.2"/><circle cx="9.3" r="1.2"/><circle cx="8.5" cy="2.2" r="1.2"/>';
           t.appendChild(g);
         }
-        var pa = document.createElementNS(NS, 'g');   // pá cravada no começo
+        var pa = document.createElementNS(NS, 'g'); pa.setAttribute('aria-hidden', 'true');   // pá cravada no começo
         pa.setAttribute('transform', 'translate(' + (sx - 18) + ' ' + (y0 - 46) + ') rotate(-14 18 46)');
         pa.innerHTML = '<g fill="none" stroke="' + OURO + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2H26M18 2V26"/><path d="M9 26H27L24 44Q18 48 12 44Z" fill="#E9B949" stroke-width="2.5"/></g>';
         t.appendChild(pa);

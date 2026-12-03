@@ -480,8 +480,8 @@ Se existir `assets/foto-andre.jpg` (ou .png), use na ficha do hero: recorte vert
 - Só o botão "Ver código" https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026 (não tem site no ar).
 
 ### 4.4 Cartões menores
-- **A Escolha Certa**: React, Vite, react-icons, localStorage, fetch API. "Ver site" https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/CP1---2TRI--tv-time-do-andre-kayto-richard
-- **TechStore**: projeto pessoal, sem stack. "Ver site" https://cp5-andre.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/cp5-caio . Leia o site e o repositório e me proponha UMA frase honesta do que ele é. Mostre para eu aprovar antes de colocar na página.
+- **A Escolha Certa**: React, Vite, react-icons, localStorage, fetch API. "Ver site" https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/cp1_tvtime
+- **TechStore**: projeto pessoal, sem stack. "Ver site" https://cp5-andre.vercel.app e "Ver código" https://github.com/andregonzalesbento-lgtm/cp5-techstore . Leia o site e o repositório e me proponha UMA frase honesta do que ele é. Mostre para eu aprovar antes de colocar na página.
 
 ### 4.5 O que sai
 Remova Pokébox, RADAR, Smart Sense Cam, a faixa "Também no mapa" e qualquer menção a projetos parados ou básicos: no HTML, meta description, `og:`, JSON-LD, comentários, textos da Jornada e da dock. Procure por esses nomes com grep e me mostre o resultado limpo. Pokémon em Gostos fica (é gosto, não projeto).
@@ -617,3 +617,132 @@ Ler o repositório antes de escrever a descrição evitou um erro: o
 TechStore era uma avaliação prática, não um projeto pessoal. No prompt
 inicial, eu já entregaria a foto, os links e as ferramentas (ffmpeg)
 junto com o pedido.
+
+---------------------------------------------------------------------
+FICHA 4B - FASE 1, PASSO 4B: PROJETOS EM CARTÕES DE PAPEL
+---------------------------------------------------------------------
+PROBLEMA:
+Os projetos ainda pareciam blocos de site comuns, sem a identidade de
+"mapa do tesouro"; os vídeos não estavam incorporados, o currículo não
+tinha destaque e dois links de código usavam endereços antigos.
+
+PROMPT DE CORREÇÃO:
+## PARTE A: Fechar o passo 4 (já validado)
+
+O passo 4 revisado está validado. Mantenha o "×" no diálogo do tesouro. A frase do TechStore está APROVADA, exatamente assim:
+- Etiqueta: "FIAP · avaliação prática"
+- Frase: "Avaliação prática da FIAP: em 1h30, assumi a manutenção de uma loja virtual em React já publicada e resolvi pedidos de correção, como o total do carrinho e os produtos esgotados."
+
+Ponha a frase no cartão do TechStore, faça o commit "Passo 4: projetos com destaque, mídia e foto" e suba só a `preview-v2` (não faça push na `main`). Confirme o endereço de prévia. Depois siga direto para a PARTE B.
+
+## PARTE B: Passo 4B FINAL
+
+Projetos em cartões de papel, vídeos do YouTube, prints, currículo em destaque e links atualizados. NÃO mude cores nem a paleta (v1–v8, dourado). Só o comportamento e a forma. Tudo do passo 4 revisado continua valendo (ordem das seções, hero limpo com a minha foto, X do tesouro, método leve, preview-v2). Estas instruções prevalecem se conflitarem.
+
+### B1. Links dos projetos (definitivos)
+| Projeto | Ver site | Ver código |
+|---|---|---|
+| SumaUma | https://gs-sumauma-taskflow.vercel.app | https://github.com/andregonzalesbento-lgtm/GS_SUMAUMA_TaskFlow |
+| OceanGuard | (sem site) | https://github.com/andregonzalesbento-lgtm/GS_OceanGuard_Webdev2026 |
+| A Escolha Certa | https://cp-1-2-tri-tv-time-do-andre-kayto-r.vercel.app | https://github.com/andregonzalesbento-lgtm/cp1_tvtime |
+| TechStore | https://cp5-andre.vercel.app | https://github.com/andregonzalesbento-lgtm/cp5-techstore |
+
+Procure no projeto inteiro (HTML, JSON-LD, README, registro) qualquer ocorrência dos endereços antigos (`CP1---2TRI--tv-time-do-andre-kayto-richard` e `cp5-caio`) e troque. Confirme que cada link abre sem erro e sem login, e me mostre o resultado. Se algum repositório não abrir, esconda o botão e me avise.
+
+### B2. Currículo
+- No hero: botão "Baixar currículo (PDF)" grande e claro (primário, 52 px de altura, fundo escuro), ao lado da minha foto, sem competir com o nome. O resto do hero continua limpo. Retire o botão pequeno do topo.
+- Na seção Contato: botão igual, em destaque, junto do e-mail, do LinkedIn e do GitHub.
+- Os dois baixam `assets/Andre_Gonzales_Bento_Curriculo.pdf`. Confirme que o download funciona nos dois lugares e que nada quebra em 320 e 390 px. (O ícone na barra da base fica para depois, se eu pedir.)
+
+### B3. Teste dos vídeos
+Minha colega liberou a incorporação dos vídeos do YouTube (SumaUma `9sFEyiV4t1I` e OceanGuard `rVrxmxncjmQ`). Teste com o Playwright se cada um carrega incorporado (sem "vídeo indisponível" nem erro de incorporação) e me diga o resultado de cada um. Se algum falhar, use a miniatura com o botão "Ver apresentação" e, no SumaUma, a gravação de tela como plano B. Se algum vídeo for longo, me diga a duração antes de decidir como fazer o loop.
+
+### B4. Estrutura dos cartões
+- Cada projeto vira um cartão de papel preso com fita dourada (mesmo estilo do cartão da minha foto no hero), com leve inclinação (±1,5°) e sombra suave.
+- **SumaUma e OceanGuard (destaque):** cartão grande. O vídeo do YouTube fica dentro do cartão como uma foto revelada, com legenda em letra de mão (Caveat) com o nome do projeto. Ao lado: etiqueta, texto e botões "Ver site" e "Ver código" (OceanGuard só tem "Ver código"). Textos já definidos no passo 4.
+- **A Escolha Certa e TechStore:** cartão menor, com os prints passando (troca sozinha a cada ~3,5 s, pausa ao passar o mouse ou receber foco, tem setas e pontinhos, parada em "reduzir movimento") e uma segunda imagem menor, com o print do celular, sobreposta no canto como um papel colado.
+- Zigue-zague esquerda e direita no desktop; uma coluna no celular.
+- Linha discreta abaixo: "Também no radar: RADAR · Pokébox", sem destaque e sem links.
+
+### B5. Vídeo do YouTube nos cartões grandes
+- Domínio `youtube-nocookie.com`, YouTube IFrame API, caixa com `aspect-ratio` fixa (sem salto de layout).
+- Carrega só quando chega perto da tela, mostrando antes a miniatura do vídeo.
+- Toca sozinho e mudo (`autoplay`, `mute`, `playsinline`), em loop (`loop=1` com `playlist=ID`), sem controles (`controls=0`, `rel=0`, `modestbranding=1`).
+- Toca quando mais de 50% está visível, pausa quando sai da tela, e nunca dois ao mesmo tempo.
+- Botão de som no canto do cartão: 44 px, `aria-pressed` e rótulo claro. Na primeira ativação reinicia o vídeo do começo, com som (o `unMute()` fica dentro do clique). Um segundo clique silencia.
+- Link "Assistir no YouTube" em nova aba, sempre visível.
+- Com "reduzir movimento" ou sem JavaScript: só a miniatura, um botão de play e o link do YouTube.
+
+### B6. Movimento
+- Entrada ao rolar: o cartão sobe de baixo em perspectiva (algo como `perspective(900px) translateY(60px) rotateX(10deg) scale(.96)`, opacidade 0) e se endireita ao chegar perto do centro da tela. Os cartões entram um depois do outro (atraso de ~100 ms). Use `animation-timeline: view()` dentro de `@supports`, com plano B em IntersectionObserver. Só `transform` e `opacity`.
+- Para não repetir o erro do `.js .aparece` anulando transforms: o elemento EXTERNO faz a entrada e o INTERNO faz a inclinação do mouse (dois elementos separados). Mantenha `position: relative; z-index: 2` acima da trilha.
+- Mouse (só `@media (hover: hover)`): inclinação de até 6° com perspectiva, o cartão levanta, e um brilho dourado segue o cursor (variáveis `--mx` e `--my`). A fita balança de leve. No toque, sem inclinação.
+- Brilho nos cartões em destaque: borda com brilho suave animado (`@property` com `conic-gradient`, com plano B estático), mais forte ao passar o mouse.
+- Defina em `:root` as curvas e durações de movimento (ex.: `--ease-saida: cubic-bezier(.22,1,.36,1)`, `--dur-curta`, `--dur-media`) para reutilizar no passo 7.
+- "Reduzir movimento": os cartões aparecem sem deslocamento, sem inclinação, e as imagens ficam paradas.
+
+### B7. Prints e mídia
+Use os prints do passo 4 (WebP, com width e height). Todos com `alt` descritivo e carregamento preguiçoso. Sem salto de layout. Se os vídeos do YouTube funcionarem, remova do projeto a gravação de tela do SumaUma que ficou sem uso.
+
+### B8. Qualidade
+- 60 fps: sem `will-change` permanente (só durante a animação), nada que cause reflow.
+- Foco visível, cartões como `article` com título, botões com 44 px, links com `rel="noopener noreferrer"`.
+- Teste em 390, 768, 1280 e 1366 px. Rode a regressão rápida (trilha por baixo dos cartões, tesouro, barra da base, sem JS e reduzir movimento nesta seção). Rode também o Lighthouse desta página, me diga a nota de desempenho e se os vídeos pesam.
+
+### B9. Entrega
+Mostre prints antes e depois, acrescente a FICHA 4B ao registro com minhas palavras exatamente como escritas (sem telefone e sem links privados) e espere meu "validado". Depois do "validado", faça o commit e suba só a `preview-v2`. Não faça push na `main`.
+
+O QUE FOI FEITO:
+- Parte A: frase e etiqueta do TechStore no cartão, commit "Passo 4:
+  projetos com destaque, mídia e foto" (dbd4211) e push só da
+  preview-v2.
+- B1: links definitivos aplicados; os endereços antigos foram trocados
+  no index.html e neste registro. Os 7 links abrem sem login e sem 404.
+- B2: botão "Baixar currículo (PDF)" de 52 px no hero (abaixo da foto,
+  sem competir com o nome) e no Contato (em dourado, por estar no fundo
+  escuro); o botão pequeno do topo saiu. Download testado nos dois.
+- B3: os dois vídeos tocam incorporados (sem erro de incorporação):
+  SumaUma com 2:39 e OceanGuard com 3:45. A legenda que aparece no
+  vídeo do SumaUma faz parte do próprio vídeo.
+- B4/B5: cartões de papel com fita, inclinados (±1,5°), em zigue-zague.
+  SumaUma e OceanGuard com o vídeo do YouTube numa "foto revelada" com
+  legenda à mão, botão de som (a primeira vez recomeça do início, com
+  som) e "Assistir no YouTube". A Escolha Certa e TechStore com 4
+  prints do computador passando e o print do celular colado no canto.
+  Linha "Também no radar: RADAR · Pokébox".
+- B6: entrada ao rolar com animation-timeline: view() (plano B com
+  IntersectionObserver), elemento de fora para a entrada e de dentro
+  para a inclinação; inclinação de até 6°, luz que segue o cursor e
+  fita que balança só com mouse; brilho na borda dos destaques;
+  curvas e durações em :root.
+- B7: gravação de tela e quadro do SumaUma removidos (vídeo do YouTube
+  funciona). Prints novos do computador; a saudação com o nome do
+  cliente de teste da TechStore foi escondida nos prints.
+- B8: Lighthouse (celular / computador): desempenho 79 / 97,
+  acessibilidade 99, boas práticas 100, SEO 100. O player do YouTube
+  (cerca de 1,5 a 2 MB) só carrega quando o vídeo entra na tela e
+  depois do carregamento da página. Também corrigido: o X do tesouro
+  não ficava acessível a leitores de tela.
+
+AJUSTE NA VALIDAÇÃO DO 4B:
+Passo 4B validado. 
+
+1. Loop dos vídeos: no cartão, repita só um trecho em loop, mudo.
+   - SumaUma: começa em 0 s e termina em 25 s (provisório, eu aviso se mudar).
+   - OceanGuard: começa em 0 s e termina em 25 s (provisório, eu aviso se mudar).
+   - Deixe os segundos de início e fim em um único lugar fácil de editar no código (ex.: `inicio` e `fim` por projeto).
+   - Quando eu clicar no som, o vídeo recomeça do segundo 0 e toca inteiro, com áudio, sem limite de fim e sem loop de trecho. Quando eu silenciar ou o cartão sair da tela, volta ao trecho em loop, mudo.
+
+Feito: campos inicio e fim por projeto na lista PROJETOS (0 a 25 s nos
+dois). Testado: o trecho volta ao início depois de 25 s; com som, o
+vídeo recomeça do 0 e passa dos 25 s; ao silenciar ou sair da tela,
+volta ao trecho mudo.
+
+RESULTADO:
+Resolveu totalmente (validado pelo André).
+
+APRENDIZADO:
+Medir com o Lighthouse mostrou que o vídeo derrubava o desempenho no
+celular (de 57 para 79 depois do ajuste). No prompt inicial, eu já
+pediria "vídeos só carregam quando aparecem na tela" e uma meta de
+desempenho para o celular.
