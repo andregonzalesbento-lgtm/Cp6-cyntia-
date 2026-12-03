@@ -304,6 +304,15 @@ PORTFÓLIO V2 - FICHAS DE CORREÇÃO
 =====================================================================
 
 ---------------------------------------------------------------------
+PENDÊNCIAS ANTES DE JUNTAR COM A MAIN (lista mantida e atualizada)
+---------------------------------------------------------------------
+[ ] Posição do recorte da foto do NEXT (painel da FIAP): ajustar a
+    variável --recorte no CSS.
+[ ] Segundos dos trechos dos vídeos (SumaUma e OceanGuard, hoje 0 a
+    25 s, provisórios): campos inicio e fim na lista PROJETOS.
+[ ] Atualizar o PDF do currículo (assets/Andre_Gonzales_Bento_Curriculo.pdf).
+
+---------------------------------------------------------------------
 FICHA 1 - FASE 1, PASSO 1: REMOVER MINHA MENTE E FORJA
 ---------------------------------------------------------------------
 PROBLEMA:
@@ -822,3 +831,96 @@ APRENDIZADO:
 Medir a distância em várias larguras mostrou que o problema aparecia
 em telas de notebook com escala (1536 px), que eu não testava. No
 prompt inicial, eu incluiria as larguras com escala do Windows.
+
+---------------------------------------------------------------------
+FICHA 6 - BLOCO: IMAGENS, SKILLS COM DISCIPLINAS, FORMAÇÃO E PAINÉIS
+---------------------------------------------------------------------
+PROBLEMA:
+Os painéis da Jornada estavam sem fotos, as Skills não refletiam o que
+as disciplinas da FIAP comprovam, não havia uma seção de Formação e a
+cópia sem JavaScript das Skills podia ficar diferente da lista.
+
+PROMPT DE CORREÇÃO:
+Bloco único: imagens, Skills em cartões, seção Formação e painéis da Jornada. NÃO mude cores nem a paleta. Método leve (390, 768, 1280 e 1366 px), regressão rápida, FICHA no registro com minhas palavras exatas (sem telefone e sem links privados) e espere meu "validado". Depois do "validado", commit e suba só a `preview-v2`. Não faça push na `main`.
+
+## 1. Imagens
+As imagens são minhas e eu tenho autorização para usá-las: use como estão. Procure em Downloads (%USERPROFILE%\Downloads) os arquivos que começam com `one-1`, `one-2`, `fiap-1` e `fiap-2`, qualquer extensão. Converta cada um para WebP leve (largura máxima ~1400 px, sem metadados, com width e height) e salve em `assets/jornada/`, sem versionar os originais:
+- `one-1` -> `one-navio` (painel esquerdo do ONE)
+- `one-2` -> `one-mapa` (painel direito do ONE, mapa-múndi, usado como está)
+- `fiap-1` -> `fiap-esquerda` (painel esquerdo da FIAP, foto do evento NEXT; `object-fit: cover` e uma variável para o `object-position`, centralizado por enquanto)
+- `fiap-2` -> `fiap-direita` (painel direito da FIAP, laboratório)
+`alt` descritivo em cada uma ("Navio de contêineres da ONE", "Mapa das sedes regionais da ONE", "Equipe e alunos no evento NEXT da FIAP", "Laboratório de inovação em energia da FIAP"). Se algum arquivo faltar, pare e me avise qual, sem inventar imagem. Na nota de créditos do rodapé, acrescente: "Imagens da ONE e da FIAP usadas com autorização."
+
+## 2. Skills em cartões (substitui o formato atual)
+Cartões por categoria, com cabeçalho de ícone e uma grade de quadradinhos (logo + nome). Mantenha o estilo de papel claro e as minhas cores. Só o que já listei, mais o que as disciplinas comprovam:
+- **Front-end:** HTML, CSS, JavaScript, TypeScript, React, Tailwind, Vite.
+- **Dados e automação:** Python, Excel, Power BI (estudando), automação de processos.
+- **Ferramentas:** Git/GitHub, VS Code, Obsidian, n8n, Vercel.
+- **Banco de dados e nuvem:** Supabase.
+- **IoT:** ESP32, Wokwi, ThingSpeak, sensores (DHT22, LDR, HC-SR04), computação de borda (Edge Computing).
+- **Engenharia de software:** UML (Astah), backlog e escopo, heurísticas de Nielsen, boas práticas, lógica de programação, Design Thinking.
+- **IA:** inteligência artificial, prompts para IA.
+- **Comunicação:** storytelling e pitch.
+- REMOVA daqui: Idiomas, Comex e financeiro e Soft skills (vão para a Jornada e para a Experiência). Não acrescente nada além disso sem eu pedir.
+- Logos já existentes ficam; onde não houver, ícone simples. Guarde os dados numa lista no JavaScript (categoria, ícone, itens) para eu editar fácil.
+- Movimento: entrada em sequência ao rolar (tokens do `:root`). Só com mouse (`hover: hover`): o quadradinho levanta ~4 px, inclina de leve, ganha brilho dourado que segue o cursor e o logo dá um pulinho; o cartão da categoria ganha borda com brilho suave. No toque, um leve afundar ao pressionar. "Reduzir movimento": sem deslocamento.
+- Acessibilidade: listas semânticas, nada focável sem função, contraste conferido.
+
+## 3. Nova seção Formação (logo depois das Skills; ajuste barra da base, links e trilha)
+- **FIAP · Engenharia de Software, 2026 a 2029, "1º ano · disciplinas":** Computational Thinking with Python; Differentiated Problem Solving; Edge Computing & Computer Systems; Front-end Design; Software & Total Experience Design; Storytelling e Inspiração Empreendedora; Web Development; Nano Courses; Formação Social e Sustentabilidade; Design Thinking; Design Thinking - Process. Mantenha os nomes exatamente assim.
+- **Cursos:** Do Zero ao 100 em IA (Daxus); Pleno Conhecimento sobre Automação em IA (HashtagCursos); Conhecendo o Claude (Alura); Landing Page e Front-end (Alura); Python Completo (Alura).
+- **CNA:** inglês avançado, 5 anos de formação.
+- Mesmo estilo de cartões e movimento das Skills. Não invente carga horária, datas nem notas.
+
+## 4. Jornada: painéis ao passar o mouse
+Em dois pontos (FIAP e ONE), ao passar o mouse aparecem 3 painéis grandes logo abaixo do cartão, em linha, e somem quando o mouse sai da área. Colégio Anglo e CNA não têm painel.
+- Posicionamento: camada flutuante logo abaixo do ponto, centralizada, largura ~`min(1000px, 92vw)`, acima da trilha e dos cartões vizinhos, sem empurrar o conteúdo. Os painéis entram em sequência (subida suave, leve escala), as imagens com uma pequena inclinação.
+- Intenção do mouse: abre após ~120 ms, fecha após ~250 ms, com uma "ponte" invisível entre o cartão e os painéis.
+- Teclado e toque: os pontos viram botões com `aria-expanded` e `aria-controls`. Abre com foco, Enter ou toque; fecha com Esc ou fora; um aberto por vez. No celular, os painéis ficam empilhados embaixo do ponto (acordeão que empurra o conteúdo), em uma coluna. "Reduzir movimento": aparece sem animação.
+- **FIAP:** `fiap-esquerda` à esquerda, `fiap-direita` à direita, e no centro o texto: "Estou indo para o segundo semestre. Uma oportunidade de estágio ajudaria muito no meu desenvolvimento e seria o ponto de partida da minha carreira em tecnologia." Tom delicado, sem exagero.
+- **ONE:** `one-navio` à esquerda, `one-mapa` à direita, e no centro minhas habilidades (sem as técnicas do comex): lidar com pessoas e equipes; metas diárias e fluxo de fechamento; clientes de várias partes do mundo, em vários idiomas (inglês avançado pelo CNA, 5 anos); uso diário de planilhas longas e complexas; treinamentos constantes (liderança, comportamental, comunicação); treino da nova jovem aprendiz; rigor de prazos em processos financeiros. Não cite nomes de pessoas nem de clientes. Não use a logo da ONE como marca do site.
+- Se alguma imagem não carregar, o painel mostra só o texto ou um painel de papel discreto, sem imagem quebrada.
+
+## 5. Registro
+No registro, mantenha a lista "Pendências antes de juntar com a main": posição do recorte da foto do NEXT, segundos dos trechos dos vídeos e atualizar o PDF do currículo.
+
+## 6. Entrega
+Mostre prints das Skills (em repouso e com o mouse), da Formação, e dos painéis da FIAP e da ONE abertos (desktop e celular). Rode o Lighthouse e me diga se piorou. Aguarde meu "validado".
+
+MENSAGEM COMPLEMENTAR (durante o bloco):
+Bloco anterior (hero, Skills em cartões e painéis da Jornada) validado. Faça o commit "Hero com espaço, Skills em cartões e painéis da Jornada" e suba só a preview-v2. Na lista SKILLS, mantenha a cópia sem JavaScript sincronizada: acrescente um teste simples (ou um script em scripts/) que compare a lista com a cópia e avise quando divergirem, e atualize as duas sempre juntas. Os ícones duplicados que pesam na abertura ficam para a Fase 6. Depois, siga com o segundo prompt (imagens, Skills com as disciplinas, Formação e painéis com fotos), esperando o meu "validado" no fim.
+
+O QUE FOI FEITO:
+- Commit do bloco anterior (bd7e2fa) e push só da preview-v2.
+- Imagens: em Downloads os arquivos se chamavam One1.png, one2.png,
+  fiap1.png e fiap2.png (sem hífen); foram usados. Viraram WebP em
+  assets/jornada/ (one-navio 115 KB, one-mapa 42 KB, fiap-esquerda
+  127 KB, fiap-direita 74 KB), até 1400 px, sem metadados, com width,
+  height e os alt pedidos. Os PNGs originais não entraram no projeto.
+  Crédito no rodapé: "Imagens da ONE e da FIAP usadas com autorização."
+- Skills: 8 categorias e 31 itens (entraram computação de borda, Design
+  Thinking e Comunicação: storytelling e pitch).
+- scripts/verificar-skills.mjs: compara a lista SKILLS com a cópia sem
+  JavaScript e avisa quando divergem; com --atualizar, reescreve a
+  cópia a partir da lista. Testado: detectou as 3 diferenças e depois
+  confirmou lista e cópia iguais.
+- Formação (depois das Skills, com item novo na barra da base): FIAP
+  (11 disciplinas, nomes exatamente como pedidos), 5 cursos com a
+  instituição e CNA (inglês avançado, 5 anos), no mesmo estilo e
+  movimento das Skills.
+- Painéis: FIAP com o evento NEXT (recorte ajustável pela variável
+  --recorte) e o laboratório; ONE com o navio e o mapa (inteiro, como
+  está). As fotos estão no HTML (funcionam sem JS); se alguma não
+  carregar, fica o papel discreto (desktop) ou só o texto (celular).
+- Registro: lista "Pendências antes de juntar com a main".
+- Lighthouse (celular / computador): desempenho 77 / 97 (igual ao bloco
+  anterior), acessibilidade 99, boas práticas 100, SEO 100. As fotos da
+  Jornada não são baixadas na abertura.
+
+RESULTADO:
+Resolveu (validado pelo André).
+
+APRENDIZADO:
+Um script que compara a lista com a cópia evita que as duas versões
+fiquem diferentes sem ninguém perceber. No prompt inicial, eu já diria
+onde ficam os dados editáveis e como mantê-los em um só lugar.

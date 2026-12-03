@@ -309,7 +309,11 @@
     .painel--foto { padding: 10px; }
     .painel__papel { position: relative; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: repeating-linear-gradient(135deg, rgba(11, 43, 38, .04) 0 10px, transparent 10px 20px), #eef7ef; }
     .painel__papel::before { content: ''; position: absolute; top: -8px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(233, 185, 73, .7); transform: rotate(-3deg); z-index: 2; }
-    .painel__papel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .painel__papel img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: var(--recorte, 50% 50%); }
+    .painel[data-slot="fiap-esquerda"] { --recorte: 50% 50%; }   /* ajuste o recorte da foto do NEXT aqui (x% y%) */
+    .painel__papel img + .painel__vazio { display: none; }   /* o rótulo do papel só aparece se a foto não carregar */
+    .painel[data-slot="one-mapa"] .painel__papel { background: #fff; }
+    .painel[data-slot="one-mapa"] img { object-fit: contain; }   /* o mapa aparece inteiro, como está */
     .painel__vazio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: rgba(11, 43, 38, .45); font-family: var(--f-mao); font-weight: 600; font-size: 22px; text-align: center; padding: 10px; }
     .painel__vazio svg { width: 34px; height: 34px; }
     .painel--esq .painel__papel { transform: rotate(-2deg); }
@@ -326,7 +330,7 @@
       .js .paineis.aberto .painel { opacity: 1; transform: none; }
     }
     @media (max-width: 899px) {
-      .painel--foto:not(.tem-foto) { display: none; }   /* no celular, sem foto ainda: só o texto */
+      .painel--foto.sem-foto { display: none; }   /* no celular, se a foto não carregar: só o texto */
       .js .paineis .painel { animation: painel-abre var(--dur-media) var(--ease-saida) both; }
       .js .paineis .painel:nth-child(2) { animation-delay: 60ms; }
       .js .paineis .painel:nth-child(3) { animation-delay: 120ms; }
@@ -543,6 +547,15 @@
         animation: brilho-gira 6s linear infinite;
       }
     }
+    /* Formação: mesmos cartões das Skills, com quadradinhos de texto (nomes longos) */
+    .formacao { background: linear-gradient(180deg, #a9d0b5 0%, #a9d0b5 100%); }
+    .formacao .wrap { display: flex; flex-direction: column; gap: 56px; }
+    .skcard--largo { grid-column: 1 / -1; }
+    .skcard__sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--v5); }
+    .skgrade--texto { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+    .skill--texto { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 64px; padding: 12px 14px; text-align: left; }
+    .skill--texto .skill__logo { width: 24px; height: 24px; flex: none; }
+    .skill__inst { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--v5); }
     @media (hover: none) { .skill:active { transform: scale(.96); box-shadow: inset 0 2px 6px rgba(5, 31, 32, .12); } }   /* toque: afunda */
     @keyframes pulinho { 40% { transform: translateY(-5px) scale(1.08); } 70% { transform: translateY(1px); } }
     @media (prefers-reduced-motion: no-preference) {
@@ -973,11 +986,11 @@
             <p>Bacharelado em Engenharia de Software, com previsão de conclusão em 2029.</p>
             <div class="paineis" id="paineis-fiap" role="region" aria-label="Mais sobre a FIAP">
               <div class="painel painel--foto painel--esq" data-slot="fiap-esquerda">
-                <div class="painel__papel"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M15 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></svg><span>FIAP</span></span></div>
+                <div class="painel__papel"><img src="assets/jornada/fiap-esquerda.webp" width="1280" height="719" loading="lazy" decoding="async" alt="Equipe e alunos no evento NEXT da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M15 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></svg><span>FIAP</span></span></div>
               </div>
               <div class="painel painel--texto"><p>Estou indo para o segundo semestre. Uma oportunidade de estágio ajudaria muito no meu desenvolvimento e seria o ponto de partida da minha carreira em tecnologia.</p></div>
               <div class="painel painel--foto painel--dir" data-slot="fiap-direita">
-                <div class="painel__papel"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg><span>Engenharia de Software</span></span></div>
+                <div class="painel__papel"><img src="assets/jornada/fiap-direita.webp" width="1400" height="787" loading="lazy" decoding="async" alt="Laboratório de inovação em energia da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg><span>Engenharia de Software</span></span></div>
               </div>
             </div>
           </li>
@@ -989,7 +1002,7 @@
             <a class="etapa__link" href="#projetos">Ver os projetos publicados <span aria-hidden="true">↑</span></a>
             <div class="paineis" id="paineis-one" role="region" aria-label="O que eu faço e aprendo na ONE">
               <div class="painel painel--foto painel--esq" data-slot="one-navio">
-                <div class="painel__papel"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></svg><span>Comércio exterior</span></span></div>
+                <div class="painel__papel"><img src="assets/jornada/one-navio.webp" width="1400" height="1049" loading="lazy" decoding="async" alt="Navio de contêineres da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></svg><span>Comércio exterior</span></span></div>
               </div>
               <div class="painel painel--texto">
                 <p class="painel__titulo">O que o dia a dia me ensina</p>
@@ -1003,8 +1016,8 @@
                   <li>rigor de prazos em processos financeiros.</li>
                 </ul>
               </div>
-              <div class="painel painel--foto painel--dir" data-slot="one-escritorio">
-                <div class="painel__papel"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg><span>Escritório</span></span></div>
+              <div class="painel painel--foto painel--dir" data-slot="one-mapa">
+                <div class="painel__papel"><img src="assets/jornada/one-mapa.webp" width="1018" height="492" loading="lazy" decoding="async" alt="Mapa das sedes regionais da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg><span>Sedes no mundo</span></span></div>
               </div>
             </div>
           </li>
@@ -1073,6 +1086,7 @@
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5m0 1a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1z"/><path d="M9 9h6v6h-6z"/><path d="M3 10h2"/><path d="M3 14h2"/><path d="M10 3v2"/><path d="M14 3v2"/><path d="M21 10h-2"/><path d="M21 14h-2"/><path d="M14 21v-2"/><path d="M10 21v-2"/></svg></span><span class="skill__nome">Wokwi</span></li>
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878"/></svg></span><span class="skill__nome">ThingSpeak</span></li>
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></svg></span><span class="skill__nome">sensores (DHT22, LDR, HC-SR04)</span></li>
+                <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></svg></span><span class="skill__nome">computação de borda (Edge Computing)</span></li>
               </ul>
             </article>
             <article class="skcard">
@@ -1083,6 +1097,7 @@
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6"/></svg></span><span class="skill__nome">heurísticas de Nielsen</span></li>
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg></span><span class="skill__nome">boas práticas</span></li>
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l16 0"/><path d="M4 12l10 0"/><path d="M4 17l6 0"/><path d="M17 15l3 3l-3 3"/></svg></span><span class="skill__nome">lógica de programação</span></li>
+                <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg></span><span class="skill__nome">Design Thinking</span></li>
               </ul>
             </article>
             <article class="skcard">
@@ -1092,6 +1107,56 @@
                 <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-5l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12z"/></svg></span><span class="skill__nome">prompts para IA</span></li>
               </ul>
             </article>
+            <article class="skcard">
+              <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/><path d="M8 12l3 -3l2 2l3 -3"/></svg></span>Comunicação</h3>
+              <ul class="skgrade">
+                <li class="skill"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/><path d="M8 12l3 -3l2 2l3 -3"/></svg></span><span class="skill__nome">storytelling e pitch</span></li>
+              </ul>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FORMAÇÃO ============ -->
+    <section class="secao formacao parada" id="formacao">
+      <div class="wrap">
+        <div class="cab cab--centro aparece">
+          <h2 class="titulo">Formação</h2>
+          <span class="mao">o que estou estudando</span>
+        </div>
+        <div class="skcards skcards--formacao">
+          <article class="skcard skcard--largo">
+            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span>FIAP · Engenharia de Software<span class="skcard__sub">2026 a 2029 · 1º ano · disciplinas</span></span></h3>
+            <ul class="skgrade skgrade--texto">
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Computational Thinking with Python</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Differentiated Problem Solving</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Edge Computing &amp; Computer Systems</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Front-end Design</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Software &amp; Total Experience Design</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Storytelling e Inspiração Empreendedora</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Web Development</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Nano Courses</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Formação Social e Sustentabilidade</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Design Thinking</span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Design Thinking - Process</span></li>
+            </ul>
+          </article>
+          <article class="skcard">
+            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span>Cursos</h3>
+            <ul class="skgrade skgrade--texto">
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Do Zero ao 100 em IA<span class="skill__inst">Daxus</span></span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Pleno Conhecimento sobre Automação em IA<span class="skill__inst">HashtagCursos</span></span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Conhecendo o Claude<span class="skill__inst">Alura</span></span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Landing Page e Front-end<span class="skill__inst">Alura</span></span></li>
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Python Completo<span class="skill__inst">Alura</span></span></li>
+            </ul>
+          </article>
+          <article class="skcard">
+            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span>CNA</h3>
+            <ul class="skgrade skgrade--texto">
+                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg></span><span class="skill__nome">Inglês avançado<span class="skill__inst">5 anos de formação</span></span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
@@ -1167,7 +1232,7 @@
           <p>© 2026 André Gonzales Bento. Todos os direitos reservados.</p>
           <p>Engenharia de Software · FIAP</p>
           <a href="#topo">Voltar ao topo ↑</a>
-          <p class="rodape__nota">Capas, pôsteres e cartas pertencem aos seus respectivos detentores e aparecem aqui de forma ilustrativa.</p>
+          <p class="rodape__nota">Capas, pôsteres e cartas pertencem aos seus respectivos detentores e aparecem aqui de forma ilustrativa. Imagens da ONE e da FIAP usadas com autorização.</p>
         </footer>
       </div>
     </section>
@@ -1179,6 +1244,7 @@
       <li><a href="#projetos" data-sec="projetos" aria-label="Projetos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg><span>Projetos</span></a></li>
       <li><a href="#jornada" data-sec="jornada" aria-label="Jornada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /></svg><span>Jornada</span></a></li>
       <li><a href="#skills" data-sec="skills" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /></svg><span>Skills</span></a></li>
+      <li><a href="#formacao" data-sec="formacao" aria-label="Formação"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></svg><span>Formação</span></a></li>
       <li><a href="#gostos" data-sec="gostos" aria-label="Gostos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></svg><span>Gostos</span></a></li>
       <li><a href="#contato" data-sec="contato" aria-label="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg><span>Contato</span></a></li>
     </ul>
@@ -1411,11 +1477,19 @@
         { categoria: "Dados e automação", icone: 'grafico', itens: [["Python", 'Python'], ["Excel", 'tabela'], ["Power BI (estudando)", 'pizza'], ["automação de processos", 'engrenagem']] },
         { categoria: "Ferramentas", icone: 'ferramenta', itens: [["Git/GitHub", 'GitHub'], ["VS Code", 'editor'], ["Obsidian", 'Obsidian'], ["n8n", 'n8n'], ["Vercel", 'triangulo']] },
         { categoria: "Banco de dados e nuvem", icone: 'banco', itens: [["Supabase", 'Supabase']] },
-        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["ThingSpeak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro']] },
-        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heurísticas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de programação", 'logica']] },
-        { categoria: "IA", icone: 'brilhos', itens: [["inteligência artificial", 'cerebro'], ["prompts para IA", 'balao']] }
+        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["ThingSpeak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro'], ["computação de borda (Edge Computing)", 'servidor']] },
+        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heurísticas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de programação", 'logica'], ["Design Thinking", 'lampada']] },
+        { categoria: "IA", icone: 'brilhos', itens: [["inteligência artificial", 'cerebro'], ["prompts para IA", 'balao']] },
+        { categoria: "Comunicação", icone: 'apresentacao', itens: [["storytelling e pitch", 'apresentacao']] }
       ];
       var ICONES_SKILL = {
+        'servidor': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></svg>',
+        'lampada': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></svg>',
+        'apresentacao': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/><path d="M8 12l3 -3l2 2l3 -3"/></svg>',
+        'livro': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg>',
+        'certificado': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg>',
+        'idioma': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3v2c0 4.418 -2.239 8 -5 8"/><path d="M5 9c0 2.144 2.952 3.908 6.7 4"/><path d="M12 20l4 -9l4 9"/><path d="M19.1 18h-6.2"/></svg>',
+        'escola': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg>',
         'CSS': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 0v20.16A3.84 3.84 0 0 0 3.84 24h16.32A3.84 3.84 0 0 0 24 20.16V3.84A3.84 3.84 0 0 0 20.16 0Zm14.256 13.08c1.56 0 2.28 1.08 2.304 2.64h-1.608c.024-.288-.048-.6-.144-.84-.096-.192-.288-.264-.552-.264-.456 0-.696.264-.696.84-.024.576.288.888.768 1.08.72.288 1.608.744 1.92 1.296q.432.648.432 1.656c0 1.608-.912 2.592-2.496 2.592-1.656 0-2.4-1.032-2.424-2.688h1.68c0 .792.264 1.176.792 1.176.264 0 .456-.072.552-.24.192-.312.24-1.176-.048-1.512-.312-.408-.912-.6-1.32-.816q-.828-.396-1.224-.936c-.24-.36-.36-.888-.36-1.536 0-1.44.936-2.472 2.424-2.448m5.4 0c1.584 0 2.304 1.08 2.328 2.64h-1.608c0-.288-.048-.6-.168-.84-.096-.192-.264-.264-.528-.264-.48 0-.72.264-.72.84s.288.888.792 1.08c.696.288 1.608.744 1.92 1.296.264.432.408.984.408 1.656.024 1.608-.888 2.592-2.472 2.592-1.68 0-2.424-1.056-2.448-2.688h1.68c0 .744.264 1.176.792 1.176.264 0 .456-.072.552-.24.216-.312.264-1.176-.048-1.512-.288-.408-.888-.6-1.32-.816-.552-.264-.96-.576-1.2-.936s-.36-.888-.36-1.536c-.024-1.44.912-2.472 2.4-2.448m-11.031.018c.711-.006 1.419.198 1.839.63.432.432.672 1.128.648 1.992H9.336c.024-.456-.096-.792-.432-.96-.312-.144-.768-.048-.888.24-.12.264-.192.576-.168.864v3.504c0 .744.264 1.128.768 1.128a.65.65 0 0 0 .552-.264c.168-.24.192-.552.168-.84h1.776c.096 1.632-.984 2.712-2.568 2.688-1.536 0-2.496-.864-2.472-2.472v-4.032c0-.816.24-1.44.696-1.848.432-.408 1.146-.624 1.857-.63"/></svg>',
         'ESP32': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691"/></svg>',
         'GitHub': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>',
@@ -1459,10 +1533,12 @@
                 return '<li class="skill"><span class="skill__logo">' + (ICONES_SKILL[it[1]] || ICONES_SKILL.certo || '') + '</span><span class="skill__nome">' + esc(it[0]) + '</span></li>';
               }).join('') + '</ul></article>';
         }).join('');
-        var cartoesSkill = gradeSkills.querySelectorAll('.skcard');
-        /* entram em sequência ao rolar */
+      }
+      /* Skills e Formação: cartões entram em sequência e o quadradinho ganha brilho que segue o cursor */
+      document.querySelectorAll('.skcards').forEach(function (grade) {
+        var cartoesSkill = grade.querySelectorAll('.skcard');
         if (!reduzir && 'IntersectionObserver' in window) {
-          gradeSkills.classList.add('skcards--anima');
+          grade.classList.add('skcards--anima');
           var obsSk = new IntersectionObserver(function (es) {
             var k = 0;
             es.forEach(function (e) {
@@ -1475,7 +1551,7 @@
         /* brilho dourado que segue o cursor no quadradinho (só mouse) */
         if (!reduzir && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
           var pendSk = false, alvoSk = null, exSk = 0, eySk = 0;
-          gradeSkills.addEventListener('pointermove', function (e) {
+          grade.addEventListener('pointermove', function (e) {
             alvoSk = e.target.closest('.skill'); exSk = e.clientX; eySk = e.clientY;
             if (!alvoSk || pendSk) return; pendSk = true;
             requestAnimationFrame(function () {
@@ -1486,24 +1562,16 @@
             });
           });
         }
-      }
+      });
 
       /* ---------- 0.5 Painéis da Jornada (FIAP e ONE) ----------
          Mouse: abre após 120 ms e fecha 250 ms depois de sair (a "ponte" do CSS segura no caminho).
          Teclado/toque: o título é um botão (aria-expanded); abre com foco, Enter ou toque; Esc ou clique fora fecha.
-         Só um aberto por vez. Fotos: preencha os caminhos abaixo (vazio = papel discreto, sem imagem). */
-      var FOTOS_JORNADA = {
-        'fiap-esquerda':  { src: '', alt: '' },
-        'fiap-direita':   { src: '', alt: '' },
-        'one-navio':      { src: '', alt: '' },
-        'one-escritorio': { src: '', alt: '' }
-      };
-      document.querySelectorAll('.painel--foto').forEach(function (pn) {
-        var f = FOTOS_JORNADA[pn.dataset.slot];
-        if (!f || !f.src) return;
-        var img = new Image(); img.src = f.src; img.alt = f.alt; img.loading = 'lazy'; img.decoding = 'async';
-        if (f.largura) { img.width = f.largura; img.height = f.altura; }
-        var papel = pn.querySelector('.painel__papel'); papel.innerHTML = ''; papel.appendChild(img); pn.classList.add('tem-foto');
+         Só um aberto por vez. Fotos em assets/jornada/ (se alguma não carregar, fica o papel discreto). */
+      document.querySelectorAll('.painel--foto img').forEach(function (img) {   // imagem que não carregar: fica o papel discreto
+        function falhou() { img.remove(); img.closest('.painel--foto').classList.add('sem-foto'); }
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') falhou();
+        img.addEventListener('error', falhou);
       });
       var etapasPainel = document.querySelectorAll('.etapa--painel'), etapaAberta = null;
       var desktopPainel = window.matchMedia('(min-width: 900px)'), comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
