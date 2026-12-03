@@ -746,3 +746,79 @@ Medir com o Lighthouse mostrou que o vídeo derrubava o desempenho no
 celular (de 57 para 79 depois do ajuste). No prompt inicial, eu já
 pediria "vídeos só carregam quando aparecem na tela" e uma meta de
 desempenho para o celular.
+
+---------------------------------------------------------------------
+FICHA 5 - BLOCO: HERO, SKILLS EM CARTÕES E PAINÉIS DA JORNADA
+---------------------------------------------------------------------
+PROBLEMA:
+No hero, o "Bento" encostava na foto em algumas larguras (35 px em
+1536 e 24 px em 960). As Skills eram uma lista de etiquetas misturando
+tecnologia, idiomas, comex e soft skills. A Jornada não mostrava o que
+eu vivo na FIAP e na ONE além de uma frase.
+
+PROMPT DE CORREÇÃO:
+Novo bloco, sem mudar cores nem a paleta. Mantenha o método leve (390, 768, 1280 e 1366 px), a regressão rápida, a FICHA no registro com minhas palavras exatas e espere meu "validado". Depois do "validado", commit e suba só a `preview-v2`. Não faça push na `main`.
+
+## 1. Hero: espaço entre o nome e a foto
+O "Bento" está encostando na foto do hero. Garanta pelo menos 40 px livres entre a ponta direita do nome e a borda esquerda do cartão da foto em 1280, 1366, 1440, 1536 e 1920 px, ajustando o tamanho do nome (por exemplo com `clamp` baseado na largura disponível) ou a posição da foto. Em larguras menores, a foto não pode cobrir o nome. A descida do nome atrás da montanha continua exatamente igual. Mostre prints antes e depois.
+
+## 2. Skills em cartões (substitui o formato atual)
+Referência de comportamento: cartões por categoria, com um cabeçalho de ícone e uma grade de quadradinhos pequenos (logo + nome). Mantenha as MINHAS cores e o estilo de papel claro do site; não use fundo escuro.
+- Categorias e conteúdo (só o que já listei, não adicione habilidades novas):
+  - **Front-end:** HTML, CSS, JavaScript, TypeScript, React, Tailwind, Vite.
+  - **Dados e automação:** Python, Excel, Power BI (estudando), automação de processos.
+  - **Ferramentas:** Git/GitHub, VS Code, Obsidian, n8n, Vercel.
+  - **Banco de dados e nuvem:** Supabase.
+  - **IoT:** ESP32, Wokwi, ThingSpeak, sensores (DHT22, LDR, HC-SR04).
+  - **Engenharia de software:** UML (Astah), backlog e escopo, heurísticas de Nielsen, boas práticas, lógica de programação.
+  - **IA:** inteligência artificial, prompts para IA.
+- REMOVA daqui: Idiomas, Comex e financeiro e Soft skills (vão para a Jornada e para a Experiência).
+- Mantenha os logos que já existem. Onde não houver logo, use um ícone simples.
+- Guarde os dados numa lista no JavaScript (categoria, ícone, itens), para eu acrescentar as matérias do 1º ano depois só editando a lista.
+- Movimento: os cartões entram em sequência ao rolar (reuse os tokens de movimento do `:root`). Ao passar o mouse (só `hover: hover`), o quadradinho levanta ~4 px, inclina de leve, ganha brilho dourado que segue o cursor e o logo dá um pulinho; o cartão da categoria ganha a borda com brilho suave. No toque, um leve afundar ao pressionar. "Reduzir movimento": sem deslocamento.
+- Acessibilidade: listas semânticas, nenhuma caixinha focável sem função, contraste conferido.
+
+## 3. Jornada: painéis ao passar o mouse
+Em dois pontos da Jornada (FIAP e ONE), ao passar o mouse, aparecem 3 painéis grandes logo abaixo do cartão, em linha, e somem quando o mouse sai da área. Colégio Anglo e CNA não têm painel.
+- Posicionamento: sobreposição (camada flutuante) logo abaixo do ponto, centralizada, largura ~`min(1000px, 92vw)`, acima da trilha e dos cartões vizinhos, sem empurrar o conteúdo da página. Os painéis entram em sequência (subida suave, leve escala), as imagens com uma pequena inclinação.
+- Intenção do mouse: abre após ~120 ms, fecha após ~250 ms, com uma "ponte" invisível entre o cartão e os painéis, para o painel não fechar quando o mouse passa para ele.
+- Teclado e toque: os pontos viram botões com `aria-expanded` e `aria-controls`. Abre com foco, Enter ou toque, fecha com Esc ou fora; só um aberto por vez. No celular os painéis ficam empilhados embaixo do ponto (acordeão que empurra o conteúdo), em uma coluna. "Reduzir movimento": aparece sem animação.
+- **FIAP:** painel esquerdo e direito com imagens, painel central com o texto: "Estou indo para o segundo semestre. Uma oportunidade de estágio ajudaria muito no meu desenvolvimento e seria o ponto de partida da minha carreira em tecnologia." Tom delicado, sem exagero.
+- **ONE:** painel esquerdo com a imagem de um navio, direito com a do escritório, e o central com minhas habilidades (sem as técnicas do comex): lidar com pessoas e equipes; metas diárias e fluxo de fechamento; clientes de várias partes do mundo, em vários idiomas (inglês avançado pelo CNA, 5 anos); uso diário de planilhas longas e complexas; treinamentos constantes (liderança, comportamental, comunicação); treino da nova jovem aprendiz; rigor de prazos em processos financeiros. Não cite nomes de pessoas nem de clientes.
+- Imagens: slots em `assets/jornada/` (`fiap-esquerda`, `fiap-direita`, `one-navio`, `one-escritorio`). Converta para WebP leve, sem metadados, com width e height e `alt`. Se a imagem de algum slot não existir ainda, o painel mostra só o texto ou um painel de papel discreto, sem imagem quebrada e sem inventar imagem. Se alguma imagem tiver crédito de terceiros, deixe uma linha no rodapé.
+
+## 4. Entrega
+Mostre prints do hero (antes e depois), das Skills (em repouso e com o mouse), e dos painéis da FIAP e da ONE abertos (desktop e celular). Rode o Lighthouse e me diga se piorou. Aguarde meu "validado".
+
+O QUE FOI FEITO:
+- Hero: no desktop, o tamanho do nome passa a caber na largura livre ao
+  lado da foto (clamp com a largura disponível). Espaço medido entre o
+  nome e a coluna da foto: 64 px (960 a 1440), 59 px (1536) e 163 px
+  (1920), no topo e no fim da descida. Abaixo de 960 px a foto fica
+  acima do nome. A lógica da descida não mudou.
+- Skills: 7 cartões de papel claro por categoria, cada um com ícone no
+  cabeçalho e quadradinhos (logo + nome), só com as habilidades
+  listadas. Saíram Idiomas, Comex e financeiro e Soft skills. Os 13
+  logos que já existiam foram mantidos; os demais itens têm ícones
+  simples. Os dados ficam na lista SKILLS no JavaScript. Entrada em
+  sequência, e com mouse: o quadradinho levanta, inclina, ganha brilho
+  que segue o cursor e o logo dá um pulinho; o cartão ganha a borda com
+  brilho. No toque, afunda ao pressionar. Nenhuma caixinha é focável.
+- Jornada: FIAP e ONE ganharam 3 painéis. No desktop, camada flutuante
+  centralizada (abre em 120 ms, fecha em 250 ms, com ponte invisível);
+  no celular, acordeão que empurra o conteúdo. Títulos viraram botões
+  com aria-expanded/aria-controls; abre com foco, Enter ou toque, fecha
+  com Esc ou clique fora, um por vez. A pasta assets/jornada/ ainda não
+  existe: no desktop aparece um papel discreto no lugar das fotos e, no
+  celular, só o texto. As fotos entram pela lista FOTOS_JORNADA.
+- Lighthouse (celular / computador): desempenho 77 / 96 (antes 79 /
+  97), acessibilidade 99, boas práticas 100, SEO 100.
+
+RESULTADO:
+Resolveu (validado pelo André). As fotos dos painéis entram no bloco
+seguinte.
+
+APRENDIZADO:
+Medir a distância em várias larguras mostrou que o problema aparecia
+em telas de notebook com escala (1536 px), que eu não testava. No
+prompt inicial, eu incluiria as larguras com escala do Windows.
