@@ -1,0 +1,8 @@
+# Arquivos binários: o git não mexe nas quebras de linha
+*.pdf binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.webm binary
+*.woff2 binary

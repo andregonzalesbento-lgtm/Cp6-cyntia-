@@ -1,0 +1,6 @@
+# Arquivos que ficam no repositório, mas NÃO são publicados no site (Vercel)
+Checkpoint6_registro_conversa.txt
+scripts/
+evidencias/
+.gitattributes
+.vercelignore
