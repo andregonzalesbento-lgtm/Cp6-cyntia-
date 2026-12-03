@@ -988,3 +988,101 @@ APRENDIZADO:
 Com 7 itens, a barra da base não cabia em telas pequenas; medir item a
 item mostrou quais ficavam de fora. No prompt inicial, eu já pensaria
 no número máximo de seções da navegação.
+
+---------------------------------------------------------------------
+FICHA 8 - FECHAMENTO: MOVIMENTO, GOSTOS, CELULAR, VELOCIDADE, SEO
+---------------------------------------------------------------------
+PROBLEMA:
+Faltavam o movimento do site (passo 7), a correção dos Gostos (página
+deslizando para o lado e aviso de acessibilidade), ajustes de celular
+(alvos de 44 px, trilha cruzando títulos e cartões, textos pequenos),
+velocidade no celular (nota 76 a 79), SEO completo e a proteção dos
+arquivos internos no deploy.
+
+PROMPT DE CORREÇÃO:
+FECHAMENTO: alterações finais, testes e publicação na main. Sem mudar cores nem a paleta. Se algum item já foi feito, não refaça. Método rápido durante o trabalho (390, 768, 1280 e 1366 px); a bateria completa só no fim.
+
+## 1. Pendências abertas
+- Termine o Passo 5 (Experiência, sem carrossel) e o commit do currículo novo, se ainda não estiverem feitos e commitados na `preview-v2`.
+- Segundos dos trechos dos vídeos: mantenha 0 a 25 s (provisório).
+
+## 2. Movimento do site todo (passo 7, versão enxuta)
+- Títulos de seção saindo de trás de uma faixa de cordilheira (SVG fino, ~0,6 em de altura), com o progresso pela posição na tela (~90% a ~60% da altura), curto e suave, no mesmo espírito do nome do hero. Em "reduzir movimento": títulos já visíveis.
+- Jornada: a linha que liga as paradas se desenha conforme se rola; as paradas entram em sequência.
+- Barra da base: indicador dourado que desliza até o item ativo, e uma linha fina de progresso de rolagem.
+- Botões primários "magnéticos" (até ~6 px, só com mouse).
+- Tudo só com `transform` e `opacity`, `animation-timeline` com plano B em IntersectionObserver, `will-change` só durante a animação. Não deixe o Lighthouse piorar.
+
+## 3. Gostos (defeitos já conhecidos)
+- Tire o `overflow-x: clip` do `body` e do `html` (ele vira `hidden` na janela e deixa a página deslizar ~36 px). Corte o excesso em um contêiner interno, e dê espaço para as capas não serem cortadas entre 768 e 1280 px.
+- Os cartões de Gostos com `role="button"` geram aviso de acessibilidade: corrija sem perder Enter, Espaço e `aria-pressed`.
+
+## 4. Celular
+- Botões da barra da base com no mínimo 44 px de área de toque.
+- Trilha no celular: não pode cruzar o título "Projetos" nem os cartões; mais fina e clara se necessário.
+- Todo texto de leitura com pelo menos 16 px, todo alvo de toque com pelo menos 44 px.
+
+## 5. Velocidade
+Reduza o peso da abertura: elimine a duplicação dos ícones das Skills (lista JS e versão sem JS) mantendo o `scripts/verificar-skills.mjs` funcionando; fonte com `font-display: swap`, `size-adjust` medido (não chutado) e pré-conexão. Meta: celular acima de 90 e computador acima de 95 no Lighthouse. Se não chegar, me diga o que falta e a nota atual, sem inventar.
+
+## 6. SEO e conteúdo
+- `lang="pt-BR"`, `title` e `meta description` coerentes com o site novo (19 anos, estágio em tecnologia, Engenharia de Software na FIAP), `canonical`, `og:` e `twitter:` com `og:image` absoluto no domínio https://portifolio-andre-mu.vercel.app . Confira se o `og-image.png` ainda representa o site (se estiver desatualizado, me avise, sem refazer).
+- JSON-LD `Person` com nome, e-mail, LinkedIn (`https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349`), GitHub, FIAP, sem telefone.
+- Procure por sobras: Pokébox, FORJA, "Minha mente", "segundo semestre", links antigos de repositórios, `SEU-DOMINIO`, telefone. Me mostre o resultado limpo.
+- Crie `robots.txt` e `sitemap.xml` simples.
+
+## 7. Privacidade do repositório (é PÚBLICO)
+- O `Checkpoint6_registro_conversa.txt`, `scripts/` e qualquer pasta de evidências NÃO podem ser servidos no site. Crie um `.vercelignore` para excluí-los do deploy. Me avise que o registro continua visível no GitHub público enquanto estiver no repositório, e me proponha mover uma cópia para fora do repositório se eu preferir.
+- Confirme que não há telefone, e-mail além do meu, nem links privados, em nenhum commit da `preview-v2`.
+
+## 8. QA final
+Rode a bateria completa: 10 larguras (320 a 1920, mais 1366×768) em três modos (normal, reduzir movimento, sem JS): nome desce, trilha (pá e X), tesouro, Gostos, mailto, barra da base, vídeos, links (todos os "Ver site", "Ver código", LinkedIn, GitHub e o download do currículo, sem login e sem 404), sem rolagem horizontal, sem erros no console, Lighthouse e acessibilidade. Corrija o que quebrar.
+
+## 9. Publicação, COM PAUSA
+1. Faça o commit final e suba na `preview-v2`. Me traga o endereço da prévia (pelo painel da Vercel, sem consultar a API do GitHub em laço) e o resumo dos testes.
+2. PARE e espere eu dizer "pode juntar". Não faça nada na `main` antes disso.
+3. Quando eu disser "pode juntar": faça o merge da `preview-v2` na `main` (sem forçar, sem apagar histórico) e suba. Espere a Vercel publicar e teste https://portifolio-andre-mu.vercel.app em uma requisição sem login: status 200, o novo conteúdo, o currículo baixando, e o `og:image` carregando. Me diga o resultado e como desfazer, caso eu precise (revert do merge ou rollback na Vercel).
+
+O QUE FOI FEITO:
+- Pendências: passo 5 e currículo commitados (930eb69 e 11bd1a3).
+  Trechos dos vídeos mantidos em 0 a 25 s.
+- Movimento: títulos sobem de trás de uma faixa fina de cordilheira
+  (animation-timeline com plano B em IntersectionObserver; parados em
+  "reduzir movimento"); a trilha se desenha conforme a página rola;
+  paradas da Jornada em sequência; barra com indicador dourado que
+  desliza e linha de progresso; botões primários magnéticos (até 6 px,
+  só com mouse). will-change só durante o movimento.
+- Gostos: overflow-x saiu do body e foi para o main (a página não
+  desliza mais); espaço extra nas laterais para as capas entre 768 e
+  1440 px (nenhuma cortada); o cartão ganhou um botão de verdade por
+  dentro (aria-pressed, Enter e Espaço continuam).
+- Celular: barra com 7 itens de 44 px (cabe em 320 px); trilha pela
+  margem direita, mais fina e clara, sem cruzar títulos nem cartões;
+  textos de leitura com 16 px; alvos de toque com 44 px (títulos da
+  Jornada, "role", marca do topo, links do rodapé).
+- Velocidade: ícones das Skills num sprite único (o HTML caiu 21 KB);
+  verificar-skills.mjs passou a conferir também o sprite; fontes
+  servidas pelo próprio site (WOFF2, só latino, font-display: swap),
+  com fontes de reserva de size-adjust medido no navegador; a trilha é
+  montada depois do carregamento; content-visibility nas seções abaixo
+  do hero. Lighthouse local (celular / computador): 90 (rodadas 90, 93
+  e 90) / 96; acessibilidade, boas práticas e SEO 100. No teste local o
+  HTML vai sem compressão; na Vercel ele é comprimido.
+- SEO: title, description, canonical, og: e twitter: atualizados,
+  JSON-LD Person (sem telefone), robots.txt e sitemap.xml.
+- Sobras: nenhuma (só a linha "Também no radar: RADAR · Pokébox",
+  pedida no passo 4B).
+- Privacidade: .vercelignore exclui o registro, scripts/ e evidencias/
+  do site; nenhum telefone, nenhum e-mail além do do André e nenhum
+  link privado em nenhum commit da preview-v2.
+- QA: 10 larguras x 3 modos sem falhas; todos os links abrem (o
+  LinkedIn bloqueia acessos automáticos com o código 999).
+
+RESULTADO:
+Resolveu (aguardando o "pode juntar" para publicar na main).
+
+APRENDIZADO:
+O teste "sem as fontes do Google" mostrou de onde vinha a lentidão no
+celular (de 78 para 98 sem elas). No prompt inicial, eu já pediria as
+fontes servidas pelo próprio site e uma meta de desempenho medida desde
+o começo.
