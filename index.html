@@ -783,7 +783,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .apresentacao, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
+    .zona .apresentacao, .zona .polaroide, .zona .album, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -1112,6 +1112,52 @@
       .dock a[aria-current] span { bottom: calc(100% + 52px); }   /* o rótulo flutuante sobe acima da pílula */
     }
     html:not(.js) .altimetro { display: none; }   /* sem JS o número não teria como subir */
+
+    /* =========================================================
+       13. POLAROIDES ao longo da trilha (lista POLAROIDES no JS)
+       >= 1440 px: soltas na margem livre (>= 160 px), alternando os lados. Abaixo disso: faixa pequena no fim da Jornada.
+       ========================================================= */
+    .polaroide {
+      position: relative; z-index: 2; display: block; width: 150px; margin: 0; padding: 8px 8px 0; border: 0; cursor: zoom-in;
+      background: var(--moldura, #fff); box-shadow: 0 10px 24px rgba(5, 31, 32, .22); transform: rotate(var(--giro, -2deg));
+      transition: transform var(--dur-media) var(--ease-saida), box-shadow var(--dur-media) var(--ease-saida); font: inherit; color: var(--v7);
+    }
+    .polaroide::before {                        /* fita, numa cor da paleta diferente em cada foto */
+      content: ''; position: absolute; top: -10px; left: 50%; width: 62px; height: 20px; margin-left: -31px; background: var(--fita-cor, rgba(233, 185, 73, .75)); transform: rotate(calc(var(--giro, -2deg) * -1.5));
+    }
+    .polaroide img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+    .polaroide__legenda { display: block; padding: 7px 2px 9px; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center; color: #163832; }
+    .polaroide:focus-visible { outline: 3px solid var(--sol-escuro); outline-offset: 4px; }
+    @media (hover: hover) { .polaroide:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 18px 34px rgba(5, 31, 32, .28); } }
+    .polaroide--margem, .zona .polaroide--margem { position: absolute; top: var(--topo, 20%); }
+    .polaroide--esq { left: calc((100% - 1088px) / 4 - 75px); }
+    .polaroide--dir { right: calc((100% - 1088px) / 4 - 75px); }
+    .album { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px; padding-top: 6px; }
+    .album[hidden] { display: none; }
+    .album .polaroide { width: clamp(92px, 22vw, 128px); padding: 6px 6px 0; }
+    .album .polaroide__legenda { font-size: 13px; padding: 6px 2px 8px; }
+    /* Revelação: a foto sai de sépia/apagada para a cor ao entrar na tela */
+    @keyframes foto-revela { from { filter: sepia(.85) saturate(.35) contrast(.85) brightness(1.08); } to { filter: brightness(var(--foto-brilho, 1)); } }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .polaroide img { animation: foto-revela linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      }
+      @supports not (animation-timeline: view()) {
+        .js .polaroide img { filter: sepia(.85) saturate(.35) contrast(.85) brightness(1.08); transition: filter 1.2s var(--ease-saida); }
+        .js .polaroide.revelou img { filter: brightness(var(--foto-brilho, 1)); }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) { .polaroide { transition: none; } }
+    :root[data-theme="dark"] { --foto-brilho: .92; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --foto-brilho: .92; } }
+    /* Diálogo para ampliar a foto */
+    .foto-dialogo { max-width: min(92vw, 980px); max-height: 92vh; padding: 12px 12px 0; border: 0; border-radius: 6px; background: var(--moldura, #fff); color: #163832; box-shadow: 0 24px 60px rgba(5, 31, 32, .5); overflow: visible; }
+    .foto-dialogo::backdrop { background: rgba(5, 31, 32, .78); }
+    .foto-dialogo figure { margin: 0; }
+    .foto-dialogo img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(92vh - 70px); margin: 0 auto; }
+    .foto-dialogo figcaption { padding: 10px 4px 12px; font-weight: 700; text-align: center; }
+    .foto-dialogo__fechar { position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--sol); color: var(--v8); font-size: 26px; line-height: 1; cursor: pointer; }
+    .foto-dialogo__fechar:focus-visible { outline: 3px solid var(--v1); outline-offset: 2px; }
 
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
@@ -1475,6 +1521,7 @@
             <a class="btn btn--sol" href="#contato">Falar comigo</a>
           </li>
         </ol>
+        <div class="album" id="album" aria-label="Fotos da trilha" role="group" hidden></div>
       </div>
     </section>
 
@@ -1709,6 +1756,10 @@
 
   </main>
 
+  <dialog class="foto-dialogo" id="foto-dialogo" aria-labelledby="foto-dialogo-legenda">
+    <button class="foto-dialogo__fechar" type="button" aria-label="Fechar foto"><span aria-hidden="true">×</span></button>
+    <figure><img src="" alt="" width="1280" height="720"><figcaption id="foto-dialogo-legenda"></figcaption></figure>
+  </dialog>
   <p class="sr" id="aviso" aria-live="polite"></p>
 
   <nav class="dock" id="dock" aria-label="Seções do portfólio">
@@ -2391,6 +2442,58 @@
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
         else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       });
+
+      /* ---------- 7.4 Polaroides ao longo da trilha (EDITE A LISTA) ----------
+         imagem, largura/altura reais, legenda curta e factual (só o lugar), alt descritivo,
+         seção onde fica na margem (telas >= 1440 px), lado e altura dentro da seção. */
+      var POLAROIDES = [
+        { img: 'assets/jornada/fiap-esquerda.webp', w: 1280, h: 719, legenda: 'NEXT FIAP', alt: 'Equipe e alunos no evento NEXT da FIAP', secao: 'projetos', lado: 'esq', topo: '14%', giro: '-2.5deg', fita: 'rgba(233, 185, 73, .75)' },   // trocar legenda
+        { img: 'assets/jornada/fiap-direita.webp', w: 1400, h: 787, legenda: 'Laboratório da FIAP', alt: 'Laboratório de inovação em energia da FIAP', secao: 'projetos', lado: 'dir', topo: '58%', giro: '2deg', fita: 'rgba(142, 182, 155, .8)' },   // trocar legenda
+        { img: 'assets/jornada/one-navio.webp', w: 1400, h: 1049, legenda: 'Navio da ONE', alt: 'Navio de contêineres da ONE', secao: 'jornada', lado: 'esq', topo: '40%', giro: '-1.5deg', fita: 'rgba(107, 160, 111, .75)' },   // trocar legenda
+        { img: 'assets/jornada/one-mapa.webp', w: 1018, h: 492, legenda: 'Mapa da ONE', alt: 'Mapa das sedes regionais da ONE', secao: 'experiencia', lado: 'dir', topo: '30%', giro: '2.5deg', fita: 'rgba(184, 130, 26, .7)' },   // trocar legenda
+        { img: 'assets/foto-descontraida.webp', w: 520, h: 650, legenda: 'Eu', alt: 'Foto de André Gonzales Bento sorrindo, de gorro e jaqueta, com um lago e montanhas nevadas ao fundo', secao: 'skills', lado: 'esq', topo: '45%', giro: '-2deg', fita: 'rgba(218, 241, 222, .85)' }   // trocar legenda
+      ];
+      var album = document.getElementById('album'), dialogoFoto = document.getElementById('foto-dialogo'), largo = window.matchMedia('(min-width: 1440px)');
+      var abriuFoto = null, obsFoto = null;
+      function polaroide(p) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'polaroide';
+        b.setAttribute('aria-label', 'Ampliar foto: ' + p.legenda);
+        b.style.setProperty('--giro', p.giro); b.style.setProperty('--fita-cor', p.fita);
+        b.innerHTML = '<img src="' + p.img + '" width="' + p.w + '" height="' + p.h + '" loading="lazy" decoding="async" alt=""><span class="polaroide__legenda" aria-hidden="true"></span>';
+        b.querySelector('.polaroide__legenda').textContent = p.legenda;
+        b.addEventListener('click', function () {
+          if (!dialogoFoto || !dialogoFoto.showModal) return;
+          var im = dialogoFoto.querySelector('img'); im.src = p.img; im.alt = p.alt; im.width = p.w; im.height = p.h;
+          dialogoFoto.querySelector('figcaption').textContent = p.legenda;
+          abriuFoto = b; dialogoFoto.showModal(); dialogoFoto.querySelector('.foto-dialogo__fechar').focus();
+        });
+        if (obsFoto) obsFoto.observe(b);
+        return b;
+      }
+      function montarPolaroides() {
+        document.querySelectorAll('.polaroide').forEach(function (el) { el.remove(); });
+        if (!album) return;
+        if (largo.matches) {                      /* na margem livre de cada seção */
+          album.hidden = true;
+          POLAROIDES.forEach(function (p) {
+            var sec = document.getElementById(p.secao); if (!sec) return;
+            var b = polaroide(p); b.classList.add('polaroide--margem', 'polaroide--' + p.lado); b.style.setProperty('--topo', p.topo); sec.appendChild(b);
+          });
+        } else {                                  /* faixa pequena no fluxo, no fim da Jornada */
+          POLAROIDES.forEach(function (p) { album.appendChild(polaroide(p)); });
+          album.hidden = false;
+        }
+      }
+      if (!(window.CSS && CSS.supports('animation-timeline: view()')) && !reduzir && 'IntersectionObserver' in window) {
+        obsFoto = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('revelou'); obsFoto.unobserve(e.target); } }); }, { threshold: .4 });
+      }
+      montarPolaroides();
+      if (largo.addEventListener) largo.addEventListener('change', montarPolaroides);
+      if (dialogoFoto) {
+        dialogoFoto.querySelector('.foto-dialogo__fechar').addEventListener('click', function () { dialogoFoto.close(); });
+        dialogoFoto.addEventListener('click', function (e) { if (e.target === dialogoFoto) dialogoFoto.close(); });   /* clique fora da foto fecha */
+        dialogoFoto.addEventListener('close', function () { if (abriuFoto && document.contains(abriuFoto)) abriuFoto.focus(); });
+      }
 
       /* ---------- 7.5 Ícone de e-mail: copia o endereço e avisa "copiado!" ---------- */
       var aviso = document.getElementById('aviso');
