@@ -783,7 +783,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .apresentacao, .zona .navio, .zona .polaroide, .zona .album, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
+    .zona .apresentacao, .zona .navio, .zona .arquipelago, .zona .nota-fonte, .zona .polaroide, .zona .album, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -987,7 +987,6 @@
       .jornada { background: linear-gradient(180deg, var(--fundo-2) 0%, var(--fundo-3) 100%); }
       .experiencia { background: var(--fundo-3); }
       .skills { background: linear-gradient(180deg, var(--fundo-3) 0%, var(--fundo-4) 100%); }
-      .formacao { background: var(--fundo-4); }
       .gostos { background: linear-gradient(180deg, var(--fundo-4) 0%, var(--fundo-5) 100%); }
       .cordilheira { background: var(--fundo-5); }
       .cordilheira path:nth-of-type(1) { fill: light-dark(#6BA06F, var(--v5)); }
@@ -1242,6 +1241,86 @@
       background: repeating-linear-gradient(135deg, var(--sol) 0 10px, color-mix(in oklab, var(--sol) 75%, var(--v1)) 10px 20px);
     }
 
+    /* =========================================================
+       15. FORMAÇÃO: ARQUIPÉLAGO (uma ilha por ano) - a trilha chega ao mar e um barco navega de ilha em ilha
+       ========================================================= */
+    .formacao { --mar: color-mix(in oklab, var(--v2) 72%, var(--v3)); background: linear-gradient(180deg, #a9d0b5 0, var(--mar) 420px, var(--mar) calc(100% - 260px), #a9d0b5 100%); }
+    .formacao__sub { max-width: 46ch; margin-top: 14px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 600; line-height: 1.4; text-wrap: balance; }
+    .formacao__selo { margin-top: 10px; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--v7); color: var(--v1); }
+    .arquipelago { position: relative; z-index: 2; width: 100%; }
+    .rota { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .rota__linha { fill: none; stroke: var(--v1); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .5 10; opacity: .9; }
+    html:not(.js) .rota, html:not(.js) .barco { display: none; }
+    .barco { position: absolute; top: 0; left: 0; z-index: 1; width: 48px; height: 36px; margin: -30px 0 0 -24px; pointer-events: none; will-change: transform; }
+    .barco svg { width: 100%; height: 100%; display: block; }
+    .barco__vela { fill: var(--v1); } .barco__vela2 { fill: var(--sol); } .barco__casco { fill: var(--v7); }
+    .ilhas { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(40px, 6vw, 72px); margin: 0; padding: 0 0 0 34px; list-style: none; }
+    .ilha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: center; }
+    .ilha__terra { position: relative; width: min(220px, 70%); }
+    .ilha__terra svg { display: block; width: 100%; height: auto; overflow: visible; }
+    @media (min-width: 900px) {
+      .ilhas { padding-left: 0; }
+      .ilha { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 4vw, 56px); }
+      .ilha__terra { width: min(300px, 100%); justify-self: center; }
+      .ilha:nth-child(even) .ilha__terra { order: 2; }
+    }
+    .ilha__cartao {
+      position: relative; padding: var(--pad-conteiner); border-radius: 6px;
+      background: var(--papel, #f5fbf4); border: 1.5px solid var(--papel-borda, var(--v8)); box-shadow: 0 12px 28px rgba(5, 31, 32, .14);
+    }
+    .ilha__titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 14px; font-size: clamp(20px, 2vw, 24px); font-weight: 800; letter-spacing: -.01em; color: var(--tinta, var(--v7)); }
+    .ilha__estado { padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+    .ilha__estado--feito { background: var(--v3); color: var(--v8); }
+    .ilha__estado--aqui { position: relative; background: var(--sol); color: var(--v8); }
+    .ilha__estado--longe { border: 1.5px dashed currentColor; color: var(--tinta-3, var(--v5)); }
+    .ilha__lista { margin: 0; padding: 0; list-style: none; color: var(--tinta, var(--v7)); }
+    .ilha__lista--grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-caixinha); }
+    @media (min-width: 560px) { .ilha__lista--grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ilha__lista--grade li { padding: 9px 12px; border-radius: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; background: var(--caixa, #fff); border: 1px solid var(--caixa-borda, rgba(11, 43, 38, .18)); }
+    .ilha__lista--chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ilha__lista--chips li { padding: 7px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.3; background: var(--caixa, #fff); border: 1.5px solid var(--sol-escuro); }
+    .ilha__lista--colunas { columns: 2 220px; column-gap: 28px; }
+    .ilha__lista--colunas li, .ilha__lista--numerada li { position: relative; break-inside: avoid; padding: 4px 0 4px 20px; font-size: 16px; line-height: 1.4; }
+    .ilha__lista--colunas li::before { content: ''; position: absolute; left: 2px; top: .8em; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--tinta-3, var(--v5)); }
+    .ilha__lista--numerada { counter-reset: ano; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 28px; }
+    .ilha__lista--numerada li { counter-increment: ano; padding-left: 30px; }
+    .ilha__lista--numerada li::before { content: counter(ano); position: absolute; left: 0; top: 5px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 12px; font-weight: 800; background: var(--placa, var(--v7)); color: var(--v1); }
+    .ilha__construi { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--caixa-borda, rgba(11, 43, 38, .25)); }
+    .ilha__construi h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-3, var(--v5)); }
+    .ilha__construi ul { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .ilha__construi a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--tinta, var(--v7)); text-underline-offset: 4px; }
+    .ilha__marco { margin-top: 16px; padding: 12px 14px; border-radius: 6px; border-left: 4px solid var(--sol); background: var(--caixa, #fff); color: var(--tinta, var(--v7)); font-size: 16px; }
+    /* tons das ilhas (da paleta) */
+    .ilha--1 { --t-terra: var(--v3); } .ilha--2 { --t-terra: var(--v4); } .ilha--3 { --t-terra: color-mix(in oklab, var(--v2) 60%, var(--v1)); } .ilha--4 { --t-terra: var(--v5); }
+    .i-terra { fill: var(--t-terra); } .i-areia { fill: color-mix(in oklab, var(--sol) 30%, var(--v1)); } .i-rocha { fill: var(--v6); }
+    .i-pinheiro { fill: var(--v6); } .i-neve { fill: var(--v1); opacity: .8; }
+    .i-tronco { fill: none; stroke: var(--v6); stroke-width: 3; stroke-linecap: round; } .i-folha { fill: none; stroke: var(--v5); stroke-width: 3.5; stroke-linecap: round; }
+    .i-mastro { fill: none; stroke: var(--v7); stroke-width: 2.5; stroke-linecap: round; } .i-bandeira { fill: var(--sol); }
+    .i-onda { fill: none; stroke: var(--v1); stroke-width: 2; stroke-linecap: round; opacity: .7; }
+    .i-farol { fill: var(--v1); } .i-farol-faixa { fill: var(--v7); } .i-luz { fill: var(--sol); }
+    .i-pulso { fill: var(--sol); opacity: .35; transform-box: fill-box; transform-origin: center; animation: farol 2.6s ease-out infinite; }
+    @keyframes farol { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(1.6); opacity: 0; } }
+    .ilha__nevoa {                              /* névoa: só decoração por cima da ilha, nunca do texto */
+      position: absolute; inset: 10% -6% 0; pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+      background: linear-gradient(180deg, transparent 0%, rgba(218, 241, 222, .55) 45%, rgba(218, 241, 222, .2) 70%, transparent 100%);
+    }
+    .ilha--3 .ilha__terra svg, .ilha--4 .ilha__terra svg { opacity: .85; }
+    @media (prefers-reduced-motion: reduce) { .i-pulso { animation: none; opacity: .3; } }
+    .ao-longo { position: relative; z-index: 2; margin-top: clamp(40px, 6vw, 64px); padding: var(--pad-conteiner); border-radius: 6px; background: var(--papel, #f5fbf4); border: 1.5px solid var(--papel-borda, var(--v8)); }
+    .ao-longo h3 { margin-bottom: 12px; font-size: 18px; font-weight: 800; color: var(--tinta, var(--v7)); }
+    .ao-longo ul { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ao-longo li { padding: 7px 14px; border-radius: 999px; font-size: 15px; font-weight: 600; background: var(--caixa, #fff); border: 1px solid var(--caixa-borda, rgba(11, 43, 38, .18)); color: var(--tinta, var(--v7)); }
+    .nota-fonte { position: relative; z-index: 2; font-size: 14px; color: var(--tinta-2, var(--v6)); }
+    @supports (color: light-dark(#000, #fff)) {
+      .formacao { --mar: light-dark(color-mix(in oklab, var(--v2) 72%, var(--v3)), color-mix(in oklab, var(--v5) 40%, var(--v7)));
+        background: linear-gradient(180deg, var(--fundo-4) 0, var(--mar) 420px, var(--mar) calc(100% - 260px), var(--fundo-4) 100%); }
+      .formacao__selo { background: var(--placa); }
+      .i-mastro { stroke: light-dark(var(--v7), var(--v1)); }
+      .ilha__nevoa { background: linear-gradient(180deg, transparent 0%, light-dark(rgba(218, 241, 222, .55), rgba(218, 241, 222, .18)) 45%, transparent 100%); }
+      .barco__casco { fill: light-dark(var(--v7), var(--v8)); }
+    }
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
@@ -1415,7 +1494,7 @@
         <!-- Cada projeto é um cartão de papel com fita. O elemento de fora (.pcard) faz a entrada ao rolar;
              o de dentro (.pcard__papel) faz a inclinação com o mouse. Vídeos: lista PROJETOS no JavaScript. -->
         <div class="pcards">
-          <article class="pcard pcard--destaque" data-slug="sumauma">
+          <article class="pcard pcard--destaque" data-slug="sumauma" id="projeto-sumauma">
             <div class="pcard__papel">
               <span class="pcard__luz" aria-hidden="true"></span>
               <div class="pcard__midia">
@@ -1440,7 +1519,7 @@
             </div>
           </article>
 
-          <article class="pcard pcard--destaque" data-slug="oceanguard">
+          <article class="pcard pcard--destaque" data-slug="oceanguard" id="projeto-oceanguard">
             <div class="pcard__papel">
               <span class="pcard__luz" aria-hidden="true"></span>
               <div class="pcard__midia">
@@ -1464,7 +1543,7 @@
             </div>
           </article>
 
-          <article class="pcard pcard--pequeno" data-slug="a-escolha-certa">
+          <article class="pcard pcard--pequeno" data-slug="a-escolha-certa" id="projeto-a-escolha-certa">
             <div class="pcard__papel">
               <span class="pcard__luz" aria-hidden="true"></span>
               <div class="pcard__midia">
@@ -1495,7 +1574,7 @@
             </div>
           </article>
 
-          <article class="pcard pcard--pequeno" data-slug="techstore">
+          <article class="pcard pcard--pequeno" data-slug="techstore" id="projeto-techstore">
             <div class="pcard__papel">
               <span class="pcard__luz" aria-hidden="true"></span>
               <div class="pcard__midia">
@@ -1783,26 +1862,102 @@
       <div class="wrap">
         <div class="cab cab--centro aparece">
           <h2 class="titulo"><span class="titulo__mascara"><span class="titulo__texto">Formação</span><svg class="titulo__crista" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V9l18-5 14 6 20-8 16 7 18-5 14 6 22-9 16 8 18-6 14 5 20-7 16 6 16-4 18 6V14Z"/></svg></span></h2>
-          <span class="mao">o que estou estudando</span>
+          <p class="formacao__sub">Engenharia de Software (Full Stack &amp; DevSecOps), FIAP · 4 anos · 3.200 h/aula · previsão 2029</p>
+          <p class="formacao__selo">Selo nota 5 no ENADE (fonte: fiap.com.br)</p>
         </div>
-        <div class="skcards skcards--formacao">
-          <article class="skcard skcard--largo">
-            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span>FIAP · Engenharia de Software<span class="skcard__sub">2026 a 2029 · 1º ano · disciplinas</span></span></h3>
-            <ul class="skgrade skgrade--texto skgrade--disciplinas">
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Computational Thinking with Python</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Differentiated Problem Solving</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Edge Computing &amp; Computer Systems</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Front-end Design</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Software &amp; Total Experience Design</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Storytelling e Inspiração Empreendedora</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Web Development</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Nano Courses</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Formação Social e Sustentabilidade</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Design Thinking</span></li>
-                <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6l0 13"/><path d="M12 6l0 13"/><path d="M21 6l0 13"/></svg></span><span class="skill__nome">Design Thinking - Process</span></li>
+                <!-- Arquipélago: uma ilha por ano. Conteúdo estático (funciona sem JS); o JS só move o barco pela rota. -->
+        <div class="arquipelago" id="arquipelago">
+          <svg class="rota" aria-hidden="true" focusable="false"><path class="rota__linha" d=""/></svg>
+          <div class="barco" aria-hidden="true"><svg viewBox="0 0 48 36"><path class="barco__vela" d="M24 3 V25 H8 Z"/><path class="barco__vela2" d="M27 8 V25 H38 Z"/><path class="barco__casco" d="M4 27 H44 L38 34 H10 Z"/></svg></div>
+          <ol class="ilhas">
+            <li class="ilha ilha--1">
+              <div class="ilha__terra"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M22 120h56M150 123h70M96 127h40"/><path class="i-areia" d="M18 110 C40 94 72 88 120 88 C168 88 200 96 222 110 Z"/><path class="i-terra" d="M44 98 C60 62 96 46 124 48 C156 50 180 72 196 98 Z"/><path class="i-tronco" d="M86 66 q5 -18 -2 -34"/><path class="i-folha" d="M84 32 q-16 -4 -24 6 M84 32 q14 -8 24 0 M84 32 q-6 -12 -18 -14 M84 32 q8 -12 20 -10"/><path class="i-tronco" d="M110 58 q3 -12 -1 -24"/><path class="i-folha" d="M109 34 q-11 -3 -17 4 M109 34 q10 -6 17 0 M109 34 q6 -9 14 -7"/><path class="i-mastro" d="M158 56 V22"/><path class="i-bandeira" d="M158 22 l20 6 l-20 6z"/></svg></div>
+              <div class="ilha__cartao">
+                <h3 class="ilha__titulo">Ilha 1 · 1º ano · 2026 <span class="ilha__estado ilha__estado--feito">concluída</span></h3>
+                <ul class="ilha__lista ilha__lista--grade">
+                <li>Computational Thinking with Python</li>
+                <li>Differentiated Problem Solving</li>
+                <li>Edge Computing &amp; Computer Systems</li>
+                <li>Front-end Design</li>
+                <li>Software &amp; Total Experience Design</li>
+                <li>Storytelling e Inspiração Empreendedora</li>
+                <li>Web Development</li>
+                <li>Nano Courses</li>
+                <li>Formação Social e Sustentabilidade</li>
+                <li>Design Thinking</li>
+                <li>Design Thinking - Process</li>
+                </ul>
+                <div class="ilha__construi">
+                  <h4>O que eu já construí</h4>
+                  <ul>
+                  <li><a href="#projeto-sumauma">SumaUma</a></li>
+                  <li><a href="#projeto-oceanguard">OceanGuard</a></li>
+                  <li><a href="#projeto-a-escolha-certa">A Escolha Certa</a></li>
+                  <li><a href="#projeto-techstore">TechStore</a></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+            <li class="ilha ilha--2">
+              <div class="ilha__terra"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M20 121h60M146 124h74M90 127h44"/><path class="i-rocha" d="M20 112 L44 86 L70 94 L96 72 L132 80 L160 66 L190 88 L222 112 Z"/><path class="i-terra" d="M40 112 L62 94 L96 84 L130 90 L162 78 L200 112 Z"/><circle class="i-pulso" cx="151" cy="27" r="16"/><path class="i-farol" d="M140 80 L144 32 H158 L162 80 Z"/><path class="i-farol-faixa" d="M142.6 60 H159.4 L160 68 H142 Z M143.6 42 H158.4 L158.8 48 H143.2 Z"/><rect class="i-farol" x="143" y="23" width="16" height="9"/><path class="i-farol-faixa" d="M141 23 L151 15 L161 23Z"/><circle class="i-luz" cx="151" cy="27.5" r="3.6"/></svg></div>
+              <div class="ilha__cartao">
+                <h3 class="ilha__titulo">Ilha 2 · 2º ano · 2027–2028 <span class="ilha__estado ilha__estado--aqui">você está aqui</span></h3>
+                <ul class="ilha__lista ilha__lista--chips">
+                <li>Agile Methodology With Squad Framework</li>
+                <li>AR/VR Modelling And Simulation</li>
+                <li>Dynamic Programming</li>
+                <li>Data Science &amp; Statistical Computing</li>
+                <li>Database Design</li>
+                <li>Domain Driven Design - Java</li>
+                <li>Network Architect Solutions</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ilha ilha--3">
+              <div class="ilha__terra"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M26 120h50M156 123h60M98 127h36"/><path class="i-areia" d="M16 112 C60 100 180 100 224 112Z"/><path class="i-terra" d="M30 106 L78 46 L104 78 L134 32 L196 106 Z"/><path class="i-neve" d="M134 32 L122 52 L130 50 L136 56 L146 48Z M78 46 L70 58 L80 56 L86 60Z"/><path class="i-pinheiro" d="M58 106 l8 -22 l8 22Z M172 106 l7 -20 l7 20Z M150 106 l6 -16 l6 16Z"/></svg><span class="ilha__nevoa" aria-hidden="true"></span></div>
+              <div class="ilha__cartao">
+                <h3 class="ilha__titulo">Ilha 3 · 3º ano · 2028 <span class="ilha__estado ilha__estado--longe">no horizonte</span></h3>
+                <ul class="ilha__lista ilha__lista--colunas">
+                <li>Arquitetura Orientada a Serviços (SOA) e Web Services</li>
+                <li>Cybersecurity</li>
+                <li>C# Software Development</li>
+                <li>Inteligência Artificial &amp; Machine Learning</li>
+                <li>Mobile Development &amp; IOT</li>
+                <li>Operating Systems</li>
+                <li>Physical Computing: IOT &amp; IOB</li>
+                <li>Testing, Compliance &amp; Quality Assurance</li>
+                </ul>
+              </div>
+            </li>
+            <li class="ilha ilha--4">
+              <div class="ilha__terra"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M20 120h58M150 123h68M94 127h44"/><path class="i-areia" d="M14 112 C70 98 170 98 226 112Z"/><path class="i-terra" d="M34 106 L62 60 H178 L206 106 Z"/><path class="i-pinheiro" d="M76 60 l7 -18 l7 18Z M156 60 l6 -15 l6 15Z M168 60 l5 -12 l5 12Z"/><path class="i-mastro" d="M120 60 V18"/><path class="i-bandeira" d="M120 18 l24 7 l-24 7z"/></svg></div>
+              <div class="ilha__cartao">
+                <h3 class="ilha__titulo">Ilha 4 · 4º ano · 2029 <span class="ilha__estado ilha__estado--longe">no horizonte</span></h3>
+                <ol class="ilha__lista ilha__lista--numerada">
+                <li>Generative AI For Engineering</li>
+                <li>Big Data Architecture &amp; Data Integration</li>
+                <li>Business Intelligence &amp; Startup Development</li>
+                <li>Applied Computer Vision</li>
+                <li>Robotic Process Automation</li>
+                <li>Secure DevOps Tools &amp; Cloud Computing</li>
+                <li>Project-Based Maker Lab</li>
+                </ol>
+                <p class="ilha__marco"><strong>Startup One:</strong> projeto final da graduação, transformado em startup</p>
+              </div>
+            </li>
+          </ol>
+          <div class="ao-longo">
+            <h3>Ao longo de todo o curso</h3>
+            <ul>
+              <li>Global Solution (avaliação final semestral)</li>
+              <li>Challenges com empresas parceiras</li>
+              <li>NEXT FIAP Festival</li>
+              <li>Hackathons &amp; Meetups</li>
             </ul>
-          </article>
-          <article class="skcard skcard--largo">
+          </div>
+        </div>
+<div class="skcards skcards--formacao">
+                    <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span>Cursos e idiomas</h3>
             <ul class="skgrade skgrade--texto skgrade--cursos">
                 <li class="skill skill--texto"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5"/><path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73"/><path d="M6 9l12 0"/><path d="M6 12l3 0"/><path d="M6 15l2 0"/></svg></span><span class="skill__nome">Do Zero ao 100 em IA<span class="skill__inst">Daxus</span></span></li>
@@ -1814,6 +1969,7 @@
             </ul>
           </article>
         </div>
+        <p class="nota-fonte">Grade conforme fiap.com.br (consultada em 03/12/2026).</p>
       </div>
     </section>
 
@@ -2581,6 +2737,41 @@
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
         else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       });
+
+      /* ---------- 7.2 Formação: o barco navega de ilha em ilha pela rota pontilhada ----------
+         A rota passa pelo meio de cada ilha (no celular, desce pela margem esquerda). O barco anda com a rolagem
+         (requestAnimationFrame + ouvinte passivo; só transform). Com "reduzir movimento", fica parado na Ilha 2. */
+      var arq = document.getElementById('arquipelago');
+      if (arq) {
+        var rotaSvg = arq.querySelector('.rota'), rotaLinha = arq.querySelector('.rota__linha'), barco = arq.querySelector('.barco');
+        var rotaL = 0, pontos = [], pendBarco = false;
+        var montarRota = function () {
+          var ra = arq.getBoundingClientRect(), W = arq.clientWidth, H = arq.clientHeight, movel = W < 600;
+          pontos = [].map.call(arq.querySelectorAll('.ilha__terra'), function (t) { var q = t.getBoundingClientRect(); return [q.left - ra.left + q.width / 2, q.top - ra.top + q.height * .6]; });
+          if (!pontos.length) return;
+          var d;
+          if (movel) { d = 'M14 ' + pontos[0][1].toFixed(1) + ' L14 ' + pontos[pontos.length - 1][1].toFixed(1); pontos = pontos.map(function (p) { return [14, p[1]]; }); }
+          else {
+            d = 'M' + pontos[0][0].toFixed(1) + ' ' + pontos[0][1].toFixed(1);
+            for (var i = 1; i < pontos.length; i++) { var p0 = pontos[i - 1], p1 = pontos[i], my = ((p0[1] + p1[1]) / 2).toFixed(1); d += ' C' + p0[0].toFixed(1) + ' ' + my + ' ' + p1[0].toFixed(1) + ' ' + my + ' ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1); }
+          }
+          rotaSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); rotaLinha.setAttribute('d', d); rotaL = rotaLinha.getTotalLength();
+          moverBarco();
+        };
+        var moverBarco = function () {
+          pendBarco = false; if (!rotaL) return;
+          var x, y;
+          if (reduzir) { x = pontos[1 % pontos.length][0]; y = pontos[1 % pontos.length][1]; }
+          else {
+            var q = arq.getBoundingClientRect(), k = Math.max(0, Math.min(1, (window.innerHeight * .55 - q.top) / Math.max(1, q.height - window.innerHeight * .3)));
+            var pt = rotaLinha.getPointAtLength(k * rotaL); x = pt.x; y = pt.y;
+          }
+          barco.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+        };
+        if (!reduzir) window.addEventListener('scroll', function () { if (!pendBarco) { pendBarco = true; requestAnimationFrame(moverBarco); } }, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(function () { requestAnimationFrame(montarRota); }).observe(arq);
+        else { montarRota(); window.addEventListener('resize', montarRota); }
+      }
 
       /* ---------- 7.3 Containers do navio (Experiência) ----------
          Começam fechados (com JS e sem "reduzir movimento"); clique/Enter/Espaço abre; mais de um pode ficar aberto; Esc fecha o focado. */
