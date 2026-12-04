@@ -783,7 +783,7 @@
     .parada::before, .parada::after { display: none; }   /* trilhas antigas, trocadas pela nova */
     .zona { position: relative; }
     .trilha { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
-    .zona .apresentacao, .zona .polaroide, .zona .album, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
+    .zona .apresentacao, .zona .navio, .zona .polaroide, .zona .album, .zona .cab, .zona .numeros, .zona .etapa, .zona .pcard, .zona .skcard, .zona .exp__cabecalho, .zona .papel, .zona .tambem { position: relative; z-index: 2; }   /* tudo acima da trilha (z-index 1) */
 
     /* nome do hero: a descida é feita pelo JS (--nome-y) conforme a rolagem */
     .cena__nome .wrap { transform: translateY(var(--nome-y, 0px)); will-change: transform; }
@@ -1158,6 +1158,89 @@
     .foto-dialogo figcaption { padding: 10px 4px 12px; font-weight: 700; text-align: center; }
     .foto-dialogo__fechar { position: absolute; top: -16px; right: -16px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--sol); color: var(--v8); font-size: 26px; line-height: 1; cursor: pointer; }
     .foto-dialogo__fechar:focus-visible { outline: 3px solid var(--v1); outline-offset: 2px; }
+
+    /* =========================================================
+       14. EXPERIÊNCIA: NAVIO CARGUEIRO COM CONTAINERS
+       Cada container é um <button aria-expanded>; as portas giram (rotateY) e mostram a descrição.
+       Sem JS ou com "reduzir movimento": todos abertos, sem animação.
+       ========================================================= */
+    .navio { position: relative; z-index: 2; width: 100%; }
+    .navio__titulo { margin-bottom: 6px; }
+    .navio__dica { margin: 0 0 14px; font-size: 15px; color: var(--tinta-3, var(--v5)); }
+    html:not(.js) .navio__dica { display: none; }
+    .navio__conves { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; gap: 10px; padding: 0 clamp(14px, 4%, 48px) 0 clamp(28px, 7%, 84px); }
+    @media (min-width: 640px) { .navio__conves { grid-template-columns: minmax(0, 1fr) clamp(64px, 8vw, 96px); } }
+    .conteineres { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--espaco-caixinha); margin: 0; padding: 0; list-style: none; }
+    @media (min-width: 1024px) { .conteineres { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .cont {
+      position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 3px; color: var(--cont-tinta);
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 5px, rgba(5, 31, 32, .1) 5px 10px), var(--cor);
+      box-shadow: inset 0 0 0 1.5px rgba(5, 31, 32, .28), 0 3px 0 rgba(5, 31, 32, .22);
+    }
+    .cont__cabeca { margin: 0; padding: 10px 64px 8px 12px; font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .cont__botao { all: unset; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+    .cont__botao::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 3px; }   /* o container inteiro é o botão */
+    .cont__botao:focus-visible::after { outline: 3px solid var(--ouro, var(--sol)); outline-offset: 3px; }
+    .cont__icone { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 6px; background: rgba(5, 31, 32, .22); }
+    .cont__icone svg { width: 18px; height: 18px; }
+    .cont__codigo { position: absolute; top: 12px; right: 10px; font: 700 11px/1 var(--f-texto); letter-spacing: .14em; opacity: .85; }
+    .cont__corpo { position: relative; flex: 1; margin: 0 10px 10px; perspective: 800px; }
+    .cont__carga { height: 100%; padding: 10px 12px; border-radius: 2px; background: var(--papel, #f5fbf4); color: var(--tinta, var(--v7)); }
+    .cont__carga p { font-size: 15px; line-height: 1.45; }
+    .cont__porta {
+      position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; border-radius: 2px;
+      background: linear-gradient(90deg, transparent 0 18%, rgba(5, 31, 32, .3) 18% 21%, transparent 21% 79%, rgba(5, 31, 32, .3) 79% 82%, transparent 82%),
+                  repeating-linear-gradient(90deg, rgba(255, 255, 255, .1) 0 4px, rgba(5, 31, 32, .12) 4px 8px), var(--cor);
+      box-shadow: inset 0 0 0 1.5px rgba(5, 31, 32, .3);
+      transition: transform .7s var(--ease-saida), opacity .7s ease;
+    }
+    .cont__porta--e { left: 0; transform-origin: left center; }
+    .cont__porta--d { right: 0; transform-origin: right center; }
+    .cont.aberto .cont__porta--e { transform: rotateY(-100deg); opacity: .0; }
+    .cont.aberto .cont__porta--d { transform: rotateY(100deg); opacity: .0; }
+    .cont:not(.aberto) .cont__carga { visibility: hidden; transition: visibility 0s .7s; }
+    @media (hover: hover) { .cont:not(.aberto):hover .cont__porta--e { transform: rotateY(-14deg); } .cont:not(.aberto):hover .cont__porta--d { transform: rotateY(14deg); } }
+    html:not(.js) .cont__porta { display: none; }
+    @media (prefers-reduced-motion: reduce) { .cont__porta, .cont:not(.aberto) .cont__carga { transition: none; } }
+    @media (max-width: 639px) {
+      .navio__conves { padding: 0 6px; }
+      .navio .navio__ponte { display: none; }
+      .cont__cabeca { padding: 9px 9px 7px; font-size: 14px; }
+      .cont__icone { width: 26px; height: 26px; } .cont__icone svg { width: 16px; height: 16px; }
+      .cont__codigo { position: static; padding: 0 9px 6px; font-size: 10px; }
+      .cont__corpo { margin: 0 7px 7px; }
+      .cont__carga { padding: 8px 9px; } .cont__carga p { font-size: 14px; }
+    }
+    .navio__ponte { width: 100%; height: auto; display: block; }
+    .ponte__corpo { fill: var(--moldura-papel, #f5fbf4); stroke: rgba(5, 31, 32, .35); stroke-width: 1.5; }
+    .ponte__janela { fill: var(--v6); }
+    .ponte__chamine { fill: var(--v5); } .ponte__faixa { fill: var(--sol); }
+    .navio__casco { display: block; width: 100%; height: clamp(34px, 7vw, 92px); margin-top: -1px; }
+    .casco__corpo { fill: var(--v7); } .casco__faixa { fill: var(--sol); } .casco__fundo { fill: var(--v5); }
+    .navio__mar { position: relative; height: 18px; margin-top: -6px; overflow: hidden; border-radius: 0 0 6px 6px; }
+    .navio__mar span {
+      position: absolute; inset: 0 auto 0 0; width: 200%;
+      background: radial-gradient(circle at 20px -6px, transparent 16px, rgba(107, 160, 111, .55) 17px) 0 0 / 40px 18px repeat-x;
+      animation: mar-vai 9s linear infinite;
+    }
+    @keyframes mar-vai { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .navio__mar span { animation: none; } }
+    @supports (color: light-dark(#000, #fff)) {
+      .casco__corpo { fill: light-dark(var(--v7), color-mix(in oklab, var(--v4) 55%, var(--v5))); }
+      .casco__fundo { fill: light-dark(var(--v5), var(--v6)); }
+      .ponte__janela { fill: light-dark(var(--v6), var(--n-lua)); }
+    }
+    /* Pontos fortes: cargas especiais num cais */
+    .cais { position: relative; padding-bottom: 22px; }
+    .cais::after {                              /* tábuas do cais */
+      content: ''; position: absolute; left: -6px; right: -6px; bottom: 0; height: 12px; border-radius: 2px;
+      background: repeating-linear-gradient(90deg, var(--v4) 0 46px, var(--v6) 46px 48px);
+    }
+    .cais .skill--frase { border: 2px solid var(--sol-escuro); padding-top: 26px; }
+    .cais .skill--frase::after {                /* cinta de carga especial */
+      content: 'CARGA ESPECIAL'; position: absolute; top: 0; left: 0; right: 0; padding: 4px 10px; font: 800 10px/1 var(--f-texto); letter-spacing: .16em; color: var(--v8);
+      background: repeating-linear-gradient(135deg, var(--sol) 0 10px, color-mix(in oklab, var(--sol) 75%, var(--v1)) 10px 20px);
+    }
 
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
@@ -1540,20 +1623,76 @@
           </div>
         </div>
         <div class="skcards skcards--exp">
-          <article class="skcard skcard--largo">
-            <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span>O que faço no dia a dia</h3>
-            <ul class="skgrade skgrade--frase skgrade--dia">
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><span class="skill__nome">Baixas de D&amp;D</span><span class="skill__frase">Baixa das cobranças de demurrage and detention nos processos de comércio exterior.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></svg></span><span class="skill__nome">Baixas de B/L e frete</span><span class="skill__frase">Baixa dos pagamentos de B/L (conhecimento de embarque) e de frete.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span><span class="skill__nome">Baixas de SWIFT</span><span class="skill__frase">Baixa dos pagamentos internacionais recebidos por transferência SWIFT.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></span><span class="skill__nome">Contas a receber e payment application</span><span class="skill__frase">Aplicação de cada pagamento recebido às faturas certas (payment application).</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg></span><span class="skill__nome">Demandas jurídicas e de terceirizada</span><span class="skill__frase">Baixas ligadas a demandas jurídicas e a uma empresa terceirizada.</span></li>
-                <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span><span class="skill__nome">Conferência de baixas</span><span class="skill__frase">Conferência das baixas já feitas, para garantir que estão todas corretas.</span></li>
-            </ul>
-          </article>
+          <div class="navio" role="group" aria-labelledby="navio-titulo">
+            <h3 class="skcard__titulo navio__titulo" id="navio-titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span>O que faço no dia a dia</h3>
+            <p class="navio__dica">Toque num container para abrir as portas.</p>
+            <div class="navio__conves">
+              <ul class="conteineres">
+              <li class="cont aberto" style="--cor: var(--v4); --cont-tinta: var(--v1)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-1" aria-expanded="true" aria-controls="cont-1-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M4 18l-1 -5h18l-2 4"/><path d="M5 13v-6h8l4 6"/><path d="M7 7v-4h-1"/></svg></span><span class="cont__nome">Baixas de D&amp;D</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 101</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-1-carga" role="region" aria-labelledby="cont-1"><p>Baixa das cobranças de demurrage and detention nos processos de comércio exterior.</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="cont aberto" style="--cor: var(--v5); --cont-tinta: var(--v1)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-2" aria-expanded="true" aria-controls="cont-2-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M9 7l1 0"/><path d="M9 13l6 0"/><path d="M13 17l2 0"/></svg></span><span class="cont__nome">Baixas de B/L e frete</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 102</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-2-carga" role="region" aria-labelledby="cont-2"><p>Baixa dos pagamentos de B/L (conhecimento de embarque) e de frete.</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="cont aberto" style="--cor: var(--sol-escuro); --cont-tinta: var(--v8)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-3" aria-expanded="true" aria-controls="cont-3-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg></span><span class="cont__nome">Baixas de SWIFT</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 103</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-3-carga" role="region" aria-labelledby="cont-3"><p>Baixa dos pagamentos internacionais recebidos por transferência SWIFT.</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="cont aberto" style="--cor: var(--v3); --cont-tinta: var(--v8)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-4" aria-expanded="true" aria-controls="cont-4-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z"/><path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></span><span class="cont__nome">Contas a receber e payment application</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 104</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-4-carga" role="region" aria-labelledby="cont-4"><p>Aplicação de cada pagamento recebido às faturas certas (payment application).</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="cont aberto" style="--cor: var(--v6); --cont-tinta: var(--v1)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-5" aria-expanded="true" aria-controls="cont-5-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/></svg></span><span class="cont__nome">Demandas jurídicas e de terceirizada</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 105</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-5-carga" role="region" aria-labelledby="cont-5"><p>Baixas ligadas a demandas jurídicas e a uma empresa terceirizada.</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              <li class="cont aberto" style="--cor: var(--sol); --cont-tinta: var(--v8)">
+                <h4 class="cont__cabeca"><button class="cont__botao" type="button" id="cont-6" aria-expanded="true" aria-controls="cont-6-carga"><span class="cont__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span><span class="cont__nome">Conferência de baixas</span></button></h4>
+                <span class="cont__codigo" aria-hidden="true">TRL 106</span>
+                <div class="cont__corpo">
+                  <div class="cont__carga" id="cont-6-carga" role="region" aria-labelledby="cont-6"><p>Conferência das baixas já feitas, para garantir que estão todas corretas.</p></div>
+                  <span class="cont__porta cont__porta--e" aria-hidden="true"></span><span class="cont__porta cont__porta--d" aria-hidden="true"></span>
+                </div>
+              </li>
+              </ul>
+              <svg class="navio__ponte" viewBox="0 0 90 170" aria-hidden="true">
+                <rect class="ponte__chamine" x="52" y="0" width="22" height="40" rx="2"/><rect class="ponte__faixa" x="52" y="10" width="22" height="7"/>
+                <rect class="ponte__corpo" x="8" y="36" width="78" height="134" rx="3"/>
+                <g class="ponte__janela"><rect x="16" y="48" width="62" height="12" rx="2"/><rect x="16" y="72" width="26" height="9" rx="1.5"/><rect x="52" y="72" width="26" height="9" rx="1.5"/><rect x="16" y="94" width="26" height="9" rx="1.5"/><rect x="52" y="94" width="26" height="9" rx="1.5"/><rect x="16" y="116" width="26" height="9" rx="1.5"/><rect x="52" y="116" width="26" height="9" rx="1.5"/></g>
+              </svg>
+            </div>
+            <svg class="navio__casco" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
+              <path class="casco__corpo" d="M0 0 H1000 L968 104 H96 Q40 104 18 58 Z"/>
+              <path class="casco__faixa" d="M6 26 H994 L991 36 H10 Z"/>
+              <path class="casco__fundo" d="M24 72 H980 L968 104 H96 Q52 104 24 72 Z"/>
+            </svg>
+            <div class="navio__mar" aria-hidden="true"><span></span></div>
+          </div>
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></span>Pontos fortes</h3>
-            <ul class="skgrade skgrade--frase skgrade--fortes">
+            <ul class="skgrade skgrade--frase skgrade--fortes cais">
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg></span><span class="skill__nome">Excel no uso diário</span><span class="skill__frase">Fórmulas, tabelas dinâmicas e afins, todos os dias.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="skill__nome">Automação em Python</span><span class="skill__frase">Automação de planilhas e da conferência de baixas.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span class="skill__nome">Treinamento constante</span><span class="skill__frase">Liderança, comportamental, comunicação e sistemas da empresa.</span></li>
@@ -2441,6 +2580,16 @@
         var f = tesouro.querySelectorAll('a, button'), a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
         else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+
+      /* ---------- 7.3 Containers do navio (Experiência) ----------
+         Começam fechados (com JS e sem "reduzir movimento"); clique/Enter/Espaço abre; mais de um pode ficar aberto; Esc fecha o focado. */
+      document.querySelectorAll('.cont').forEach(function (li) {
+        var bt = li.querySelector('.cont__botao');
+        function definir(aberto) { li.classList.toggle('aberto', aberto); bt.setAttribute('aria-expanded', aberto ? 'true' : 'false'); }
+        if (!reduzir) definir(false);
+        bt.addEventListener('click', function () { definir(!li.classList.contains('aberto')); });
+        bt.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.classList.contains('aberto')) { e.preventDefault(); definir(false); } });
       });
 
       /* ---------- 7.4 Polaroides ao longo da trilha (EDITE A LISTA) ----------
