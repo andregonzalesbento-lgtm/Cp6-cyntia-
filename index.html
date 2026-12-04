@@ -1327,6 +1327,13 @@
     p, li, dd { text-wrap: pretty; }          /* evita palavra sozinha no fim do parágrafo */
     .contato__email { text-wrap: wrap; }
 
+    /* ---------- 17. Auditoria: acabamento ---------- */
+    ::selection { background: var(--sol); color: var(--v8); }
+    html { scrollbar-color: var(--v4) var(--v1); }
+    :root[data-theme="dark"] { scrollbar-color: var(--v4) var(--v8); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) { scrollbar-color: var(--v4) var(--v8); } }
+    [tabindex]:focus-visible, summary:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
