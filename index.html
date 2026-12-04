@@ -1334,6 +1334,11 @@
     @media (prefers-color-scheme: dark) { :root:not([data-theme]) { scrollbar-color: var(--v4) var(--v8); } }
     [tabindex]:focus-visible, summary:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; }
 
+    /* ---------- 18. Auditoria: âncoras e "pular para o conteúdo" ---------- */
+    main section[id], #topo, .pcard[id] { scroll-margin-top: 24px; }
+    .pular { position: fixed; top: 10px; left: 10px; z-index: 200; padding: 12px 18px; border-radius: 6px; background: var(--v8); color: var(--v1); font-weight: 700; text-decoration: none; transform: translateY(-160%); }
+    .pular:focus { transform: none; }
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
@@ -1353,6 +1358,7 @@
 </head>
 
 <body>
+  <a class="pular" href="#quem-sou">Pular para o conteúdo</a>
   <!-- Ícones das Skills (uma vez só; usados com <use href="#ic-...">) -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="ct-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></g></symbol>
