@@ -1045,6 +1045,47 @@
       :root:not([data-theme]) .estrelas, :root:not([data-theme]) .lua-halo { display: inline; }
       :root:not([data-theme]) img, :root:not([data-theme]) iframe { filter: brightness(.92); }
     }
+    /* =========================================================
+       11. CONTATO EM ÍCONES (topo do hero e Contato)
+       ========================================================= */
+    .icones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .icone {
+      position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      min-width: 44px; min-height: 44px; border-radius: 999px; color: inherit; text-decoration: none;
+      transition: color var(--dur-curta) ease, background-color var(--dur-curta) ease;
+    }
+    .icone svg { width: 22px; height: 22px; flex: none; }
+    .icone::after {                             /* dica no hover e no foco */
+      content: attr(data-dica); position: absolute; top: calc(100% + 6px); left: 50%; z-index: 70; padding: 4px 9px; border-radius: 6px;
+      background: var(--v8); color: var(--v1); font: 600 13px/1.2 var(--f-texto); white-space: nowrap; pointer-events: none;
+      opacity: 0; transform: translate(-50%, -4px); transition: opacity var(--dur-curta) ease, transform var(--dur-curta) var(--ease-saida);
+    }
+    .icone:focus-visible::after, .icone.copiado::after { opacity: 1; transform: translate(-50%, 0); }
+    .icone.copiado::after { background: var(--sol); color: var(--v8); }
+    @media (hover: hover) {
+      .icone:hover::after { opacity: 1; transform: translate(-50%, 0); }
+      .icone:hover { color: var(--sol-escuro); }
+    }
+    .icones--topo { align-self: center; margin-block: -6px; color: var(--v8); }
+    .icones--topo .icone { width: 44px; height: 44px; }
+    @media (max-width: 1339px) { .icones--topo { margin-right: 52px; } }   /* não encosta no botão do tema */
+    @media (max-width: 699px) { .icones--topo { display: none; } }          /* no celular: Contato e barra da base já cobrem */
+    .icones--contato { gap: 10px 18px; }
+    .icones--contato .icone { min-width: 72px; padding: 6px 4px; border-radius: 12px; color: var(--v1); }
+    .icones--contato .icone svg { width: 46px; height: 46px; padding: 11px; border: 1.5px solid rgba(218, 241, 222, .4); border-radius: 50%; box-sizing: border-box; transition: inherit; }
+    .icones--contato .icone::after { top: auto; bottom: calc(100% + 4px); }
+    .icone__rotulo { font-size: 14px; font-weight: 600; line-height: 1; color: #cfe6d4; }
+    @media (hover: hover) {
+      .icones--contato .icone:hover { color: var(--sol); }
+      .icones--contato .icone:hover svg { border-color: var(--sol); }
+      .icones--contato .icone:not(.copiado):hover::after { opacity: 0; }   /* no Contato o rótulo já está escrito */
+    }
+    @media (prefers-reduced-motion: reduce) { .icone, .icone::after { transition: none; } }
+    @supports (color: light-dark(#000, #fff)) {
+      .icones--topo { color: var(--tinta-forte); }
+      @media (hover: hover) { .icones--topo .icone:hover { color: var(--ouro-escuro); } }
+    }
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
@@ -1066,6 +1107,10 @@
 <body>
   <!-- Ícones das Skills (uma vez só; usados com <use href="#ic-...">) -->
   <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="ct-linkedin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></g></symbol>
+    <symbol id="ct-github" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></g></symbol>
+    <symbol id="ct-email" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 7l9 6l9 -6"/></g></symbol>
+    <symbol id="ct-cv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M12 17v-6"/><path d="M9.5 14.5l2.5 2.5l2.5 -2.5"/></g></symbol>
     <symbol id="ic-servidor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"/><path d="M7 8l0 .01"/><path d="M7 16l0 .01"/></g></symbol>
     <symbol id="ic-lampada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3"/><path d="M9.7 17l4.6 0"/></g></symbol>
     <symbol id="ic-apresentacao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4l18 0"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10"/><path d="M12 16l0 4"/><path d="M9 20l6 0"/><path d="M8 12l3 -3l2 2l3 -3"/></g></symbol>
@@ -1119,6 +1164,12 @@
       <nav class="topo" aria-label="Principal">
         <div class="wrap">
           <a class="topo__logo" href="#topo">André Bento</a>
+          <ul class="icones icones--topo" aria-label="Contato">
+            <li><a class="icone" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg aria-hidden="true"><use href="#ct-linkedin"/></svg></a></li>
+            <li><a class="icone" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg aria-hidden="true"><use href="#ct-github"/></svg></a></li>
+            <li><a class="icone" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" data-email="andregonzales.bento@gmail.com" aria-label="Copiar e-mail andregonzales.bento@gmail.com" data-dica="Copiar e-mail"><svg aria-hidden="true"><use href="#ct-email"/></svg></a></li>
+            <li><a class="icone" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download aria-label="Baixar currículo (PDF)" data-dica="Currículo (PDF)"><svg aria-hidden="true"><use href="#ct-cv"/></svg></a></li>
+          </ul>
         </div>
       </nav>
 
@@ -1613,12 +1664,12 @@
             <h2 class="contato__titulo"><span class="titulo__mascara"><span class="titulo__texto">Vamos conversar?</span><svg class="titulo__crista" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V9l18-5 14 6 20-8 16 7 18-5 14 6 22-9 16 8 18-6 14 5 20-7 16 6 16-4 18 6V14Z"/></svg></span></h2>
             <span class="contato__email" id="email">andregonzales.bento@gmail.com</span>
           </div>
-          <div class="contato__botoes">
-            <a class="btn btn--cv" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></svg>Baixar currículo (PDF)</a>
-            <a class="btn" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar e-mail</a>
-            <a class="btn" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)">LinkedIn</a>
-            <a class="btn" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)">GitHub</a>
-          </div>
+          <ul class="icones icones--contato" aria-label="Contato">
+            <li><a class="icone" href="https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" data-dica="LinkedIn"><svg aria-hidden="true"><use href="#ct-linkedin"/></svg><span class="icone__rotulo" aria-hidden="true">LinkedIn</span></a></li>
+            <li><a class="icone" href="https://github.com/andregonzalesbento-lgtm" target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" data-dica="GitHub"><svg aria-hidden="true"><use href="#ct-github"/></svg><span class="icone__rotulo" aria-hidden="true">GitHub</span></a></li>
+            <li><a class="icone" href="mailto:andregonzales.bento@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio" data-email="andregonzales.bento@gmail.com" aria-label="Copiar e-mail andregonzales.bento@gmail.com" data-dica="Copiar e-mail"><svg aria-hidden="true"><use href="#ct-email"/></svg><span class="icone__rotulo" aria-hidden="true">E-mail</span></a></li>
+            <li><a class="icone" href="assets/Andre_Gonzales_Bento_Curriculo.pdf" download aria-label="Baixar currículo (PDF)" data-dica="Currículo (PDF)"><svg aria-hidden="true"><use href="#ct-cv"/></svg><span class="icone__rotulo" aria-hidden="true">Currículo</span></a></li>
+          </ul>
         </div>
         <footer class="rodape">
           <p>© 2026 André Gonzales Bento. Todos os direitos reservados.</p>
@@ -1630,6 +1681,8 @@
     </section>
 
   </main>
+
+  <p class="sr" id="aviso" aria-live="polite"></p>
 
   <nav class="dock" id="dock" aria-label="Seções do portfólio">
     <ul>
@@ -2290,6 +2343,21 @@
         var f = tesouro.querySelectorAll('a, button'), a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
         else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+
+      /* ---------- 7.5 Ícone de e-mail: copia o endereço e avisa "copiado!" ---------- */
+      var aviso = document.getElementById('aviso');
+      document.querySelectorAll('.icone[data-email]').forEach(function (a) {
+        var dica = a.getAttribute('data-dica'), volta;
+        a.addEventListener('click', function (e) {
+          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !navigator.clipboard) return;   /* abre o mailto normalmente */
+          e.preventDefault();
+          navigator.clipboard.writeText(a.getAttribute('data-email')).then(function () {
+            a.setAttribute('data-dica', 'copiado!'); a.classList.add('copiado');
+            if (aviso) { aviso.textContent = ''; setTimeout(function () { aviso.textContent = 'E-mail copiado!'; }, 30); }
+            clearTimeout(volta); volta = setTimeout(function () { a.classList.remove('copiado'); a.setAttribute('data-dica', dica); }, 1800);
+          }, function () { window.location.href = a.href; });
+        });
       });
 
       /* ---------- 8. Tema claro/escuro ----------
