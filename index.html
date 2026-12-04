@@ -1086,6 +1086,33 @@
       @media (hover: hover) { .icones--topo .icone:hover { color: var(--ouro-escuro); } }
     }
 
+    /* =========================================================
+       12. ALTÍMETRO (na barra da base): sobe de 120 m (Base) a 2.980 m (Topo = Contato)
+       Desktop: ao lado dos ícones. Abaixo de 960 px: pílula pequena acima da barra, no canto direito.
+       ========================================================= */
+    .altimetro {
+      display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+      background: rgba(5, 31, 32, .78); color: var(--v1); border: 1px solid rgba(233, 185, 73, .55);
+      -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+      font: 700 14px/1 var(--f-texto); font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .altimetro svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--sol); stroke-width: 1.8; stroke-linejoin: round; }
+    .dock .altimetro span { max-width: none; overflow: visible; margin: 0; }   /* não herdam o "max-width: 0" dos rótulos da barra */
+    .altimetro__lugar { font-weight: 500; opacity: .85; }
+    .altimetro__lugar::before { content: '· '; }
+    @media (hover: hover) { .altimetro:hover { border-color: var(--sol); } }
+    @media (min-width: 960px) { .dock { display: flex; align-items: center; gap: 8px; } .altimetro__valor { min-width: 4.6em; text-align: right; } }
+    @media (max-width: 959px) {
+      .altimetro { position: absolute; right: 0; bottom: calc(100% + 10px); height: 34px; padding: 0 12px; font-size: 13px; }
+      .altimetro svg { width: 16px; height: 16px; }
+    }
+    @media (max-width: 439px) {
+      .altimetro { right: 2px; padding: 0 10px; }
+      .altimetro__lugar { display: none; }      /* no celular, o nome da seção já flutua acima do ícone ativo */
+      .dock a[aria-current] span { bottom: calc(100% + 52px); }   /* o rótulo flutuante sobe acima da pílula */
+    }
+    html:not(.js) .altimetro { display: none; }   /* sem JS o número não teria como subir */
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
@@ -1694,6 +1721,10 @@
       <li><a href="#gostos" data-sec="gostos" aria-label="Gostos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></svg><span>Gostos</span></a></li>
       <li><a href="#contato" data-sec="contato" aria-label="Contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></svg><span>Contato</span></a></li>
     </ul>
+    <button class="altimetro" id="altimetro" type="button" aria-label="Voltar ao início">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6.5 -11l3.5 6l2.5 -4l5.5 9z"/></svg>
+      <span class="altimetro__valor" aria-hidden="true">120 m</span><span class="altimetro__lugar" aria-hidden="true">Base</span>
+    </button>
   </nav>
 
   <div class="tesouro" id="tesouro" role="dialog" aria-modal="true" aria-labelledby="tesouro-titulo" aria-describedby="tesouro-texto" hidden>
@@ -2295,14 +2326,30 @@
           ind.style.setProperty('--ind-x', (r.left - ru.left) + 'px'); ind.style.setProperty('--ind-y', (r.top - ru.top) + 'px');
           ind.classList.add('ativo');
         };
-        new MutationObserver(moverIndicador).observe(ulDock, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
+        new MutationObserver(function () { moverIndicador(); if (atualizarProgresso) atualizarProgresso(); })   /* o altímetro troca o nome junto */
+          .observe(ulDock, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
         if ('ResizeObserver' in window) { var roDock = new ResizeObserver(moverIndicador); ulDock.querySelectorAll('a').forEach(function (a) { roDock.observe(a); }); }
         window.addEventListener('resize', moverIndicador);
         var pendProg = false;
+        var altBotao = document.getElementById('altimetro');
+        var altValor = altBotao && altBotao.querySelector('.altimetro__valor'), altLugar = altBotao && altBotao.querySelector('.altimetro__lugar');
+        if (altBotao) altBotao.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: reduzir ? 'auto' : 'smooth' });
+          var logo = document.querySelector('.topo__logo'); if (logo) logo.focus({ preventScroll: true });
+        });
         var atualizarProgresso = function () {
           pendProg = false;
           var max = document.documentElement.scrollHeight - window.innerHeight;
-          prog.style.setProperty('--progresso', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+          var k = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+          prog.style.setProperty('--progresso', k.toFixed(4));
+          if (altValor) {                         /* altímetro: decorativo (aria-hidden), sem aria-live */
+            var metros = Math.round((120 + k * (2980 - 120)) / 10) * 10;
+            var atual = ulDock.querySelector('a[aria-current] span:not(.dock__indicador):not(.dock__progresso)');
+            var lugar = k >= .995 ? 'Topo' : (atual ? atual.textContent : 'Base');
+            var texto = metros.toLocaleString('pt-BR') + ' m';
+            if (altValor.textContent !== texto) altValor.textContent = texto;
+            if (altLugar.textContent !== lugar) altLugar.textContent = lugar;
+          }
         };
         window.addEventListener('scroll', function () { if (!pendProg) { pendProg = true; requestAnimationFrame(atualizarProgresso); } }, { passive: true });
         atualizarProgresso();
