@@ -1301,7 +1301,11 @@
     .i-mastro { fill: none; stroke: var(--v7); stroke-width: 2.5; stroke-linecap: round; } .i-bandeira { fill: var(--sol); }
     .i-onda { fill: none; stroke: var(--v1); stroke-width: 2; stroke-linecap: round; opacity: .7; }
     .i-farol { fill: var(--v1); } .i-farol-faixa { fill: var(--v7); } .i-luz { fill: var(--sol); }
-    .i-pulso { fill: var(--sol); opacity: .35; transform-box: fill-box; transform-origin: center; animation: farol 2.6s ease-out infinite; }
+    /* Pulso do farol: um span HTML atrás do desenho (não um círculo do SVG), para a animação rodar
+       na placa de vídeo e não recalcular o SVG a cada quadro. Posição = centro da luz (151, 27) no viewBox 240 x 130. */
+    .ilha__terra svg { position: relative; }
+    .i-pulso { position: absolute; left: 62.917%; top: 20.769%; width: 13.333%; aspect-ratio: 1; margin: -6.667% 0 0 -6.667%;
+      border-radius: 50%; background: var(--sol); opacity: .35; animation: farol 2.6s ease-out infinite; pointer-events: none; }
     @keyframes farol { 0% { transform: scale(.4); opacity: .55; } 100% { transform: scale(1.6); opacity: 0; } }
     .ilha__nevoa {                              /* névoa: só decoração por cima da ilha, nunca do texto */
       position: absolute; inset: 10% -6% 0; pointer-events: none;
@@ -1920,7 +1924,7 @@
               </div>
             </li>
             <li class="ilha ilha--2">
-              <div class="ilha__terra"><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M20 121h60M146 124h74M90 127h44"/><path class="i-rocha" d="M20 112 L44 86 L70 94 L96 72 L132 80 L160 66 L190 88 L222 112 Z"/><path class="i-terra" d="M40 112 L62 94 L96 84 L130 90 L162 78 L200 112 Z"/><circle class="i-pulso" cx="151" cy="27" r="16"/><path class="i-farol" d="M140 80 L144 32 H158 L162 80 Z"/><path class="i-farol-faixa" d="M142.6 60 H159.4 L160 68 H142 Z M143.6 42 H158.4 L158.8 48 H143.2 Z"/><rect class="i-farol" x="143" y="23" width="16" height="9"/><path class="i-farol-faixa" d="M141 23 L151 15 L161 23Z"/><circle class="i-luz" cx="151" cy="27.5" r="3.6"/></svg></div>
+              <div class="ilha__terra"><span class="i-pulso" aria-hidden="true"></span><svg viewBox="0 0 240 130" aria-hidden="true"><path class="i-onda" d="M20 121h60M146 124h74M90 127h44"/><path class="i-rocha" d="M20 112 L44 86 L70 94 L96 72 L132 80 L160 66 L190 88 L222 112 Z"/><path class="i-terra" d="M40 112 L62 94 L96 84 L130 90 L162 78 L200 112 Z"/><path class="i-farol" d="M140 80 L144 32 H158 L162 80 Z"/><path class="i-farol-faixa" d="M142.6 60 H159.4 L160 68 H142 Z M143.6 42 H158.4 L158.8 48 H143.2 Z"/><rect class="i-farol" x="143" y="23" width="16" height="9"/><path class="i-farol-faixa" d="M141 23 L151 15 L161 23Z"/><circle class="i-luz" cx="151" cy="27.5" r="3.6"/></svg></div>
               <div class="ilha__cartao">
                 <h3 class="ilha__titulo">Ilha 2 · 2º ano · 2027–2028 <span class="ilha__estado ilha__estado--aqui">você está aqui</span></h3>
                 <ul class="ilha__lista ilha__lista--chips">
