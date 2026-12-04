@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>André Gonzales Bento · Engenharia de Software na FIAP</title>
   <meta name="description" content="André Gonzales Bento, 19 anos, estudante de Engenharia de Software na FIAP em busca do primeiro estágio em tecnologia. Projetos publicados, experiência, skills e contato.">
-  <meta name="theme-color" content="#DAF1DE">
+  <meta name="theme-color" content="#DAF1DE" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#051F20" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="André Gonzales Bento · Engenharia de Software na FIAP">
@@ -25,8 +26,9 @@
 
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "André Gonzales Bento", "url": "https://portifolio-andre-mu.vercel.app/", "email": "mailto:andregonzales.bento@gmail.com", "jobTitle": "Estudante de Engenharia de Software", "affiliation": {"@type": "CollegeOrUniversity", "name": "FIAP"}, "knowsLanguage": ["pt-BR", "en"], "sameAs": ["https://www.linkedin.com/in/andr%C3%A9-gonzales-bento-035bb3349", "https://github.com/andregonzalesbento-lgtm"]}</script>
 
-  <!-- Marca a página como "com JavaScript" antes de pintar (evita piscar nas animações) -->
-  <script>document.documentElement.classList.add('js');</script>
+  <!-- Antes de pintar: marca "com JavaScript" (evita piscar nas animações) e aplica o tema salvo
+       (ou o do sistema, na primeira visita). ?tema=escuro|claro na URL força um tema sem salvar. -->
+  <script>(function(){var d=document.documentElement,t=null;d.classList.add('js');try{t={escuro:'dark',claro:'light'}[new URLSearchParams(location.search).get('tema')]||localStorage.getItem('tema');}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==='dark'?'#051F20':'#DAF1DE';});})();</script>
 
   <!-- Fontes servidas pelo próprio site (Bricolage Grotesque e Caveat, licença OFL; só o subconjunto latino).
        Sem outro domínio no caminho crítico: a primeira pintura não espera nada de fora. -->
@@ -911,6 +913,153 @@
     .skgrade--cursos { gap: var(--espaco-caixinha); grid-auto-rows: 1fr; grid-template-columns: minmax(0, 1fr); }
     @media (min-width: 640px) { .skgrade--cursos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1024px) { .skgrade--cursos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+    /* =========================================================
+       10. TEMA NOTURNO ("noite na floresta")
+       data-theme="light|dark" no <html> (script no <head>). Sem JS, segue o sistema.
+       As cores vêm de tokens com light-dark(): no claro, o valor é EXATAMENTE o de antes;
+       no escuro, só misturas (color-mix) das cores do :root, na família verde/menta/ouro.
+       ========================================================= */
+    :root { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :root:not([data-theme]) { color-scheme: light dark; }
+    @supports (color: light-dark(#000, #fff)) {
+      :root {
+        /* tons noturnos (misturas da paleta) */
+        --n-ceu: color-mix(in oklab, var(--v8) 70%, var(--v7));
+        --n-ceu-2: color-mix(in oklab, var(--v7) 70%, var(--v6));
+        --n-s1: color-mix(in oklab, var(--v6) 50%, var(--v7));
+        --n-s2: color-mix(in oklab, var(--v6) 38%, var(--v7));
+        --n-s3: color-mix(in oklab, var(--v6) 26%, var(--v7));
+        --n-s4: color-mix(in oklab, var(--v6) 14%, var(--v7));
+        --n-papel: color-mix(in oklab, var(--v5) 50%, var(--v7));
+        --n-caixa: color-mix(in oklab, var(--v5) 75%, var(--v7));
+        --n-lua: color-mix(in oklab, var(--sol) 68%, var(--v1));
+        /* tokens (claro, escuro) */
+        --fundo-0: light-dark(var(--v1), var(--n-ceu));
+        --fundo-0b: light-dark(#cdebd3, var(--n-ceu-2));
+        --fundo-1: light-dark(var(--v1), var(--n-s1));
+        --fundo-2: light-dark(#c9e8d0, var(--n-s2));
+        --fundo-3: light-dark(#b3d8bd, var(--n-s3));
+        --fundo-4: light-dark(#a9d0b5, var(--n-s4));
+        --fundo-5: light-dark(var(--v2), var(--v7));
+        --papel: light-dark(#f5fbf4, var(--n-papel));
+        --papel-borda: light-dark(var(--v8), color-mix(in oklab, var(--v2) 55%, transparent));
+        --moldura: light-dark(#fff, color-mix(in oklab, var(--v1) 82%, var(--v4)));
+        --moldura-papel: light-dark(#f5fbf4, color-mix(in oklab, var(--v1) 82%, var(--v4)));
+        --caixa: light-dark(#fff, var(--n-caixa));
+        --caixa-borda: light-dark(rgba(11, 43, 38, .18), color-mix(in oklab, var(--v2) 35%, transparent));
+        --tinta: light-dark(var(--v7), var(--v1));
+        --tinta-2: light-dark(var(--v6), color-mix(in oklab, var(--v1) 88%, var(--v2)));
+        --tinta-3: light-dark(var(--v5), color-mix(in oklab, var(--v2) 55%, var(--v1)));
+        --tinta-forte: light-dark(var(--v8), var(--v1));
+        --tinta-inversa: light-dark(var(--v1), var(--v8));
+        --tinta-fraca: light-dark(rgba(11, 43, 38, .28), color-mix(in oklab, var(--v1) 40%, transparent));
+        --realce: light-dark(rgba(11, 43, 38, .08), color-mix(in oklab, var(--v1) 12%, transparent));
+        --placa: light-dark(var(--v7), var(--v8));
+        --ouro: light-dark(var(--sol), var(--n-lua));
+        --ouro-escuro: light-dark(var(--sol-escuro), var(--n-lua));
+        --fita: light-dark(rgba(233, 185, 73, .75), color-mix(in oklab, var(--n-lua) 62%, transparent));
+        --botao: light-dark(var(--v7), var(--n-lua));
+        --botao-hover: light-dark(var(--v5), color-mix(in oklab, var(--n-lua) 75%, var(--v1)));
+        --trilha: light-dark(#B8821A, var(--n-lua));
+        --m-tras-1: light-dark(#A9D0B5, color-mix(in oklab, var(--v4) 45%, var(--v5)));
+        --m-tras-2: light-dark(#8EB69B, var(--v5));
+        --m-meio: light-dark(#507D5A, color-mix(in oklab, var(--v5) 55%, var(--v6)));
+        --m-frente: light-dark(#235347, color-mix(in oklab, var(--v6) 55%, var(--v7)));
+        --m-pinheiro: light-dark(#163832, var(--v7));
+      }
+      body { color: var(--tinta); }
+      /* hero: céu, montanhas e lua (só cor; geometria intacta) */
+      .hero { background: linear-gradient(180deg, var(--fundo-0) 0%, var(--fundo-0b) 100%); }
+      .topo .wrap, .nome { color: var(--tinta-forte); }
+      .nome__sub { color: var(--tinta-2); }
+      .cena__tras > path:nth-of-type(1) { fill: var(--m-tras-1); }
+      .cena__tras > path:nth-of-type(2) { fill: var(--m-tras-2); }
+      .cena__tras .lua { fill: var(--ouro); }
+      .cena__frente > path:nth-of-type(1), .borda path:nth-of-type(1) { fill: var(--m-meio); }
+      .cena__frente > path:nth-of-type(6), .borda path:nth-of-type(2) { fill: var(--m-frente); }
+      .cena__frente > g { fill: var(--m-pinheiro); }
+      .cena__frente > path[fill="#DAF1DE"] { fill: light-dark(#DAF1DE, color-mix(in oklab, var(--v2) 45%, var(--v5))); }   /* neve ao luar */
+      /* fundos das seções claras (no escuro, descem do musgo ao verde mais fundo) */
+      .quem-sou { background: var(--fundo-1); }
+      .projetos { background: linear-gradient(180deg, var(--fundo-1) 0%, var(--fundo-2) 100%); }
+      .jornada { background: linear-gradient(180deg, var(--fundo-2) 0%, var(--fundo-3) 100%); }
+      .experiencia { background: var(--fundo-3); }
+      .skills { background: linear-gradient(180deg, var(--fundo-3) 0%, var(--fundo-4) 100%); }
+      .formacao { background: var(--fundo-4); }
+      .gostos { background: linear-gradient(180deg, var(--fundo-4) 0%, var(--fundo-5) 100%); }
+      .cordilheira { background: var(--fundo-5); }
+      .cordilheira path:nth-of-type(1) { fill: light-dark(#6BA06F, var(--v5)); }
+      .cordilheira path:nth-of-type(2) { fill: light-dark(#235347, var(--n-s1)); }
+      /* papel: no escuro, verde-musgo com borda clara */
+      .numeros, .etapa, .painel, .apresentacao__papel, .pcard__papel, .skcard, .exp__cabecalho { background: var(--papel); border-color: var(--papel-borda); }
+      .painel { color: var(--tinta); }
+      .retrato, .contato__foto { background: var(--moldura-papel); }
+      .revelada, .colado { background: var(--moldura); }
+      .papel__arte { border-color: var(--moldura-papel); background: var(--moldura-papel); }
+      .retrato::before, .contato__foto::before, .pcard__papel::before, .apresentacao__papel::before, .painel__papel::before { background: var(--fita); }
+      .painel__papel { background: repeating-linear-gradient(135deg, var(--realce) 0 10px, transparent 10px 20px), light-dark(#eef7ef, var(--n-caixa)); }
+      .painel__vazio { color: var(--tinta-fraca); }
+      .apresentacao__titulo, .skcard__titulo, .skill__logo, .skill__nome, .exp__cargo, .video__yt, .slides__seta, .slides__ponto, .tambem strong { color: var(--tinta); }
+      .apresentacao__papel p, .pcard__texto > p:not(.projeto__selo), .skill__frase, .tambem { color: var(--tinta-2); }
+      .numeros dt, .etapa__quando, .etapa__seta, .projeto__selo, .skcard__sub, .skill__inst, .exp__detalhe { color: var(--tinta-3); }
+      .tambem { background: color-mix(in oklab, var(--papel) 75%, transparent); }
+      .skcard__icone, .exp__icone { background: var(--placa); }
+      .skill { background: var(--caixa); border-color: var(--caixa-borda); }
+      .etapa__marco { background: var(--placa); border-color: var(--papel); }
+      .etapa--destino { background: light-dark(var(--v7), var(--v8)); color: var(--v1); border-color: light-dark(var(--v7), var(--n-lua)); }
+      .etapa--destino .etapa__marco { background: var(--ouro); color: var(--v8); border-color: light-dark(var(--v7), var(--v8)); }
+      .etapa--destino .etapa__quando { color: var(--ouro); }
+      .etapa__abrir:focus-visible, .slides__seta:focus-visible, .slides__ponto:focus-visible { outline-color: var(--ouro-escuro); }
+      .slides__seta:hover { background: var(--realce); }
+      .slides__ponto::before { background: var(--tinta-fraca); }
+      .slides__ponto[aria-current="true"]::before { background: var(--ouro-escuro); }
+      .chips span { border-bottom-color: var(--ouro-escuro); }
+      .papel--1 { box-shadow: 0 2px 0 rgba(5, 31, 32, .25), inset 0 0 0 1.5px light-dark(transparent, color-mix(in oklab, var(--v2) 45%, transparent)); }
+      /* botões */
+      .btn:hover { background: var(--tinta); color: var(--tinta-inversa); border-color: var(--tinta); }
+      .btn--cheio, .btn--cv { background: var(--botao); color: var(--tinta-inversa); border-color: var(--botao); }
+      .btn--cheio:hover, .btn--cv:hover { background: var(--botao-hover); border-color: var(--botao-hover); color: var(--tinta-inversa); }
+      .escuro .btn:hover { background: var(--v1); color: var(--v8); border-color: var(--v1); }
+      .btn--sol, .btn--sol:hover, .escuro .btn--cv, .escuro .btn--cv:hover { color: var(--v8); }
+      /* trilha, pá e X: ouro vira lanterna */
+      .trilha [stroke="#B8821A"] { stroke: var(--trilha); }
+      .trilha [fill="#B8821A"] { fill: var(--trilha); }
+      .trilha [fill="#E9B949"] { fill: var(--ouro); }
+      .trilha [stroke="#D69E1E"] { stroke: light-dark(#D69E1E, var(--n-lua)); }
+      .x-tesouro:focus-visible .x-foco { stroke: var(--tinta-forte); }
+      /* diálogo "fim do mapa" */
+      .tesouro__card { background: var(--papel); color: var(--tinta-forte); }
+      .tbtn { color: var(--tinta-forte); border-color: var(--tinta-forte); }
+      .tbtn--ouro { color: var(--v8); background: var(--ouro); border-color: var(--ouro); }
+      .tesouro__fechar { color: var(--tinta-2); }
+      .tesouro__fechar:hover { background: var(--realce); }
+      .tesouro__card a:focus-visible, .tesouro__card button:focus-visible { outline-color: var(--tinta); }
+    }
+    /* Só no escuro: estrelas, halo da lua e fotos um pouco menos brilhantes (o arquivo não muda) */
+    .estrelas, .lua-halo { display: none; }
+    :root[data-theme="dark"] .estrelas, :root[data-theme="dark"] .lua-halo { display: inline; }
+    :root[data-theme="dark"] img, :root[data-theme="dark"] iframe { filter: brightness(.92); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) .estrelas, :root:not([data-theme]) .lua-halo { display: inline; }
+      :root:not([data-theme]) img, :root:not([data-theme]) iframe { filter: brightness(.92); }
+    }
+    /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
+    .tema {
+      position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+      border: 1px solid rgba(233, 185, 73, .55); border-radius: 50%; background: rgba(5, 31, 32, .78); color: var(--v1); cursor: pointer;
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .tema svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .tema__sol, :root[data-theme="dark"] .tema__lua { display: none; }
+    :root[data-theme="dark"] .tema__sol { display: block; }
+    html:not(.js) .tema { display: none; }      /* sem JS o tema segue o sistema; o botão não teria efeito */
+    @media (hover: hover) { .tema:hover { color: var(--sol); } }
+    /* Troca de tema suave (~300 ms), só durante a troca e nunca com "reduzir movimento" */
+    .tema-anima, .tema-anima *, .tema-anima *::before, .tema-anima *::after {
+      transition: background-color .3s ease, color .3s ease, border-color .3s ease, fill .3s ease, stroke .3s ease !important;
+    }
   </style>
 </head>
 
@@ -958,6 +1107,10 @@
     <symbol id="ic-termometro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 1 0 4 0v-8.5a2 2 0 0 0 -4 0v8.5"/><path d="M10 9l4 0"/></g></symbol>
     <symbol id="ic-triangulo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16h-18z"/></g></symbol>
   </svg>
+  <button class="tema" id="tema" type="button" aria-pressed="false" aria-label="Alternar tema claro/escuro">
+    <svg class="tema__lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9a9 9 0 1 1 -9 -9z"/></svg>
+    <svg class="tema__sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7 .7M18.4 5.6l-.7 .7M17.7 17.7l.7 .7M6.3 17.7l-.7 .7"/></svg>
+  </button>
   <main>
 
     <!-- ============ HERO ============ -->
@@ -982,7 +1135,16 @@
       <!-- Paisagem: cordilheira de trás (z1) -> NOME (z2) -> cordilheira da frente (z3) -->
       <div class="cena">
         <svg class="cena__tras" id="camadaTras" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <circle cx="310" cy="185" r="72" fill="#E9B949" opacity=".92"/>
+          <g class="estrelas" fill="#DAF1DE">
+            <circle cx="90" cy="70" r="1.6" opacity=".7"/><circle cx="210" cy="40" r="1.2" opacity=".5"/><circle cx="470" cy="96" r="1.5" opacity=".6"/>
+            <circle cx="560" cy="34" r="1.1" opacity=".5"/><circle cx="690" cy="128" r="1.4" opacity=".55"/><circle cx="780" cy="58" r="1.8" opacity=".7"/>
+            <circle cx="905" cy="150" r="1.2" opacity=".45"/><circle cx="1010" cy="44" r="1.5" opacity=".6"/><circle cx="1120" cy="112" r="1.1" opacity=".5"/>
+            <circle cx="1230" cy="60" r="1.7" opacity=".65"/><circle cx="1330" cy="140" r="1.3" opacity=".5"/><circle cx="1400" cy="36" r="1.1" opacity=".45"/>
+            <circle cx="380" cy="210" r="1" opacity=".4"/><circle cx="1180" cy="210" r="1" opacity=".4"/>
+          </g>
+          <radialGradient id="halo-lua"><stop offset=".55" stop-color="#F0D98E" stop-opacity=".22"/><stop offset="1" stop-color="#F0D98E" stop-opacity="0"/></radialGradient>
+          <circle class="lua-halo" cx="310" cy="185" r="150" fill="url(#halo-lua)"/>
+          <circle class="lua" cx="310" cy="185" r="72" fill="#E9B949" opacity=".92"/>
           <path d="M0 410 L70 372 L150 392 L260 322 L330 362 L440 296 L520 352 L610 330 L700 372 L800 282 L880 336 L990 312 L1060 358 L1170 326 L1250 300 L1340 352 L1440 332 L1440 620 L0 620Z" fill="#A9D0B5"/>
           <path d="M0 452 L110 418 L200 446 L330 400 L430 440 L560 408 L690 452 L780 414 L920 458 L1040 410 L1130 442 L1290 412 L1440 446 L1440 620 L0 620Z" fill="#8EB69B"/>
         </svg>
@@ -2129,6 +2291,33 @@
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
         else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       });
+
+      /* ---------- 8. Tema claro/escuro ----------
+         O <head> já aplicou o tema antes de pintar; aqui só o botão, a memória (localStorage) e o sistema. */
+      var botaoTema = document.getElementById('tema');
+      var metasCor = document.querySelectorAll('meta[name="theme-color"]');
+      var temaAnima;
+      function aplicarTema(t, animar) {
+        var html = document.documentElement;
+        if (animar && !reduzir) { html.classList.add('tema-anima'); clearTimeout(temaAnima); temaAnima = setTimeout(function () { html.classList.remove('tema-anima'); }, 400); }
+        html.setAttribute('data-theme', t);
+        if (botaoTema) botaoTema.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        metasCor.forEach(function (m) { m.setAttribute('content', t === 'dark' ? '#051F20' : '#DAF1DE'); });
+      }
+      if (botaoTema) {
+        aplicarTema(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+        botaoTema.addEventListener('click', function () {
+          var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          aplicarTema(t, true);
+          try { localStorage.setItem('tema', t); } catch (e) { /* sem localStorage: vale só nesta visita */ }
+        });
+        var sistemaEscuro = window.matchMedia('(prefers-color-scheme: dark)');
+        var seguirSistema = function () {        /* quem nunca escolheu acompanha o sistema */
+          var salvo = null; try { salvo = localStorage.getItem('tema'); } catch (e) {}
+          if (!salvo && !/[?&]tema=/.test(location.search)) aplicarTema(sistemaEscuro.matches ? 'dark' : 'light', true);
+        };
+        if (sistemaEscuro.addEventListener) sistemaEscuro.addEventListener('change', seguirSistema);
+      }
     })();
   </script>
 </body>
