@@ -1322,6 +1322,11 @@
       .barco__casco { fill: light-dark(var(--v7), var(--v8)); }
     }
 
+    /* ---------- 16. Auditoria: tipografia ---------- */
+    h1, h2, h3, h4, .titulo, .apresentacao__titulo { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }          /* evita palavra sozinha no fim do parágrafo */
+    .contato__email { text-wrap: wrap; }
+
     /* Botão do tema (fixo no canto superior direito, vidro escuro como a barra da base) */
     .tema {
       position: fixed; top: 14px; right: 14px; z-index: 60; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
