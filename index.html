@@ -883,7 +883,8 @@
     /* ---------- Ritmo das seções Experiência, Skills e Formação ----------
        Um único espaçamento entre cartões (--espaco-cartao), um único preenchimento por tipo de contêiner. */
     :root { --espaco-cartao: 20px; --espaco-caixinha: 10px; --pad-conteiner: clamp(18px, 2.4vw, 26px); }
-    .experiencia .wrap, .skills .wrap, .formacao .wrap { gap: 48px; }
+    /* Ritmo: o mesmo espaço entre o título da seção e o conteúdo em Jornada, Experiência, Skills, Formação e Gostos */
+    .experiencia .wrap, .skills .wrap, .formacao .wrap, .gostos .wrap { gap: clamp(40px, 5vw, 56px); }
     .skcards { gap: var(--espaco-cartao); }
     .skcard { padding: var(--pad-conteiner); }
     .skcards--exp, .skcards--formacao { grid-template-columns: minmax(0, 1fr); }
