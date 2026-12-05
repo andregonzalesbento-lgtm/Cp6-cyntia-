@@ -1236,10 +1236,63 @@
     :root[data-theme="dark"] .ponte__brilho { opacity: .9; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme]) .ponte__brilho { opacity: .9; } }
     /* Pontos fortes: cargas especiais num cais */
-    .cais { position: relative; padding-bottom: 22px; }
-    .cais::after {                              /* tábuas do cais */
-      content: ''; position: absolute; left: -6px; right: -6px; bottom: 0; height: 12px; border-radius: 2px;
-      background: repeating-linear-gradient(90deg, var(--v4) 0 46px, var(--v6) 46px 48px);
+    /* Cena de porto: guindaste de pórtico sobre as cargas (só com os 4 numa fileira), cais com cabeços,
+       cabo de amarração subindo para o navio e uma faixa curta de água. Tudo decorativo (aria-hidden). */
+    .porto { position: relative; --cais-alto: 22px; }
+    .cais { position: relative; z-index: 1; }
+    .porto__portico, .porto__cabos { display: none; }
+    .porto__cais {
+      position: relative; z-index: 2; height: var(--cais-alto); margin: 14px calc(-1 * var(--pad-conteiner)) 0; border-radius: 2px;
+      background:
+        linear-gradient(color-mix(in oklab, var(--v2) 60%, var(--v1)) 0 5px, rgba(5, 31, 32, .35) 5px 6px, transparent 6px),
+        repeating-linear-gradient(90deg, transparent 0 54px, rgba(5, 31, 32, .35) 54px 56px),
+        linear-gradient(var(--v4), var(--v5));
+      box-shadow: 0 3px 0 rgba(5, 31, 32, .25);
+    }
+    .porto__cabeco { position: absolute; bottom: calc(100% - 3px); width: 18px; height: 16px; }
+    .porto__cabeco path { fill: var(--v7); } .porto__cabeco-topo { fill: var(--v6); }
+    .porto__cabeco--1 { left: calc(var(--pad-conteiner) + 4%); } .porto__cabeco--2 { left: 50%; margin-left: -9px; } .porto__cabeco--3 { right: calc(var(--pad-conteiner) - 10px); }
+    .porto__amarra { position: absolute; z-index: 1; right: calc(-1 * var(--pad-conteiner) - 4px); top: -116px; height: calc(100% + 116px - var(--cais-alto) + 3px); width: calc(var(--pad-conteiner) + 18px); overflow: visible; pointer-events: none; }
+    .porto__amarra path { fill: none; stroke: color-mix(in oklab, var(--sol-escuro) 70%, var(--v7)); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .agua--curta { height: clamp(26px, 3vw, 34px); margin: -2px calc(-1 * var(--pad-conteiner)) calc(-1 * var(--pad-conteiner)); border-radius: 0 0 6px 6px; }
+    @media (min-width: 1024px) {
+      .porto { padding-top: 58px; }
+      .porto__portico { display: block; position: absolute; z-index: 0; inset: 0 0 var(--cais-alto); pointer-events: none; }
+      .porto__viga {                            /* viga em treliça */
+        position: absolute; top: 0; left: -10px; right: -10px; height: 14px; border-radius: 2px;
+        background: repeating-linear-gradient(60deg, transparent 0 7px, var(--v5) 7px 9px), repeating-linear-gradient(-60deg, transparent 0 7px, var(--v5) 7px 9px);
+        border-top: 3px solid var(--v6); border-bottom: 3px solid var(--v6);
+      }
+      .porto__perna { position: absolute; top: 0; bottom: -14px; width: 8px; background: var(--v6); border-radius: 2px; }
+      .porto__perna--1 { left: calc((100% + var(--espaco-cartao)) * .25 - var(--espaco-cartao) / 2 - 4px); }
+      .porto__perna--2 { left: calc((100% + var(--espaco-cartao)) * .75 - var(--espaco-cartao) / 2 - 4px); }
+      .porto__cabos { position: absolute; z-index: 0; top: 14px; left: 0; right: 0; height: 46px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espaco-cartao); }
+      .porto__cabos span { justify-self: center; position: relative; width: 2px; height: 100%; background: var(--v6); transform-origin: 50% 0; animation: cabo-balanca 4.2s ease-in-out infinite alternate; }
+      .porto__cabos span:nth-child(2) { animation-delay: -1.1s; } .porto__cabos span:nth-child(3) { animation-delay: -2.3s; } .porto__cabos span:nth-child(4) { animation-delay: -3.1s; }
+      .porto__cabos span::before { content: ''; position: absolute; top: -6px; left: -7px; width: 16px; height: 8px; border-radius: 2px; background: var(--v7); }   /* carrinho na viga */
+      .porto__cabos span::after { content: ''; position: absolute; bottom: -2px; left: -5px; width: 12px; height: 6px; border: 2px solid var(--v6); border-top: 0; border-radius: 0 0 6px 6px; }   /* gancho */
+      .js .porto:not(.desceu) .skill--frase { transform: translateY(-16px); }
+      .porto.desceu .skill--frase { animation: carga-desce .9s cubic-bezier(.3, .7, .3, 1) backwards; }
+      .porto.desceu .skill--frase:nth-child(2) { animation-delay: .12s; } .porto.desceu .skill--frase:nth-child(3) { animation-delay: .24s; } .porto.desceu .skill--frase:nth-child(4) { animation-delay: .36s; }
+    }
+    @keyframes cabo-balanca { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+    @keyframes carga-desce { 0% { transform: translateY(-16px) rotate(-.8deg); } 60% { transform: translateY(2px) rotate(.5deg); } 100% { transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .porto__cabos span, .porto.desceu .skill--frase { animation: none !important; }
+      .js .porto:not(.desceu) .skill--frase { transform: none; }
+    }
+    @supports (color: light-dark(#000, #fff)) {
+      .porto__cais { background:
+        linear-gradient(light-dark(color-mix(in oklab, var(--v2) 60%, var(--v1)), color-mix(in oklab, var(--v3) 70%, var(--v2))) 0 5px, rgba(5, 31, 32, .35) 5px 6px, transparent 6px),
+        repeating-linear-gradient(90deg, transparent 0 54px, rgba(5, 31, 32, .35) 54px 56px),
+        linear-gradient(light-dark(var(--v4), var(--v5)), light-dark(var(--v5), var(--v6))); }
+      .porto__cabeco path { fill: light-dark(var(--v7), var(--v8)); } .porto__cabeco-topo { fill: light-dark(var(--v6), var(--v4)); }
+      .porto__viga { border-color: light-dark(var(--v6), var(--v4)); background: repeating-linear-gradient(60deg, transparent 0 7px, light-dark(var(--v5), var(--v4)) 7px 9px), repeating-linear-gradient(-60deg, transparent 0 7px, light-dark(var(--v5), var(--v4)) 7px 9px); }
+      .porto__perna { background: light-dark(var(--v6), var(--v4)); }
+      .porto__cabos span { background: light-dark(var(--v6), var(--v3)); }
+      .porto__cabos span::before { background: light-dark(var(--v7), var(--v5)); }
+      .porto__cabos span::after { border-color: light-dark(var(--v6), var(--v3)); }
+      .porto__amarra path { stroke: light-dark(color-mix(in oklab, var(--sol-escuro) 70%, var(--v7)), color-mix(in oklab, var(--sol) 60%, var(--v2))); }
     }
     .cais .skill--frase { border: 2px solid var(--sol-escuro); padding-top: 26px; }
     .cais .skill--frase::after {                /* cinta de carga especial */
@@ -1811,12 +1864,18 @@
           </div>
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></span>Pontos fortes</h3>
+            <div class="porto" data-anima>
+              <div class="porto__portico" aria-hidden="true"><span class="porto__viga"></span><span class="porto__perna porto__perna--1"></span><span class="porto__perna porto__perna--2"></span></div>
+              <div class="porto__cabos" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
             <ul class="skgrade skgrade--frase skgrade--fortes cais">
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg></span><span class="skill__nome">Excel no uso diário</span><span class="skill__frase">Fórmulas, tabelas dinâmicas e afins, todos os dias.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span><span class="skill__nome">Automação em Python</span><span class="skill__frase">Automação de planilhas e da conferência de baixas.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg></span><span class="skill__nome">Treinamento constante</span><span class="skill__frase">Liderança, comportamental, comunicação e sistemas da empresa.</span></li>
                 <li class="skill skill--frase"><span class="skill__logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></span><span class="skill__nome">Clientes do mundo todo</span><span class="skill__frase">Contato frequente com clientes de vários países, em vários idiomas, com inglês avançado.</span></li>
             </ul>
+              <div class="porto__cais" aria-hidden="true"><svg class="porto__cabeco porto__cabeco--1" viewBox="0 0 20 18"><path d="M4 18 V9 H2 V5 Q2 2 5 2 H15 Q18 2 18 5 V9 H16 V18 Z"/><rect class="porto__cabeco-topo" x="2" y="2" width="16" height="3" rx="1.5"/></svg><svg class="porto__cabeco porto__cabeco--2" viewBox="0 0 20 18"><path d="M4 18 V9 H2 V5 Q2 2 5 2 H15 Q18 2 18 5 V9 H16 V18 Z"/><rect class="porto__cabeco-topo" x="2" y="2" width="16" height="3" rx="1.5"/></svg><svg class="porto__cabeco porto__cabeco--3" viewBox="0 0 20 18"><path d="M4 18 V9 H2 V5 Q2 2 5 2 H15 Q18 2 18 5 V9 H16 V18 Z"/><rect class="porto__cabeco-topo" x="2" y="2" width="16" height="3" rx="1.5"/></svg></div><svg class="porto__amarra" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30 100 C 45 70, 75 35, 96 0"/></svg>
+            </div>
+            <div class="agua agua--curta" aria-hidden="true"><svg class="agua__camada agua__camada--1" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 22 Q100.00 15 200.00 22 T400.00 22 T600.00 22 T800.00 22 T1000.00 22 T1200.00 22 T1400.00 22 T1600.00 22 T1800.00 22 T2000.00 22 T2200.00 22 T2400.00 22 V60 H0 Z"/></svg><svg class="agua__camada agua__camada--2" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 30 Q60.00 25 120.00 30 T240.00 30 T360.00 30 T480.00 30 T600.00 30 T720.00 30 T840.00 30 T960.00 30 T1080.00 30 T1200.00 30 T1320.00 30 T1440.00 30 T1560.00 30 T1680.00 30 T1800.00 30 T1920.00 30 T2040.00 30 T2160.00 30 T2280.00 30 T2400.00 30 V60 H0 Z"/></svg><svg class="agua__camada agua__camada--3" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 38 Q42.86 34 85.71 38 T171.43 38 T257.14 38 T342.86 38 T428.57 38 T514.29 38 T600.00 38 T685.71 38 T771.43 38 T857.14 38 T942.86 38 T1028.57 38 T1114.29 38 T1200.00 38 T1285.71 38 T1371.43 38 T1457.14 38 T1542.86 38 T1628.57 38 T1714.29 38 T1800.00 38 T1885.71 38 T1971.43 38 T2057.14 38 T2142.86 38 T2228.57 38 T2314.29 38 T2400.00 38 V60 H0 Z"/><path class="agua__crista" d="M0 38 Q42.86 34 85.71 38 T171.43 38 T257.14 38 T342.86 38 T428.57 38 T514.29 38 T600.00 38 T685.71 38 T771.43 38 T857.14 38 T942.86 38 T1028.57 38 T1114.29 38 T1200.00 38 T1285.71 38 T1371.43 38 T1457.14 38 T1542.86 38 T1628.57 38 T1714.29 38 T1800.00 38 T1885.71 38 T1971.43 38 T2057.14 38 T2142.86 38 T2228.57 38 T2314.29 38 T2400.00 38"/><path class="agua__espuma" d="M90 41h0M300 44h0M470 40h0M690 46h0M860 42h0M1060 45h0M1290 41h0M1500 44h0M1670 40h0M1890 46h0M2060 42h0M2260 45h0"/></svg></div>
           </article>
         </div>
       </div>
@@ -2809,6 +2868,12 @@
       if ('IntersectionObserver' in window) {
         var obsAnima = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('em-pausa', !e.isIntersecting); }); }, { rootMargin: '80px 0px' });
         document.querySelectorAll('.navio, [data-anima]').forEach(function (el) { obsAnima.observe(el); });
+      }
+
+      var porto = document.querySelector('.porto');
+      if (porto) {
+        if (reduzir || !('IntersectionObserver' in window)) porto.classList.add('desceu');
+        else { var obsPorto = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { porto.classList.add('desceu'); obsPorto.disconnect(); } }, { threshold: .35 }); obsPorto.observe(porto); }
       }
 
       /* ---------- 7.3 Containers do navio (Experiência) ----------
