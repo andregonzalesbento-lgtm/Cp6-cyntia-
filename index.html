@@ -908,7 +908,18 @@
     #skcards .skcard { display: flex; flex-direction: column; }
     #skcards .skgrade { flex: 1; gap: var(--espaco-caixinha); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(104px, auto); align-content: center; }
     #skcards .skill { min-height: 0; padding: 10px 6px; }
-    #skcards .skill__nome { max-width: 100%; hyphens: manual; }   /* palavras longas têm hífens invisíveis (­) na lista SKILLS: quebram só ali */
+    /* Chips de Skills: todos do mesmo tamanho (1/3 da linha), linhas incompletas centralizadas, nenhuma palavra
+       quebrada no meio. Rótulo longo (mais de uma palavra e mais de 14 letras) ocupa largura dupla.
+       Cartão estreito (a maior palavra não caberia em 1/3): 2 por linha. */
+    #skcards .skcard { container: cartao-skill / inline-size; }
+    #skcards .skgrade { --por-linha: 2; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; }
+    @container cartao-skill (min-width: 280px) { #skcards .skgrade { --por-linha: 3; } }
+    #skcards .skill { --unidade: calc((100% - (var(--por-linha) - 1) * var(--espaco-caixinha)) / var(--por-linha));
+      flex: 0 0 var(--unidade); min-height: 104px; padding-inline: 4px; }
+    #skcards .skill--largo { flex-basis: calc(var(--unidade) * 2 + var(--espaco-caixinha)); }
+    @container cartao-skill (max-width: 279.98px) { #skcards .skill--largo { flex-basis: 100%; } }
+    #skcards .skill__nome { max-width: 100%; hyphens: manual; -webkit-hyphens: manual; overflow-wrap: normal; word-break: normal; font-size: clamp(13px, 4.7cqi, 16px); }
+    .skill__selo { display: block; margin-top: 3px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3, var(--v5)); }
 
     /* Formação: disciplinas em grade uniforme com a última fileira centralizada; cursos e idiomas em 3 x 2 */
     .skgrade--disciplinas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-caixinha); }
@@ -1896,8 +1907,8 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-HTML"/></svg></span><span class="skill__nome">HTML</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-CSS"/></svg></span><span class="skill__nome">CSS</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-JavaScript"/></svg></span><span class="skill__nome">Java­Script</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-TypeScript"/></svg></span><span class="skill__nome">Type­Script</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-JavaScript"/></svg></span><span class="skill__nome">JavaScript</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-TypeScript"/></svg></span><span class="skill__nome">TypeScript</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-React"/></svg></span><span class="skill__nome">React</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Tailwind"/></svg></span><span class="skill__nome">Tailwind</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Vite"/></svg></span><span class="skill__nome">Vite</span></li>
@@ -1908,8 +1919,8 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-Python"/></svg></span><span class="skill__nome">Python</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-tabela"/></svg></span><span class="skill__nome">Excel</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-pizza"/></svg></span><span class="skill__nome">Power BI (estu­dando)</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-engrenagem"/></svg></span><span class="skill__nome">auto­ma­ção de pro­ces­sos</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-pizza"/></svg></span><span class="skill__nome">Power BI<small class="skill__selo">estudando</small></span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-engrenagem"/></svg></span><span class="skill__nome">automação de processos</span></li>
               </ul>
             </article>
             <article class="skcard">
@@ -1928,28 +1939,28 @@
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-ESP32"/></svg></span><span class="skill__nome">ESP32</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-chip"/></svg></span><span class="skill__nome">Wokwi</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-nuvem"/></svg></span><span class="skill__nome">Thing­Speak</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-termometro"/></svg></span><span class="skill__nome">sensores (DHT22, LDR, HC-SR04)</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-servidor"/></svg></span><span class="skill__nome">com­pu­ta­ção de borda</span></li>
+                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-nuvem"/></svg></span><span class="skill__nome">ThingSpeak</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-termometro"/></svg></span><span class="skill__nome">sensores (DHT22, LDR, HC-SR04)</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-servidor"/></svg></span><span class="skill__nome">computação de borda</span></li>
               </ul>
             </article>
             <article class="skcard">
               <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-esquema"/></svg></span>Engenharia de software</h3>
               <ul class="skgrade">
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-esquema"/></svg></span><span class="skill__nome">UML (Astah)</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lista"/></svg></span><span class="skill__nome">backlog e escopo</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-olho"/></svg></span><span class="skill__nome">heu­rís­ti­cas de Nielsen</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lista"/></svg></span><span class="skill__nome">backlog e escopo</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-olho"/></svg></span><span class="skill__nome">heurísticas de Nielsen</span></li>
                 <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-certo"/></svg></span><span class="skill__nome">boas práticas</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-logica"/></svg></span><span class="skill__nome">lógica de pro­gra­ma­ção</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lampada"/></svg></span><span class="skill__nome">Design Thinking</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-logica"/></svg></span><span class="skill__nome">lógica de programação</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-lampada"/></svg></span><span class="skill__nome">Design Thinking</span></li>
               </ul>
             </article>
             <article class="skcard">
               <h3 class="skcard__titulo"><span class="skcard__icone"><svg aria-hidden="true"><use href="#ic-brilhos"/></svg></span>IA e comunicação</h3>
               <ul class="skgrade">
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-cerebro"/></svg></span><span class="skill__nome">inte­li­gên­cia artificial</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-balao"/></svg></span><span class="skill__nome">prompts para IA</span></li>
-                <li class="skill"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-apresentacao"/></svg></span><span class="skill__nome">story­telling e pitch</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-cerebro"/></svg></span><span class="skill__nome">inteligência artificial</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-balao"/></svg></span><span class="skill__nome">prompts para IA</span></li>
+                <li class="skill skill--largo"><span class="skill__logo"><svg aria-hidden="true"><use href="#ic-apresentacao"/></svg></span><span class="skill__nome">storytelling e pitch</span></li>
               </ul>
             </article>
         </div>
@@ -2389,17 +2400,20 @@
 
       /* ---------- 0.4 Skills em cartões (EDITE A LISTA) ----------
          Cada categoria: nome, ícone do cabeçalho e itens [nome, ícone]. Para acrescentar algo (ex.: matérias do
-         1º ano), é só pôr outra linha aqui. Palavras longas podem levar ­ (hífen invisível) onde podem quebrar. Os ícones disponíveis são os <symbol id="ic-..."> do sprite no começo do <body>. */
+         1º ano), é só pôr outra linha aqui. Não use hífen invisível: os chips não quebram palavras (rótulo longo vira chip largo; " (estudando)" no fim vira selo). Os ícones disponíveis são os <symbol id="ic-..."> do sprite no começo do <body>. */
       var SKILLS = [
-        { categoria: "Front-end", icone: 'codigo', itens: [["HTML", 'HTML'], ["CSS", 'CSS'], ["Java­Script", 'JavaScript'], ["Type­Script", 'TypeScript'], ["React", 'React'], ["Tailwind", 'Tailwind'], ["Vite", 'Vite']] },
-        { categoria: "Dados e automação", icone: 'grafico', itens: [["Python", 'Python'], ["Excel", 'tabela'], ["Power BI (estu­dando)", 'pizza'], ["auto­ma­ção de pro­ces­sos", 'engrenagem']] },
+        { categoria: "Front-end", icone: 'codigo', itens: [["HTML", 'HTML'], ["CSS", 'CSS'], ["JavaScript", 'JavaScript'], ["TypeScript", 'TypeScript'], ["React", 'React'], ["Tailwind", 'Tailwind'], ["Vite", 'Vite']] },
+        { categoria: "Dados e automação", icone: 'grafico', itens: [["Python", 'Python'], ["Excel", 'tabela'], ["Power BI (estudando)", 'pizza'], ["automação de processos", 'engrenagem']] },
         { categoria: "Ferramentas", icone: 'ferramenta', itens: [["Git/​GitHub", 'GitHub'], ["VS Code", 'editor'], ["Obsidian", 'Obsidian'], ["n8n", 'n8n'], ["Vercel", 'triangulo'], ["Supabase", 'Supabase']] },
-        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["Thing­Speak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro'], ["com­pu­ta­ção de borda", 'servidor']] },
-        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heu­rís­ti­cas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de pro­gra­ma­ção", 'logica'], ["Design Thinking", 'lampada']] },
-        { categoria: "IA e comunicação", icone: 'brilhos', itens: [["inte­li­gên­cia artificial", 'cerebro'], ["prompts para IA", 'balao'], ["story­telling e pitch", 'apresentacao']] }
+        { categoria: "IoT", icone: 'chip', itens: [["ESP32", 'ESP32'], ["Wokwi", 'chip'], ["ThingSpeak", 'nuvem'], ["sensores (DHT22, LDR, HC-SR04)", 'termometro'], ["computação de borda", 'servidor']] },
+        { categoria: "Engenharia de software", icone: 'esquema', itens: [["UML (Astah)", 'esquema'], ["backlog e escopo", 'lista'], ["heurísticas de Nielsen", 'olho'], ["boas práticas", 'certo'], ["lógica de programação", 'logica'], ["Design Thinking", 'lampada']] },
+        { categoria: "IA e comunicação", icone: 'brilhos', itens: [["inteligência artificial", 'cerebro'], ["prompts para IA", 'balao'], ["storytelling e pitch", 'apresentacao']] }
       ];
       /* Ícones: ficam uma vez só no sprite do HTML (<symbol id="ic-chave">). Para um ícone novo, acrescente um <symbol> lá. */
       var ICONE = function (k) { return '<svg aria-hidden="true"><use href="#ic-' + k + '"/></svg>'; };
+      /* Mesmas regras do scripts/verificar-skills.mjs: rótulo longo = chip largo; "(estudando)" vira selo pequeno */
+      function skillClasse(nome) { var base = nome.replace(/ \(estudando\)$/, ''); return 'skill' + (base.indexOf(' ') > 0 && base.length > 14 ? ' skill--largo' : ''); }
+      function skillNome(nome, esc) { var m = nome.match(/^(.*) \((estudando)\)$/); return m ? esc(m[1]) + '<small class="skill__selo">' + m[2] + '</small>' : esc(nome); }
       var gradeSkills = document.getElementById('skcards');
       if (gradeSkills) {
         var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
@@ -2409,7 +2423,7 @@
         gradeSkills.innerHTML = SKILLS.map(function (cat) {
           return '<article class="skcard"><h3 class="skcard__titulo"><span class="skcard__icone">' + ICONE(cat.icone) + '</span>' + esc(cat.categoria) + '</h3>'
             + '<ul class="skgrade">' + cat.itens.map(function (it) {
-                return '<li class="skill"><span class="skill__logo">' + ICONE(it[1]) + '</span><span class="skill__nome">' + esc(it[0]) + '</span></li>';
+                return '<li class="' + skillClasse(it[0]) + '"><span class="skill__logo">' + ICONE(it[1]) + '</span><span class="skill__nome">' + skillNome(it[0], esc) + '</span></li>';
               }).join('') + '</ul></article>';
         }).join('');
       }
