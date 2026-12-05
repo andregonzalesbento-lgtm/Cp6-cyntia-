@@ -2619,13 +2619,23 @@
         var linha = document.createElementNS(NS, 'path');
         linha.setAttribute('aria-hidden', 'true'); linha.setAttribute('d', d); linha.setAttribute('fill', 'none'); linha.setAttribute('stroke', OURO);
         linha.setAttribute('stroke-width', movel ? '2' : '3'); linha.setAttribute('opacity', movel ? '.4' : '1'); linha.setAttribute('stroke-linecap', 'round'); linha.setAttribute('stroke-dasharray', '0.5 9');
-        /* o caminho e as pegadas ficam num grupo com máscara: ele se desenha conforme a página rola */
+        /* Pausa na Formação: a trilha sai de cena no topo do arquipélago (A) e volta logo abaixo do cartão da Ilha 4 (B),
+           para não cruzar a rota do barco. Esvaece em ~120 px na entrada e na saída. */
+        var zr = zona.getBoundingClientRect(), arqEl = document.getElementById('arquipelago'), ilha4 = document.querySelector('.ilha--4 .ilha__cartao');
+        var pausaA = arqEl ? arqEl.getBoundingClientRect().top - zr.top : -1, pausaB = ilha4 ? ilha4.getBoundingClientRect().bottom - zr.top - 50 : -1, ESVAI = 120;
+        var depoisIlha4 = document.querySelector('.ao-longo'), yPier = ilha4 ? (ilha4.getBoundingClientRect().bottom + (depoisIlha4 ? depoisIlha4.getBoundingClientRect().top : ilha4.getBoundingClientRect().bottom + 80)) / 2 - zr.top : 0;
+        var temPausa = pausaA > 0 && pausaB > pausaA;
+        /* o caminho e as pegadas ficam num grupo com máscara: ele se desenha conforme a página rola (e some na pausa) */
         var desenho = document.createElementNS(NS, 'g'); desenho.setAttribute('aria-hidden', 'true');
-        if (!reduzir) {
-          var defs = document.createElementNS(NS, 'defs');
-          defs.innerHTML = '<mask id="trilha-revela" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '"><rect class="trilha__cortina" x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/></mask>';
-          t.appendChild(defs); desenho.setAttribute('mask', 'url(#trilha-revela)');
-        }
+        var cortinaSvg = '<rect' + (reduzir ? '' : ' class="trilha__cortina"') + ' x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>';
+        var defs = document.createElementNS(NS, 'defs');
+        defs.innerHTML = '<mask id="trilha-revela" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' + cortinaSvg + '</mask>'
+          + (temPausa ? '<linearGradient id="trilha-pausa-grad" gradientUnits="userSpaceOnUse" x1="0" y1="' + (pausaA - ESVAI) + '" x2="0" y2="' + (pausaB + ESVAI) + '">'
+            + '<stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="' + (ESVAI / (pausaB - pausaA + 2 * ESVAI)) + '" stop-color="#000"/>'
+            + '<stop offset="' + (1 - ESVAI / (pausaB - pausaA + 2 * ESVAI)) + '" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>'
+            + '<mask id="trilha-pausa" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' + cortinaSvg
+            + '<rect x="0" y="' + (pausaA - ESVAI) + '" width="' + W + '" height="' + (pausaB - pausaA + 2 * ESVAI) + '" fill="url(#trilha-pausa-grad)"/></mask>' : '');
+        t.appendChild(defs); desenho.setAttribute('mask', temPausa ? 'url(#trilha-pausa)' : 'url(#trilha-revela)');
         t.appendChild(desenho); desenho.appendChild(linha);
         /* Mede cada trecho separado: achar um ponto num trecho curto é muito mais barato do que no caminho inteiro */
         var partes = trechos.map(function (td) { var e = document.createElementNS(NS, 'path'); e.setAttribute('d', td); t.appendChild(e); return { e: e, L: e.getTotalLength() }; });
@@ -2636,11 +2646,26 @@
         var PEGADA = '<ellipse cx="2" rx="5" ry="3.2"/><ellipse cx="-6" rx="2.6" ry="2.4"/><circle cx="8.5" cy="-2.2" r="1.2"/><circle cx="9.3" r="1.2"/><circle cx="8.5" cy="2.2" r="1.2"/>';
         for (var len = 75; len < L - 70; len += (movel ? 170 : 72)) {  // pegadas, uma de cada lado do caminho
           var a = ponto(len), b = ponto(len + 3);
+          if (temPausa && a.y > pausaA - 10 && a.y < pausaB + 10) continue;   // nenhuma pegada dentro da pausa (o barco é a estrela)
           var ang = Math.atan2(b.y - a.y, b.x - a.x), dx = -Math.sin(ang) * (movel ? 4 : 8) * lado, dy = Math.cos(ang) * (movel ? 4 : 8) * lado;
           lado = -lado;
-          pegadas += '<g aria-hidden="true" fill="' + OURO + '" opacity="' + (movel ? '.4' : '.85') + '" transform="translate(' + (a.x + dx) + ' ' + (a.y + dy) + ') rotate(' + (ang * 180 / Math.PI) + ')' + (movel ? ' scale(.8)' : '') + '">' + PEGADA + '</g>';
+          var forca = 1; if (temPausa) { var dist = a.y < pausaA ? pausaA - a.y : a.y - pausaB; forca = Math.min(1, Math.max(.25, dist / ESVAI)); }
+          pegadas += '<g aria-hidden="true" fill="' + OURO + '" opacity="' + ((movel ? .4 : .85) * forca).toFixed(2) + '" transform="translate(' + (a.x + dx) + ' ' + (a.y + dy) + ') rotate(' + (ang * 180 / Math.PI) + ')' + (movel ? ' scale(.8)' : '') + '">' + PEGADA + '</g>';
         }
         desenho.insertAdjacentHTML('beforeend', pegadas);   // todas as pegadas de uma vez (bem mais leve que uma por uma)
+        /* marcos da pausa: prainha onde a trilha chega ao mar (A) e píer de saída (B) */
+        if (temPausa) {
+          var naAltura = function (yAlvo) { for (var l = 0; l <= L; l += 16) { var q = ponto(l); if (q.y >= yAlvo) return q; } return ponto(L); };
+          var dentro = function (q) { return { x: Math.max(36, Math.min(W - 36, q.x)), y: q.y }; };   // no celular a trilha corre na margem: o marco não sai da tela
+          var pA = dentro(naAltura(pausaA - ESVAI * .6)), pB = dentro(naAltura(yPier)), marcos = document.createElementNS(NS, 'g');
+          marcos.setAttribute('aria-hidden', 'true'); marcos.setAttribute('class', 'trilha__marcos'); marcos.setAttribute('mask', 'url(#trilha-revela)');
+          marcos.innerHTML = '<g transform="translate(' + pA.x + ' ' + pA.y + ')"><path d="M-30 6 Q0 -10 30 6 Z" fill="#E9B949" opacity=".55"/>'
+            + '<path d="M-34 12 q8 -5 16 0 t16 0 t16 0 t16 0" fill="none" stroke="' + OURO + '" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>'
+            + '<g transform="translate(' + pB.x + ' ' + pB.y + ')" fill="' + OURO + '" opacity=".8"><rect x="-26" y="-4" width="52" height="5" rx="1.5"/>'
+            + '<rect x="-22" y="1" width="3" height="12" rx="1"/><rect x="19" y="1" width="3" height="12" rx="1"/><rect x="-2" y="1" width="3" height="12" rx="1"/>'
+            + '<path d="M-32 16 q8 -5 16 0 t16 0 t16 0 t16 0" fill="none" stroke="' + OURO + '" stroke-width="2" stroke-linecap="round"/></g>';
+          t.appendChild(marcos);
+        }
         partes.forEach(function (p) { p.e.remove(); });
         var pa = document.createElementNS(NS, 'g'); pa.setAttribute('aria-hidden', 'true');   // pá cravada no começo
         pa.setAttribute('transform', 'translate(' + (movel ? sx - 30 : sx - 18) + ' ' + (y0 - 46) + ') rotate(-14 18 46)');
@@ -2663,9 +2688,9 @@
       var pendTrilha = false;
       function revelarTrilha() {
         pendTrilha = false;
-        var cortina = zona.querySelector('.trilha__cortina'); if (!cortina) return;
+        var cortinas = zona.querySelectorAll('.trilha__cortina'); if (!cortinas.length) return;
         var H = zona.clientHeight, ate = Math.max(0, Math.min(H, window.innerHeight * 0.85 - zona.getBoundingClientRect().top));
-        cortina.setAttribute('transform', 'translate(0 ' + (ate - H) + ')');
+        cortinas.forEach(function (c) { c.setAttribute('transform', 'translate(0 ' + (ate - H) + ')'); });
       }
       window.addEventListener('scroll', function () { if (!pendTrilha) { pendTrilha = true; requestAnimationFrame(revelarTrilha); } }, { passive: true });
       /* A trilha é decorativa: só é montada depois que a página carrega (não atrasa a primeira pintura)
