@@ -635,91 +635,42 @@
       padding-bottom: clamp(60px, 8vw, 100px);
     }
     .gostos .wrap { display: flex; flex-direction: column; gap: 56px; }
-    .quadro { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 22px 18px; padding: 8px 8px 140px; }
-    @media (min-width: 701px) and (max-width: 1440px) {   /* espaço para as capas que saem dos cartões das pontas */
-      .quadro { padding-left: clamp(8px, 16vw - 50px, 100px); padding-right: clamp(8px, 16vw - 40px, 110px); }
-    }
+    /* Gostos: grade "bento" compacta (2 x 2; 1 coluna no celular), ícone genérico grande e discreto no canto
+       (nada de personagens nem logos), e o dado que sorteia um favorito. */
+    .quadro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 6px; }
+    @media (min-width: 701px) { .quadro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
     .papel {
-      position: relative;
-      padding: 22px 22px 20px;
-      border-radius: 3px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-      box-shadow: 0 2px 0 rgba(5, 31, 32, .25);
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px;
+      padding: 20px 22px 22px; border-radius: 4px; box-shadow: 0 2px 0 rgba(5, 31, 32, .25);
     }
-    .papel h3 { font-weight: 800; font-size: clamp(34px, 4vw, 58px); line-height: .9; letter-spacing: -.045em; overflow-wrap: normal; }
-    .papel span { font-family: var(--f-mao); font-weight: 600; font-size: 24px; line-height: 1; }
-    .papel--interativo { cursor: pointer; }
-    .papel--interativo:focus-within { outline: 3px solid var(--sol); outline-offset: 5px; }
-    .papel--interativo.revelando { z-index: 12; }
-    .papel__artes { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-    .papel__arte {
-      position: absolute;
-      display: block;
-      width: 104px;
-      aspect-ratio: 2.5 / 3.5;
-      object-fit: cover;
-      border: 4px solid #f5fbf4;
-      border-radius: 4px;
-      background: #f5fbf4;
-      box-shadow: 0 12px 28px rgba(5, 31, 32, .35);
-      opacity: 0;
-      transform: translateY(12px) scale(.9) rotate(var(--giro, 0deg));
-      transition: opacity .32s ease, transform .48s cubic-bezier(.2,.75,.25,1);
-      transition-delay: var(--atraso, 0s);
-    }
-    .papel h3, .papel span { position: relative; z-index: 4; }
-    .papel__botao { all: unset; position: absolute; inset: 0; z-index: 6; cursor: pointer; border-radius: inherit; }   /* o cartão inteiro é o botão */
-    .papel__botao:focus-visible { outline: 3px solid var(--sol); outline-offset: 5px; }
-    .papel--interativo.revelando .papel__arte {
-      opacity: 1;
-      transform: translateY(0) scale(1) rotate(var(--giro, 0deg));
-    }
-    @media (hover: hover) {
-      .papel--interativo:hover, .papel--interativo:focus-within { z-index: 12; }
-      .papel--interativo:hover .papel__arte, .papel--interativo:focus-within .papel__arte {
-        opacity: 1;
-        transform: translateY(0) scale(1) rotate(var(--giro, 0deg));
-      }
-    }
-    /* Capas espalhadas pela lateral e pela base de cada cartao. */
-    .papel__arte--minecraft { left: -92px; top: 34px; width: 78px; --giro: -9deg; --atraso: 0s; }
-    .papel__arte--valorant { left: 8px; top: calc(100% + 14px); width: 78px; --giro: 7deg; --atraso: .06s; }
-    .papel__arte--souls { right: 8px; top: calc(100% + 22px); width: 78px; --giro: -6deg; --atraso: .12s; }
-    .papel__arte--breaking { left: -86px; top: 38px; width: 78px; --giro: -8deg; --atraso: 0s; }
-    .papel__arte--walking { left: 8px; top: calc(100% + 12px); width: 78px; --giro: 5deg; --atraso: .05s; }
-    .papel__arte--mentalist { right: 8px; top: calc(100% + 20px); width: 78px; --giro: -5deg; --atraso: .1s; }
-    .papel__arte--daggerheart { left: -86px; top: 46px; width: 78px; --giro: -8deg; --atraso: 0s; }
-    .papel__arte--dnd { left: 8px; top: calc(100% + 12px); width: 78px; --giro: 5deg; --atraso: .06s; }
-    .papel__arte--ordem { right: 8px; top: calc(100% + 20px); width: 78px; --giro: -6deg; --atraso: .12s; }
-    .papel__arte--greninja { left: -8px; top: -110px; width: 78px; --giro: -9deg; --atraso: 0s; }
-    .papel__arte--victreebel { right: -94px; top: -52px; width: 78px; --giro: 7deg; --atraso: .04s; }
-    .papel__arte--jolteon { right: -100px; top: 60px; width: 78px; --giro: 10deg; --atraso: .08s; }
-    .papel__arte--tyranitar { right: -94px; bottom: -88px; width: 78px; --giro: -7deg; --atraso: .12s; }
-    .papel__arte--gardevoir { left: 80px; top: -126px; width: 78px; --giro: 6deg; --atraso: .16s; }
-    @media (prefers-reduced-motion: reduce) {
-      .papel__arte { transition: none; }
-    }
-    .papel--1 { flex: 1.35 1 260px; min-height: 230px; background: var(--v7); color: var(--v1); transform: rotate(-1.6deg); }
-    .papel--2 { flex: 1 1 200px; min-height: 180px; background: var(--sol); color: var(--v8); transform: rotate(1.8deg); margin-top: 26px; }
-    .papel--3 { flex: 1 1 200px; min-height: 250px; background: var(--v1); color: var(--v8); transform: rotate(1.2deg); }
-    .papel--4 { flex: 1.2 1 240px; min-height: 200px; background: var(--v4); color: var(--v1); transform: rotate(-2deg); margin-top: 34px; }
-    @media (max-width: 600px) {
-      .papel { flex: 1 1 calc(50% - 12px); min-height: 150px; padding: 16px; }
-      .papel h3 { font-size: clamp(22px, 7.4vw, 30px); }
-      .papel span { font-size: 22px; }
-      .papel--2, .papel--4 { margin-top: 14px; }
-      .papel--interativo { flex-basis: 100%; }
-      .papel--interativo .papel__artes {
-        position: relative; inset: auto; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px;
-        max-height: 0; margin-top: 0; overflow: hidden; opacity: 0;
-        transition: max-height .4s ease, margin-top .3s ease, opacity .3s ease;
-      }
-      .papel--interativo.revelando .papel__artes { max-height: 150px; margin-top: 12px; opacity: 1; }
-      .papel--interativo .papel__arte {
-        position: static; flex: 0 0 auto; width: 42px; aspect-ratio: 2.5 / 3.5; border-width: 2px;
-        opacity: 1; transform: none; transition: none;
-      }
-      .quadro { padding-bottom: 8px; }
+    .papel h3 { position: relative; z-index: 1; font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; letter-spacing: -.03em; }
+    .papel p { position: relative; z-index: 1; max-width: 32ch; font-size: 17px; line-height: 1.45; }
+    .gosto__icone { position: absolute; right: -8px; bottom: -12px; width: clamp(92px, 10vw, 124px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .17; transform: rotate(-8deg); pointer-events: none; }
+    .gosto__icone--time { width: clamp(120px, 13vw, 160px); bottom: 6px; stroke-width: .5; }
+    .gosto__icone--time text { fill: currentColor; stroke: none; font: 800 4.4px/1 var(--f-texto); text-anchor: middle; }
+    .papel--1 { background: var(--v7); color: var(--v1); transform: rotate(-.8deg); }
+    .papel--2 { background: var(--sol); color: var(--v8); transform: rotate(.9deg); }
+    .papel--3 { background: var(--v1); color: var(--v8); transform: rotate(.6deg); }
+    .papel--4 { background: var(--v5); color: var(--v1); transform: rotate(-1deg); }
+    .time__rotulo { font-weight: 600; }
+    .time { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 0; padding: 0; list-style: none; counter-reset: time; }
+    .time li { counter-increment: time; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px;
+      background: rgba(218, 241, 222, .12); border: 1px solid rgba(218, 241, 222, .35); font-size: 15px; font-weight: 700; }
+    .time li::before { content: counter(time); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sol); color: var(--v8); font-size: 12px; font-weight: 800; }
+    .dado { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; text-align: center; }
+    html:not(.js) .dado { display: none; }     /* o sorteio precisa de JavaScript */
+    .dado__botao { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; border: 2px solid var(--v8); border-radius: 999px;
+      background: var(--sol); color: var(--v8); font: 800 16px/1 var(--f-texto); cursor: pointer; box-shadow: 0 3px 0 var(--v8); transition: transform .15s ease, box-shadow .15s ease; }
+    .dado__botao:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v8); }
+    .dado__botao:focus-visible { outline: 3px solid var(--v8); outline-offset: 3px; }
+    @media (hover: hover) { .dado__botao:hover { background: #f3c862; } }
+    .dado__icone { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+    .dado__icone.gira { animation: dado-gira .6s cubic-bezier(.3, .7, .3, 1); }
+    @keyframes dado-gira { from { transform: rotate(0) scale(1); } 50% { transform: rotate(400deg) scale(1.2); } to { transform: rotate(720deg) scale(1); } }
+    .dado__legenda { font-size: 16px; color: var(--v7); }
+    .dado__resultado { flex-basis: 100%; min-height: 1.6em; font-size: 20px; font-weight: 800; color: var(--v8); }
+    @media (prefers-reduced-motion: reduce) { .dado__icone.gira { animation: none; } .dado__botao { transition: none; } }
+    @media (max-width: 700px) {
       .gostos { padding-bottom: 96px; }          /* espaço livre embaixo para a curva da trilha chegar ao X */
     }
 
@@ -759,10 +710,10 @@
     .js .aparece { opacity: 0; transform: translateY(var(--reveal-y, 20px)); transition: opacity .7s ease, transform .7s ease; }
     .js .aparece.entrou { opacity: 1; transform: none; }
     .js .papel.aparece { transform: translateY(var(--reveal-y, 20px)) rotate(0); }
-    .js .papel--1.entrou { transform: rotate(-1.6deg); }
-    .js .papel--2.entrou { transform: rotate(1.8deg); }
-    .js .papel--3.entrou { transform: rotate(1.2deg); }
-    .js .papel--4.entrou { transform: rotate(-2deg); }
+    .js .papel--1.entrou { transform: rotate(-.8deg); }
+    .js .papel--2.entrou { transform: rotate(.9deg); }
+    .js .papel--3.entrou { transform: rotate(.6deg); }
+    .js .papel--4.entrou { transform: rotate(-1deg); }
     .js .etapa.aparece, .js .projeto.aparece { transition: opacity .7s ease, transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease; }
     .js .etapa.aparece.em-foco, .js .projeto.aparece.em-foco { z-index: 8; transform: translateY(-4px) scale(1.012); box-shadow: 0 12px 26px rgba(5, 31, 32, .13); }
     @media (hover: hover) {
@@ -821,7 +772,6 @@
     .rodape a { display: inline-flex; align-items: center; min-height: 44px; }
     @keyframes dock-sobe { from { opacity: 0; transform: translate(-50%, 28px); } }
 
-    .papel--interativo { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 
     .x-tesouro { pointer-events: auto; cursor: pointer; outline: none; }
     .x-tesouro:focus-visible .x-foco { stroke: var(--v8); stroke-width: 3; }
@@ -1012,7 +962,8 @@
       .painel { color: var(--tinta); }
       .retrato, .contato__foto { background: var(--moldura-papel); }
       .revelada, .colado { background: var(--moldura); }
-      .papel__arte { border-color: var(--moldura-papel); background: var(--moldura-papel); }
+      .dado__legenda { color: var(--tinta-2, var(--v7)); } .dado__resultado { color: var(--tinta, var(--v8)); }
+      .dado__botao { border-color: light-dark(var(--v8), var(--v8)); }
       .retrato::before, .contato__foto::before, .pcard__papel::before, .apresentacao__papel::before, .painel__papel::before { background: var(--fita); }
       .painel__papel { background: repeating-linear-gradient(135deg, var(--realce) 0 10px, transparent 10px 20px), light-dark(#eef7ef, var(--n-caixa)); }
       .painel__vazio { color: var(--tinta-fraca); }
@@ -2091,34 +2042,34 @@
           <span class="mao">o que me faz perder a hora</span>
         </div>
         <div class="quadro">
-          <article class="papel papel--1 papel--interativo aparece"><button class="papel__botao" type="button" aria-pressed="false" aria-label="Mostrar capas dos jogos"></button>
-            <h3>Jogos</h3><span>Minecraft, Valorant e a franquia Souls</span>
-            <div class="papel__artes" aria-hidden="true">
-              <img class="papel__arte papel__arte--minecraft" src="assets/gostos/minecraft.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--valorant" src="assets/gostos/valorant.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--souls" src="assets/gostos/dark-souls-iii.webp" alt="" loading="lazy" decoding="async">
-            </div>
+          <article class="papel papel--1 aparece"><svg class="gosto__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.6 5.99A3 3 0 0 0 5.09 18c.82 0 1.6-.34 2.14-.96L9 15h6l1.77 2.04A2.88 2.88 0 0 0 18.91 18a3 3 0 0 0 2.99-3.42l-.6-5.99A4 4 0 0 0 17.32 5z"/></svg>
+            <h3>Jogos</h3>
+            <p>Minecraft, Valorant e a franquia Souls</p>
           </article>
-          <article class="papel papel--2 papel--interativo aparece"><button class="papel__botao" type="button" aria-pressed="false" aria-label="Mostrar capas das séries"></button><h3>Séries</h3><span>Breaking Bad, The Walking Dead, The Mentalist e Shadowhunters</span>            <div class="papel__artes" aria-hidden="true">
-              <img class="papel__arte papel__arte--breaking" src="assets/gostos/breaking-bad.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--walking" src="assets/gostos/walking-dead.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--mentalist" src="assets/gostos/mentalist.webp" alt="" loading="lazy" decoding="async">
-            </div></article>
-          <article class="papel papel--3 papel--interativo aparece"><button class="papel__botao" type="button" aria-pressed="false" aria-label="Mostrar capas dos RPGs"></button><h3>RPG</h3><span>Daggerheart, D&amp;D e Ordem Paranormal</span>            <div class="papel__artes" aria-hidden="true">
-              <img class="papel__arte papel__arte--daggerheart" src="assets/gostos/daggerheart.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--dnd" src="assets/gostos/dnd.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--ordem" src="assets/gostos/ordem-paranormal.webp" alt="" loading="lazy" decoding="async">
-            </div></article>
-          <article class="papel papel--4 papel--interativo aparece"><button class="papel__botao" type="button" aria-pressed="false" aria-label="Mostrar cartas ilustradas do meu time Pokémon"></button>
-            <h3>Pokémon</h3><span>meu time dos sonhos: Greninja, Victreebel, Jolteon, Tyranitar e Gardevoir</span>
-            <div class="papel__artes" aria-hidden="true">
-              <img class="papel__arte papel__arte--greninja" src="assets/gostos/greninja.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--victreebel" src="assets/gostos/victreebel.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--jolteon" src="assets/gostos/jolteon.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--tyranitar" src="assets/gostos/tyranitar.webp" alt="" loading="lazy" decoding="async">
-              <img class="papel__arte papel__arte--gardevoir" src="assets/gostos/gardevoir.webp" alt="" loading="lazy" decoding="async">
-            </div>
+          <article class="papel papel--2 aparece"><svg class="gosto__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 11l-.88-2.87a1 1 0 0 1 .7-1.25l12.6-3.42a1 1 0 0 1 1.23.7L18.5 7"/><path d="M7.5 6.1l3.1 3.9M12.5 4.8l3.1 3.9"/><path d="M8 15h8"/></svg>
+            <h3>Séries</h3>
+            <p>Breaking Bad, The Walking Dead, The Mentalist e Shadowhunters</p>
           </article>
+          <article class="papel papel--3 aparece"><svg class="gosto__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><path d="M12 2L7 11h10z"/><path d="M7 11l5 11 5-11"/><path d="M3.34 7L7 11M20.66 7L17 11M3.34 17L7 11M20.66 17L17 11"/></svg>
+            <h3>RPG</h3>
+            <p>Daggerheart, D&amp;D e Ordem Paranormal</p>
+          </article>
+          <article class="papel papel--4 aparece"><svg class="gosto__icone gosto__icone--time" viewBox="0 0 30 12" aria-hidden="true"><rect x="0.8" y="2" width="4.6" height="8" rx="1.2"/><text x="3.1" y="7.6">1</text><rect x="6.6" y="2" width="4.6" height="8" rx="1.2"/><text x="8.9" y="7.6">2</text><rect x="12.4" y="2" width="4.6" height="8" rx="1.2"/><text x="14.7" y="7.6">3</text><rect x="18.2" y="2" width="4.6" height="8" rx="1.2"/><text x="20.5" y="7.6">4</text><rect x="24.0" y="2" width="4.6" height="8" rx="1.2"/><text x="26.3" y="7.6">5</text></svg>
+            <h3>Pokémon</h3>
+            <p class="time__rotulo">meu time dos sonhos:</p>
+            <ol class="time">
+              <li>Greninja</li>
+              <li>Victreebel</li>
+              <li>Jolteon</li>
+              <li>Tyranitar</li>
+              <li>Gardevoir</li>
+            </ol>
+          </article>
+        </div>
+        <div class="dado aparece">
+          <button class="dado__botao" type="button"><svg class="dado__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><path d="M12 2L7 11h10z"/><path d="M7 11l5 11 5-11"/><path d="M3.34 7L7 11M20.66 7L17 11M3.34 17L7 11M20.66 17L17 11"/></svg><span>Rolar o dado</span></button>
+          <p class="dado__legenda">Sem ideia do que jogar ou assistir? Rola o dado.</p>
+          <p class="dado__resultado" id="dado-resultado" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -2571,29 +2522,20 @@
         atualizarFocoRolagem();
       }
 
-      var interativos = document.querySelectorAll('.papel--interativo');
-      function alternarArtes(cartao) {
-        var mostrar = !cartao.classList.contains('revelando');
-        cartao.classList.toggle('revelando', mostrar);
-        cartao.querySelector('.papel__botao').setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+      /* ---------- Gostos: o dado sorteia um favorito (jogos, séries e RPG) ---------- */
+      var dado = document.querySelector('.dado');
+      if (dado) {
+        var FAVORITOS = ['Minecraft', 'Valorant', 'franquia Souls', 'Breaking Bad', 'The Walking Dead', 'The Mentalist', 'Shadowhunters', 'Daggerheart', 'D&D', 'Ordem Paranormal'];
+        var botaoDado = dado.querySelector('.dado__botao'), iconeDado = dado.querySelector('.dado__icone'), saidaDado = dado.querySelector('.dado__resultado'), ultimoDado = -1, giroDado;
+        botaoDado.addEventListener('click', function () {
+          var k; do { k = Math.floor(Math.random() * FAVORITOS.length); } while (k === ultimoDado);
+          ultimoDado = k;
+          var mostrar = function () { saidaDado.textContent = 'Hoje: ' + FAVORITOS[k]; };
+          if (reduzir) { mostrar(); return; }
+          iconeDado.classList.remove('gira'); void iconeDado.getBoundingClientRect(); iconeDado.classList.add('gira');
+          saidaDado.textContent = ''; clearTimeout(giroDado); giroDado = setTimeout(mostrar, 600);
+        });
       }
-      interativos.forEach(function (cartao) {
-        cartao.addEventListener('click', function () {
-          if (window.matchMedia('(hover: none), (max-width: 600px)').matches) {
-            alternarArtes(cartao);
-            cartao.blur();
-          }
-        });
-        cartao.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            alternarArtes(cartao);
-          } else if (e.key === 'Escape' && cartao.classList.contains('revelando')) {
-            cartao.classList.remove('revelando');
-            cartao.querySelector('.papel__botao').setAttribute('aria-pressed', 'false');
-          }
-        });
-      });
 
       /* ---------- 2. Nome desce atrás da montanha + paralaxe ----------
          No topo o nome fica em cima dos picos; ao rolar ele desce devagar e termina ~50% coberto.
