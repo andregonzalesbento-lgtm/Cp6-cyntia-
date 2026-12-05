@@ -1175,19 +1175,66 @@
     .ponte__chamine { fill: var(--v5); } .ponte__faixa { fill: var(--sol); }
     .navio__casco { display: block; width: 100%; height: clamp(34px, 7vw, 92px); margin-top: -1px; }
     .casco__corpo { fill: var(--v7); } .casco__faixa { fill: var(--sol); } .casco__fundo { fill: var(--v5); }
-    .navio__mar { position: relative; height: 18px; margin-top: -6px; overflow: hidden; border-radius: 0 0 6px 6px; }
-    .navio__mar span {
-      position: absolute; inset: 0 auto 0 0; width: 200%;
-      background: radial-gradient(circle at 20px -6px, transparent 16px, rgba(107, 160, 111, .55) 17px) 0 0 / 40px 18px repeat-x;
-      animation: mar-vai 9s linear infinite;
+    /* Água em 3 camadas (fundo mais clara e translúcida, frente mais escura, crista e espuma).
+       Cada SVG tem 2x a largura e o período cabe inteiro na metade: anda -50% e recomeça sem emenda. */
+    .agua { --espuma: var(--v1); position: relative; height: clamp(54px, 7.5vw, 86px); overflow: hidden;
+      -webkit-mask-image: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-composite: source-in; mask-image: linear-gradient(#000 58%, transparent), linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      mask-composite: intersect; }
+    .agua__camada { position: absolute; left: 0; bottom: 0; width: 200%; height: 100%; display: block; will-change: transform; }
+    .agua__camada--1 { opacity: .5; animation: onda-vai 32s linear infinite; } .agua__camada--1 .agua__corpo { fill: var(--v3); }
+    .agua__camada--2 { opacity: .72; animation: onda-vai 22s linear infinite; } .agua__camada--2 .agua__corpo { fill: var(--v4); }
+    .agua__camada--3 { opacity: .95; animation: onda-vai 14s linear infinite; } .agua__camada--3 .agua__corpo { fill: var(--v5); }
+    .agua__crista { fill: none; stroke: var(--espuma); stroke-width: 1.5; opacity: .7; vector-effect: non-scaling-stroke; }
+    .agua__espuma { fill: none; stroke: var(--espuma); stroke-width: 3; stroke-linecap: round; opacity: .75; vector-effect: non-scaling-stroke; }
+    @keyframes onda-vai { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+    /* O navio balança devagar (casco + contêineres juntos); para quando a pessoa interage, para o texto ficar nítido */
+    .navio__barco { transform-origin: 50% 100%; animation: navio-balanca 6s ease-in-out infinite; }
+    .navio:hover .navio__barco, .navio:focus-within .navio__barco, .navio.tem-aberto .navio__barco { animation: none; }
+    @keyframes navio-balanca { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-3px) rotate(-.6deg); } 75% { transform: translateY(3px) rotate(.6deg); } }
+    .navio__agua { position: relative; margin: calc(-1 * clamp(20px, 3.4vw, 42px)) -3% 0; }
+    .navio__reflexo { position: absolute; z-index: 1; top: clamp(14px, 2.6vw, 30px); left: 5%; right: 6%; height: 16px; pointer-events: none;
+      background: linear-gradient(var(--v7), transparent); opacity: .22; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+    .navio__proa, .navio__esteira { position: absolute; z-index: 2; top: 0; height: clamp(24px, 3.6vw, 42px); width: auto; overflow: visible; pointer-events: none; }
+    .navio__proa { left: 1%; } .navio__esteira { right: 0; }
+    .navio__proa path, .navio__esteira path { fill: none; stroke: var(--espuma, var(--v1)); stroke-width: 2.2; stroke-linecap: round; opacity: 0; }
+    .navio__proa path { animation: espuma-some 2.6s ease-out infinite; }
+    .navio__esteira path { animation: espuma-some 3.4s ease-out infinite; }
+    .navio__proa path:nth-child(2), .navio__esteira path:nth-child(2) { animation-delay: .7s; }
+    .navio__proa path:nth-child(3), .navio__esteira path:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes espuma-some { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: .85; } 100% { opacity: 0; transform: translateX(14px); } }
+    .navio__esteira path { animation-name: espuma-esteira; }
+    @keyframes espuma-esteira { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: .8; } 100% { opacity: 0; transform: translateX(22px); } }
+    .navio__proa, .navio__esteira { --espuma: var(--v1); }
+    .casco__escotilha { fill: none; stroke: color-mix(in oklab, var(--sol) 70%, var(--v1)); stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85; }
+    .cont { box-shadow: inset 0 0 0 1.5px rgba(5, 31, 32, .28), 0 3px 0 rgba(5, 31, 32, .22), 0 10px 14px -8px rgba(5, 31, 32, .45); }
+    .ponte__mastro { fill: none; stroke: var(--v6); stroke-width: 2.4; stroke-linecap: round; }
+    .ponte__chamine-topo { fill: var(--v7); }
+    .ponte__luz { fill: var(--sol); animation: luz-pisca 3.2s ease-in-out infinite; }
+    @keyframes luz-pisca { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .ponte__janela { fill: color-mix(in oklab, var(--sol) 70%, var(--v1)); }
+    .ponte__brilho { fill: var(--sol); opacity: .35; }
+    /* Fora da tela, tudo isso para (o JS marca .em-pausa); com "reduzir movimento", parado */
+    .em-pausa, .em-pausa *, .navio.em-pausa .navio__barco { animation-play-state: paused !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .agua__camada, .navio__barco, .ponte__luz { animation: none !important; }
+      .navio__proa path, .navio__esteira path { animation: none !important; opacity: .6; }
     }
-    @keyframes mar-vai { to { transform: translateX(-50%); } }
-    @media (prefers-reduced-motion: reduce) { .navio__mar span { animation: none; } }
     @supports (color: light-dark(#000, #fff)) {
       .casco__corpo { fill: light-dark(var(--v7), color-mix(in oklab, var(--v4) 55%, var(--v5))); }
       .casco__fundo { fill: light-dark(var(--v5), var(--v6)); }
-      .ponte__janela { fill: light-dark(var(--v6), var(--n-lua)); }
+      .ponte__janela { fill: light-dark(color-mix(in oklab, var(--sol) 70%, var(--v1)), var(--n-lua)); }
+      .ponte__mastro { stroke: light-dark(var(--v6), var(--v3)); }
+      .agua { --espuma: light-dark(var(--v1), var(--v2)); }
+      .agua__camada--1 .agua__corpo { fill: light-dark(var(--v3), var(--v3)); }
+      .agua__camada--2 .agua__corpo { fill: light-dark(var(--v4), var(--v4)); }
+      .agua__camada--3 .agua__corpo { fill: light-dark(var(--v5), color-mix(in oklab, var(--v5) 70%, var(--v4))); }
+      .navio__proa, .navio__esteira { --espuma: light-dark(var(--v1), var(--v2)); }
+      .navio__reflexo { background: linear-gradient(light-dark(var(--v7), var(--v8)), transparent); }
     }
+    :root[data-theme="dark"] .ponte__brilho { opacity: .9; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) .ponte__brilho { opacity: .9; } }
     /* Pontos fortes: cargas especiais num cais */
     .cais { position: relative; padding-bottom: 22px; }
     .cais::after {                              /* tábuas do cais */
@@ -1689,6 +1736,7 @@
           <div class="navio" role="group" aria-labelledby="navio-titulo">
             <h3 class="skcard__titulo navio__titulo" id="navio-titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 11.5l1.5 1.5l2.5 -2.5"/><path d="M3.5 17.5l1.5 1.5l2.5 -2.5"/><path d="M11 6l9 0"/><path d="M11 12l9 0"/><path d="M11 18l9 0"/></svg></span>O que faço no dia a dia</h3>
             <p class="navio__dica">Toque num contêiner para abrir as portas.</p>
+            <div class="navio__barco">
             <div class="navio__conves">
               <ul class="conteineres">
               <li class="cont aberto" style="--cor: var(--v4); --cont-tinta: var(--v1)">
@@ -1740,18 +1788,26 @@
                 </div>
               </li>
               </ul>
-              <svg class="navio__ponte" viewBox="0 0 90 170" aria-hidden="true">
-                <rect class="ponte__chamine" x="52" y="0" width="22" height="40" rx="2"/><rect class="ponte__faixa" x="52" y="10" width="22" height="7"/>
+              <svg class="navio__ponte" viewBox="0 -34 90 204" aria-hidden="true">
+                <path class="ponte__mastro" d="M30 36 V-26 M22 -12 H38"/><circle class="ponte__luz" cx="30" cy="-28" r="3.2"/>
+                <rect class="ponte__chamine" x="52" y="0" width="22" height="40" rx="2"/><rect class="ponte__chamine-topo" x="50" y="-3" width="26" height="6" rx="1.5"/><rect class="ponte__faixa" x="52" y="10" width="22" height="7"/>
                 <rect class="ponte__corpo" x="8" y="36" width="78" height="134" rx="3"/>
-                <g class="ponte__janela"><rect x="16" y="48" width="62" height="12" rx="2"/><rect x="16" y="72" width="26" height="9" rx="1.5"/><rect x="52" y="72" width="26" height="9" rx="1.5"/><rect x="16" y="94" width="26" height="9" rx="1.5"/><rect x="52" y="94" width="26" height="9" rx="1.5"/><rect x="16" y="116" width="26" height="9" rx="1.5"/><rect x="52" y="116" width="26" height="9" rx="1.5"/></g>
+                <defs><filter id="brilho-janela" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="3"/></filter></defs><g class="ponte__brilho" filter="url(#brilho-janela)"><rect x="16" y="48" width="62" height="12" rx="2"/><rect x="16" y="72" width="26" height="9" rx="1.5"/><rect x="52" y="72" width="26" height="9" rx="1.5"/><rect x="16" y="94" width="26" height="9" rx="1.5"/><rect x="52" y="94" width="26" height="9" rx="1.5"/><rect x="16" y="116" width="26" height="9" rx="1.5"/><rect x="52" y="116" width="26" height="9" rx="1.5"/></g><g class="ponte__janela"><rect x="16" y="48" width="62" height="12" rx="2"/><rect x="16" y="72" width="26" height="9" rx="1.5"/><rect x="52" y="72" width="26" height="9" rx="1.5"/><rect x="16" y="94" width="26" height="9" rx="1.5"/><rect x="52" y="94" width="26" height="9" rx="1.5"/><rect x="16" y="116" width="26" height="9" rx="1.5"/><rect x="52" y="116" width="26" height="9" rx="1.5"/></g>
               </svg>
             </div>
             <svg class="navio__casco" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true">
               <path class="casco__corpo" d="M0 0 H1000 L968 104 H96 Q40 104 18 58 Z"/>
               <path class="casco__faixa" d="M6 26 H994 L991 36 H10 Z"/>
               <path class="casco__fundo" d="M24 72 H980 L968 104 H96 Q52 104 24 72 Z"/>
+              <path class="casco__escotilha" d="M140 50h0M220 50h0M300 50h0M380 50h0M460 50h0M540 50h0M620 50h0M700 50h0M780 50h0M860 50h0"/>
             </svg>
-            <div class="navio__mar" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="navio__agua">
+              <div class="navio__reflexo" aria-hidden="true"></div>
+              <div class="agua" data-anima aria-hidden="true"><svg class="agua__camada agua__camada--1" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 22 Q100.00 15 200.00 22 T400.00 22 T600.00 22 T800.00 22 T1000.00 22 T1200.00 22 T1400.00 22 T1600.00 22 T1800.00 22 T2000.00 22 T2200.00 22 T2400.00 22 V60 H0 Z"/></svg><svg class="agua__camada agua__camada--2" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 30 Q60.00 25 120.00 30 T240.00 30 T360.00 30 T480.00 30 T600.00 30 T720.00 30 T840.00 30 T960.00 30 T1080.00 30 T1200.00 30 T1320.00 30 T1440.00 30 T1560.00 30 T1680.00 30 T1800.00 30 T1920.00 30 T2040.00 30 T2160.00 30 T2280.00 30 T2400.00 30 V60 H0 Z"/></svg><svg class="agua__camada agua__camada--3" viewBox="0 0 2400 60" preserveAspectRatio="none"><path class="agua__corpo" d="M0 38 Q42.86 34 85.71 38 T171.43 38 T257.14 38 T342.86 38 T428.57 38 T514.29 38 T600.00 38 T685.71 38 T771.43 38 T857.14 38 T942.86 38 T1028.57 38 T1114.29 38 T1200.00 38 T1285.71 38 T1371.43 38 T1457.14 38 T1542.86 38 T1628.57 38 T1714.29 38 T1800.00 38 T1885.71 38 T1971.43 38 T2057.14 38 T2142.86 38 T2228.57 38 T2314.29 38 T2400.00 38 V60 H0 Z"/><path class="agua__crista" d="M0 38 Q42.86 34 85.71 38 T171.43 38 T257.14 38 T342.86 38 T428.57 38 T514.29 38 T600.00 38 T685.71 38 T771.43 38 T857.14 38 T942.86 38 T1028.57 38 T1114.29 38 T1200.00 38 T1285.71 38 T1371.43 38 T1457.14 38 T1542.86 38 T1628.57 38 T1714.29 38 T1800.00 38 T1885.71 38 T1971.43 38 T2057.14 38 T2142.86 38 T2228.57 38 T2314.29 38 T2400.00 38"/><path class="agua__espuma" d="M90 41h0M300 44h0M470 40h0M690 46h0M860 42h0M1060 45h0M1290 41h0M1500 44h0M1670 40h0M1890 46h0M2060 42h0M2260 45h0"/></svg></div>
+              <svg class="navio__proa" viewBox="0 0 120 40" aria-hidden="true"><path d="M112 8 C84 12 60 20 30 22"/><path d="M104 18 C80 22 58 28 22 30"/><path d="M96 28 C76 31 56 34 30 36"/></svg>
+              <svg class="navio__esteira" viewBox="0 0 160 40" aria-hidden="true"><path d="M4 10 C40 12 80 10 156 14"/><path d="M8 20 C50 22 96 20 150 24"/><path d="M4 30 C44 31 90 30 140 33"/></svg>
+            </div>
           </div>
           <article class="skcard skcard--largo">
             <h3 class="skcard__titulo"><span class="skcard__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873z"/></svg></span>Pontos fortes</h3>
@@ -2749,11 +2805,20 @@
         else { montarRota(); window.addEventListener('resize', montarRota); }
       }
 
+      /* ---------- 7.25 Animações decorativas (água, navio, guindaste) param fora da tela ---------- */
+      if ('IntersectionObserver' in window) {
+        var obsAnima = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('em-pausa', !e.isIntersecting); }); }, { rootMargin: '80px 0px' });
+        document.querySelectorAll('.navio, [data-anima]').forEach(function (el) { obsAnima.observe(el); });
+      }
+
       /* ---------- 7.3 Containers do navio (Experiência) ----------
          Começam fechados (com JS e sem "reduzir movimento"); clique/Enter/Espaço abre; mais de um pode ficar aberto; Esc fecha o focado. */
       document.querySelectorAll('.cont').forEach(function (li) {
         var bt = li.querySelector('.cont__botao');
-        function definir(aberto) { li.classList.toggle('aberto', aberto); bt.setAttribute('aria-expanded', aberto ? 'true' : 'false'); }
+        function definir(aberto) {
+          li.classList.toggle('aberto', aberto); bt.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+          var nv = li.closest('.navio'); if (nv) nv.classList.toggle('tem-aberto', !!nv.querySelector('.cont.aberto'));
+        }
         if (!reduzir) definir(false);
         bt.addEventListener('click', function () { definir(!li.classList.contains('aberto')); });
         bt.addEventListener('keydown', function (e) { if (e.key === 'Escape' && li.classList.contains('aberto')) { e.preventDefault(); definir(false); } });
