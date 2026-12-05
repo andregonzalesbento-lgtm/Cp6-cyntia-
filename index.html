@@ -316,20 +316,28 @@
     .etapa p:not(.etapa__quando) { font-size: 18px; max-width: 34em; }
     .etapa__link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
     .etapa .btn { margin-top: 6px; min-height: 48px; display: inline-flex; align-items: center; }
-    /* Painéis da Jornada (FIAP e ONE): camada flutuante no desktop, acordeão no celular. Sem JS: ficam abertos. */
-    .etapa__abrir { all: unset; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; border-radius: 4px; }
+    /* Painéis da Jornada (FIAP e ONE): abrem NO FLUXO, dentro do cartão, empurrando o que vem depois.
+       Altura animada com grid-template-rows 0fr -> 1fr (~350 ms). Um aberto por vez. Sem JS ou com
+       "reduzir movimento": abertos, sem animação. O título é o botão (aria-expanded / aria-controls). */
+    .etapa__abrir { all: unset; display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 10px; min-height: 44px; cursor: pointer; border-radius: 4px; }
     .etapa__abrir:focus-visible { outline: 3px solid var(--sol-escuro); outline-offset: 4px; }
-    .etapa__seta { width: .6em; height: .6em; flex: none; color: var(--v5); transition: transform var(--dur-media) var(--ease-saida); }
+    .etapa__nome { background: linear-gradient(var(--sol), var(--sol)) 0 100% / 0 3px no-repeat; transition: background-size .3s var(--ease-saida); }
+    .etapa__seta { width: .6em; height: .6em; flex: none; color: var(--v5); transition: transform .35s var(--ease-saida); }
     .etapa__abrir[aria-expanded="true"] .etapa__seta { transform: rotate(180deg); }
-    .js .etapa.aparece.etapa--painel.aberto, .etapa--painel.aberto { z-index: 30; }   /* acima do cartão "em foco" vizinho */
-    .paineis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; margin-top: 8px; }
-    .js .paineis { display: none; }
-    .js .paineis.visivel { display: grid; }
-    .painel { position: relative; padding: 18px 20px; background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 6px; box-shadow: 0 16px 34px rgba(5, 31, 32, .18); color: var(--v7); }
+    .etapa__abrir::after {                       /* dica pequena; o leitor de tela já ouve "expandido/recolhido" */
+      content: 'clique para ver mais' / ''; flex-basis: 100%; margin-top: 2px;
+      font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--tinta-3, var(--v5)); opacity: .85; transition: opacity .2s ease;
+    }
+    .etapa__abrir[aria-expanded="true"]::after { content: 'clique para fechar' / ''; }
+    html:not(.js) .etapa__abrir::after, html:not(.js) .etapa__seta { display: none; }
+    @media (hover: hover) {
+      .etapa__abrir:hover .etapa__nome, .etapa__abrir:focus-visible .etapa__nome { background-size: 100% 3px; }
+      .etapa__abrir:hover::after { opacity: 1; }
+    }
+    .painel { position: relative; padding: 18px 20px; background: #f5fbf4; border: 1.5px solid var(--v8); border-radius: 6px; box-shadow: 0 4px 14px rgba(5, 31, 32, .08); color: var(--v7); }
     .painel--texto p { font-size: 17px; line-height: 1.55; }
     .painel__titulo { font-weight: 800; font-size: 18px; margin-bottom: 8px; }
     .painel--texto ul { margin: 0; padding-left: 1.1em; list-style: disc; display: grid; gap: 4px; font-size: 16px; line-height: 1.45; }
-    .painel--foto { padding: 10px; }
     .painel__papel { position: relative; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: repeating-linear-gradient(135deg, rgba(11, 43, 38, .04) 0 10px, transparent 10px 20px), #eef7ef; }
     .painel__papel::before { content: ''; position: absolute; top: -8px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(233, 185, 73, .7); transform: rotate(-3deg); z-index: 2; }
     .painel__papel img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: var(--recorte, 50% 50%); }
@@ -341,27 +349,21 @@
     .painel__vazio svg { width: 34px; height: 34px; }
     .painel--esq .painel__papel { transform: rotate(-2deg); }
     .painel--dir .painel__papel { transform: rotate(2deg); }
-    @media (min-width: 900px) {
-      .js .paineis {                            /* camada flutuante: não empurra a página */
-        position: absolute; z-index: 40; top: calc(100% + 16px); left: var(--painel-x, 50%); transform: translateX(-50%);
-        width: min(1000px, 92vw); margin: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 18px;
-      }
-      .js .paineis::before { content: ''; position: absolute; left: 0; right: 0; top: -22px; height: 22px; }   /* ponte invisível até o cartão */
-      .js .paineis .painel { opacity: 0; transform: translateY(18px) scale(.96); transition: opacity var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida); }
-      .js .paineis .painel:nth-child(2) { transition-delay: 70ms; }
-      .js .paineis .painel:nth-child(3) { transition-delay: 140ms; }
-      .js .paineis.aberto .painel { opacity: 1; transform: none; }
+    .paineis { display: grid; grid-template-rows: 1fr; width: 100%; scroll-margin: 90px 0 120px; }
+    .paineis__dentro { min-height: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 6px 8px; margin: 0 -6px; }
+    .paineis__dentro > .painel:first-child { margin-top: 6px; }
+    @media (min-width: 640px) {                  /* texto em cima; as duas fotos lado a lado embaixo (esquerda e direita) */
+      .paineis__dentro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+      .paineis__dentro > .painel--texto { grid-column: 1 / -1; }
     }
-    @media (max-width: 899px) {
-      .painel--foto.sem-foto { display: none; }   /* no celular, se a foto não carregar: só o texto */
-      .js .paineis .painel { animation: painel-abre var(--dur-media) var(--ease-saida) both; }
-      .js .paineis .painel:nth-child(2) { animation-delay: 60ms; }
-      .js .paineis .painel:nth-child(3) { animation-delay: 120ms; }
-    }
-    @keyframes painel-abre { from { opacity: 0; transform: translateY(12px); } }
+    .painel--foto { padding: 10px 10px 12px; }
+    .painel--foto.sem-foto { display: none; }    /* se a foto não carregar: só o texto */
+    .js .paineis { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .35s; }
+    .js .paineis__dentro { opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .35s cubic-bezier(.4, 0, .2, 1); }
+    .js .paineis.aberto { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .35s cubic-bezier(.4, 0, .2, 1), visibility 0s; }
+    .js .paineis.aberto .paineis__dentro { opacity: 1; transform: none; transition-delay: 60ms; }
     @media (prefers-reduced-motion: reduce) {
-      .js .paineis .painel { transition: none !important; animation: none !important; }
-      .etapa__seta { transition: none; }
+      .js .paineis, .js .paineis.aberto, .js .paineis__dentro, .etapa__seta, .etapa__nome { transition: none !important; }
     }
     .etapa--destino { background: var(--v7); color: var(--v1); border-color: var(--v7); }
     .etapa--destino .etapa__marco { background: var(--sol); color: var(--v8); border-color: var(--v7); }
@@ -1614,43 +1616,47 @@
           <li class="etapa etapa--painel aparece">
             <span class="etapa__marco" aria-hidden="true">2</span>
             <p class="etapa__quando">2026 a 2029 · estudo</p>
-            <h3><button class="etapa__abrir" type="button" aria-expanded="false" aria-controls="paineis-fiap">FIAP<svg class="etapa__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></h3>
+            <h3><button class="etapa__abrir" type="button" aria-expanded="false" aria-controls="paineis-fiap"><span class="etapa__nome">FIAP</span><svg class="etapa__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></h3>
             <p>Bacharelado em Engenharia de Software, com previsão de conclusão em 2029.</p>
             <div class="paineis" id="paineis-fiap" role="region" aria-label="Mais sobre a FIAP">
-              <div class="painel painel--foto painel--esq" data-slot="fiap-esquerda">
-                <div class="painel__papel"><img src="assets/jornada/fiap-esquerda.webp" width="1280" height="719" loading="lazy" decoding="async" alt="Equipe e alunos no evento NEXT da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M15 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></svg><span>FIAP</span></span></div>
-              </div>
-              <div class="painel painel--texto"><p>Estou indo para o terceiro semestre. Uma oportunidade de estágio ajudaria muito no meu desenvolvimento e seria o ponto de partida da minha carreira em tecnologia.</p></div>
-              <div class="painel painel--foto painel--dir" data-slot="fiap-direita">
-                <div class="painel__papel"><img src="assets/jornada/fiap-direita.webp" width="1400" height="787" loading="lazy" decoding="async" alt="Laboratório de inovação em energia da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg><span>Engenharia de Software</span></span></div>
+              <div class="paineis__dentro">
+                <div class="painel painel--texto"><p>Estou indo para o terceiro semestre. Uma oportunidade de estágio ajudaria muito no meu desenvolvimento e seria o ponto de partida da minha carreira em tecnologia.</p></div>
+                <div class="painel painel--foto painel--esq" data-slot="fiap-esquerda">
+                  <div class="painel__papel"><img src="assets/jornada/fiap-esquerda.webp" width="1280" height="719" loading="lazy" decoding="async" alt="Equipe e alunos no evento NEXT da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M15 15m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/><path d="M12 9l0 3"/></svg><span>FIAP</span></span></div>
+                </div>
+                <div class="painel painel--foto painel--dir" data-slot="fiap-direita">
+                  <div class="painel__papel"><img src="assets/jornada/fiap-direita.webp" width="1400" height="787" loading="lazy" decoding="async" alt="Laboratório de inovação em energia da FIAP"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l-4 4l4 4"/><path d="M17 8l4 4l-4 4"/><path d="M14 4l-4 16"/></svg><span>Engenharia de Software</span></span></div>
+                </div>
               </div>
             </div>
           </li>
           <li class="etapa etapa--painel aparece">
             <span class="etapa__marco" aria-hidden="true">3</span>
             <p class="etapa__quando">2026 até hoje · trabalho</p>
-            <h3><button class="etapa__abrir" type="button" aria-expanded="false" aria-controls="paineis-one">Ocean Network Express (ONE)<svg class="etapa__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></h3>
+            <h3><button class="etapa__abrir" type="button" aria-expanded="false" aria-controls="paineis-one"><span class="etapa__nome">Ocean Network Express (ONE)</span><svg class="etapa__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button></h3>
             <p>Jovem Aprendiz em Finanças (Contas a Receber): baixas de D&amp;D, B/L, frete e SWIFT em comércio exterior, com prazos e rigor em processos financeiros.</p>
             <a class="etapa__link" href="#experiencia">Ver o que faço <span aria-hidden="true">→</span></a>
             <a class="etapa__link" href="#projetos">Ver os projetos publicados <span aria-hidden="true">↑</span></a>
             <div class="paineis" id="paineis-one" role="region" aria-label="O que eu faço e aprendo na ONE">
-              <div class="painel painel--foto painel--esq" data-slot="one-navio">
-                <div class="painel__papel"><img src="assets/jornada/one-navio.webp" width="1400" height="1049" loading="lazy" decoding="async" alt="Navio de contêineres da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></svg><span>Comércio exterior</span></span></div>
-              </div>
-              <div class="painel painel--texto">
-                <p class="painel__titulo">O que o dia a dia me ensina</p>
-                <ul>
-                  <li>lidar com pessoas e equipes;</li>
-                  <li>metas diárias e fluxo de fechamento;</li>
-                  <li>clientes de várias partes do mundo, em vários idiomas (inglês avançado pelo CNA, 5 anos);</li>
-                  <li>uso diário de planilhas longas e complexas;</li>
-                  <li>treinamentos constantes (liderança, comportamental, comunicação);</li>
-                  <li>treino da nova jovem aprendiz;</li>
-                  <li>rigor de prazos em processos financeiros.</li>
-                </ul>
-              </div>
-              <div class="painel painel--foto painel--dir" data-slot="one-mapa">
-                <div class="painel__papel"><img src="assets/jornada/one-mapa.webp" width="1018" height="492" loading="lazy" decoding="async" alt="Mapa das sedes regionais da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg><span>Sedes no mundo</span></span></div>
+              <div class="paineis__dentro">
+                <div class="painel painel--texto">
+                  <p class="painel__titulo">O que o dia a dia me ensina</p>
+                  <ul>
+                    <li>lidar com pessoas e equipes;</li>
+                    <li>metas diárias e fluxo de fechamento;</li>
+                    <li>clientes de várias partes do mundo, em vários idiomas (inglês avançado pelo CNA, 5 anos);</li>
+                    <li>uso diário de planilhas longas e complexas;</li>
+                    <li>treinamentos constantes (liderança, comportamental, comunicação);</li>
+                    <li>treino da nova jovem aprendiz;</li>
+                    <li>rigor de prazos em processos financeiros.</li>
+                  </ul>
+                </div>
+                <div class="painel painel--foto painel--esq" data-slot="one-navio">
+                  <div class="painel__papel"><img src="assets/jornada/one-navio.webp" width="1400" height="1049" loading="lazy" decoding="async" alt="Navio de contêineres da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18l.01 0"/><path d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></svg><span>Comércio exterior</span></span></div>
+                </div>
+                <div class="painel painel--foto painel--dir" data-slot="one-mapa">
+                  <div class="painel__papel"><img src="assets/jornada/one-mapa.webp" width="1018" height="492" loading="lazy" decoding="async" alt="Mapa das sedes regionais da ONE"><span class="painel__vazio" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z"/><path d="M3 10h18"/><path d="M10 3v18"/></svg><span>Sedes no mundo</span></span></div>
+                </div>
               </div>
             </div>
           </li>
@@ -2323,50 +2329,46 @@
       });
 
       /* ---------- 0.5 Painéis da Jornada (FIAP e ONE) ----------
-         Mouse: abre após 120 ms e fecha 250 ms depois de sair (a "ponte" do CSS segura no caminho).
-         Teclado/toque: o título é um botão (aria-expanded); abre com foco, Enter ou toque; Esc ou clique fora fecha.
-         Só um aberto por vez. Fotos em assets/jornada/ (se alguma não carregar, fica o papel discreto). */
+         Abrem no fluxo (empurram o conteúdo) com clique, toque, Enter ou Espaço no título; Esc fecha.
+         Passar o mouse não abre. Só um aberto por vez. Fotos em assets/jornada/ (se alguma não carregar, fica o papel discreto). */
       document.querySelectorAll('.painel--foto img').forEach(function (img) {   // imagem que não carregar: fica o papel discreto
         function falhou() { img.remove(); img.closest('.painel--foto').classList.add('sem-foto'); }
         if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') falhou();
         img.addEventListener('error', falhou);
       });
       var etapasPainel = document.querySelectorAll('.etapa--painel'), etapaAberta = null;
-      var desktopPainel = window.matchMedia('(min-width: 900px)'), comMouse = window.matchMedia('(hover: hover) and (pointer: fine)');
-      function posicionar(li) {                   // centraliza os painéis na página, não no cartão
-        var pn = li.querySelector('.paineis'), r = li.getBoundingClientRect();
-        pn.style.setProperty('--painel-x', (document.documentElement.clientWidth / 2 - r.left) + 'px');
-      }
-      function abrirPainel(li) {
-        if (etapaAberta === li) return;
-        if (etapaAberta) fecharPainel(etapaAberta, true);
+      function definirPainel(li, aberto, rolar) {
         var pn = li.querySelector('.paineis'), bt = li.querySelector('.etapa__abrir');
-        etapaAberta = li; li.classList.add('aberto'); bt.setAttribute('aria-expanded', 'true');
-        if (desktopPainel.matches) posicionar(li);
-        pn.classList.add('visivel');
-        requestAnimationFrame(function () { requestAnimationFrame(function () { pn.classList.add('aberto'); }); });
-      }
-      function fecharPainel(li, ja) {
-        var pn = li.querySelector('.paineis'), bt = li.querySelector('.etapa__abrir');
-        bt.setAttribute('aria-expanded', 'false'); pn.classList.remove('aberto');
-        if (etapaAberta === li) etapaAberta = null;
-        var tirar = function () { if (bt.getAttribute('aria-expanded') === 'false') { pn.classList.remove('visivel'); li.classList.remove('aberto'); } };
-        if (ja || reduzir || !desktopPainel.matches) tirar(); else setTimeout(tirar, 450);
+        bt.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+        pn.classList.toggle('aberto', aberto); li.classList.toggle('aberto', aberto);
+        if (aberto) {
+          etapaAberta = li;
+          if (rolar) {                            // depois de abrir: se ficou atrás da barra da base ou fora da tela, mostra inteiro
+            var feito = false, mostrar = function () {
+              if (feito || !pn.classList.contains('aberto')) return; feito = true;
+              var q = pn.getBoundingClientRect();
+              if (q.bottom > window.innerHeight - 110 || q.top < 70) pn.scrollIntoView({ block: q.height > window.innerHeight - 200 ? 'start' : 'end', behavior: reduzir ? 'auto' : 'smooth' });
+            };
+            if (reduzir) mostrar();
+            else { pn.addEventListener('transitionend', function f(e) { if (e.target === pn && e.propertyName === 'grid-template-rows') { pn.removeEventListener('transitionend', f); mostrar(); } }); setTimeout(mostrar, 600); }
+          }
+        } else if (etapaAberta === li) etapaAberta = null;
       }
       etapasPainel.forEach(function (li) {
-        var bt = li.querySelector('.etapa__abrir'), pn = li.querySelector('.paineis'), tAbre = null, tFecha = null;
-        function entrar() { if (!comMouse.matches || !desktopPainel.matches) return; clearTimeout(tFecha); tAbre = setTimeout(function () { abrirPainel(li); }, 120); }
-        function sair() { if (!comMouse.matches || !desktopPainel.matches) return; clearTimeout(tAbre); tFecha = setTimeout(function () { if (!li.contains(document.activeElement)) fecharPainel(li); }, 250); }
-        li.addEventListener('pointerenter', entrar); li.addEventListener('pointerleave', sair);
-        bt.addEventListener('click', function () { if (bt.getAttribute('aria-expanded') === 'true' && !comMouse.matches) fecharPainel(li); else if (bt.getAttribute('aria-expanded') === 'true' && desktopPainel.matches) { /* com mouse no desktop o hover já abriu: mantém */ } else if (bt.getAttribute('aria-expanded') === 'true') fecharPainel(li); else abrirPainel(li); });
-        bt.addEventListener('focus', function () { if (bt.matches(':focus-visible')) abrirPainel(li); });
-        li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget) && etapaAberta === li && desktopPainel.matches) fecharPainel(li); });
+        var bt = li.querySelector('.etapa__abrir');
+        definirPainel(li, reduzir, false);       // com "reduzir movimento" ficam abertos
+        bt.addEventListener('click', function () {
+          var abrir = bt.getAttribute('aria-expanded') !== 'true';
+          if (abrir && etapaAberta && etapaAberta !== li) definirPainel(etapaAberta, false);   // só um aberto por vez
+          definirPainel(li, abrir, abrir);
+        });
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && etapaAberta) { var bt = etapaAberta.querySelector('.etapa__abrir'); fecharPainel(etapaAberta); bt.focus({ preventScroll: true }); }
+        if (e.key !== 'Escape') return;
+        var li = document.activeElement && document.activeElement.closest ? document.activeElement.closest('.etapa--painel.aberto') : null;
+        li = li || etapaAberta;
+        if (li) { definirPainel(li, false); li.querySelector('.etapa__abrir').focus({ preventScroll: true }); }
       });
-      document.addEventListener('pointerdown', function (e) { if (etapaAberta && !etapaAberta.contains(e.target)) fecharPainel(etapaAberta); });
-      window.addEventListener('resize', function () { if (etapaAberta && desktopPainel.matches) posicionar(etapaAberta); });
 
       /* ---------- 1. Entrada suave ao rolar ---------- */
       var itens = document.querySelectorAll('.aparece');
