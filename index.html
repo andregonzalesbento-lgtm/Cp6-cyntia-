@@ -636,7 +636,7 @@
     }
     .gostos .wrap { display: flex; flex-direction: column; gap: 56px; }
     /* Gostos: grade "bento" compacta (2 x 2; 1 coluna no celular), ícone genérico grande e discreto no canto
-       (nada de personagens nem logos), e o dado que sorteia um favorito. */
+       (nada de personagens nem logos). */
     .quadro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 6px; }
     @media (min-width: 701px) { .quadro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; } }
     .papel {
@@ -657,19 +657,6 @@
     .time li { counter-increment: time; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 5px; border-radius: 999px;
       background: rgba(218, 241, 222, .12); border: 1px solid rgba(218, 241, 222, .35); font-size: 15px; font-weight: 700; }
     .time li::before { content: counter(time); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sol); color: var(--v8); font-size: 12px; font-weight: 800; }
-    .dado { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; text-align: center; }
-    html:not(.js) .dado { display: none; }     /* o sorteio precisa de JavaScript */
-    .dado__botao { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; border: 2px solid var(--v8); border-radius: 999px;
-      background: var(--sol); color: var(--v8); font: 800 16px/1 var(--f-texto); cursor: pointer; box-shadow: 0 3px 0 var(--v8); transition: transform .15s ease, box-shadow .15s ease; }
-    .dado__botao:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--v8); }
-    .dado__botao:focus-visible { outline: 3px solid var(--v8); outline-offset: 3px; }
-    @media (hover: hover) { .dado__botao:hover { background: #f3c862; } }
-    .dado__icone { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
-    .dado__icone.gira { animation: dado-gira .6s cubic-bezier(.3, .7, .3, 1); }
-    @keyframes dado-gira { from { transform: rotate(0) scale(1); } 50% { transform: rotate(400deg) scale(1.2); } to { transform: rotate(720deg) scale(1); } }
-    .dado__legenda { font-size: 16px; color: var(--v7); }
-    .dado__resultado { flex-basis: 100%; min-height: 1.6em; font-size: 20px; font-weight: 800; color: var(--v8); }
-    @media (prefers-reduced-motion: reduce) { .dado__icone.gira { animation: none; } .dado__botao { transition: none; } }
     @media (max-width: 700px) {
       .gostos { padding-bottom: 96px; }          /* espaço livre embaixo para a curva da trilha chegar ao X */
     }
@@ -962,8 +949,6 @@
       .painel { color: var(--tinta); }
       .retrato, .contato__foto { background: var(--moldura-papel); }
       .revelada, .colado { background: var(--moldura); }
-      .dado__legenda { color: var(--tinta-2, var(--v7)); } .dado__resultado { color: var(--tinta, var(--v8)); }
-      .dado__botao { border-color: light-dark(var(--v8), var(--v8)); }
       .retrato::before, .contato__foto::before, .pcard__papel::before, .apresentacao__papel::before, .painel__papel::before { background: var(--fita); }
       .painel__papel { background: repeating-linear-gradient(135deg, var(--realce) 0 10px, transparent 10px 20px), light-dark(#eef7ef, var(--n-caixa)); }
       .painel__vazio { color: var(--tinta-fraca); }
@@ -2066,11 +2051,6 @@
             </ol>
           </article>
         </div>
-        <div class="dado aparece">
-          <button class="dado__botao" type="button"><svg class="dado__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><path d="M12 2L7 11h10z"/><path d="M7 11l5 11 5-11"/><path d="M3.34 7L7 11M20.66 7L17 11M3.34 17L7 11M20.66 17L17 11"/></svg><span>Rolar o dado</span></button>
-          <p class="dado__legenda">Sem ideia do que jogar ou assistir? Rola o dado.</p>
-          <p class="dado__resultado" id="dado-resultado" aria-live="polite"></p>
-        </div>
       </div>
     </section>
 
@@ -2520,21 +2500,6 @@
         }, { passive: true });
         window.addEventListener('resize', atualizarFocoRolagem);
         atualizarFocoRolagem();
-      }
-
-      /* ---------- Gostos: o dado sorteia um favorito (jogos, séries e RPG) ---------- */
-      var dado = document.querySelector('.dado');
-      if (dado) {
-        var FAVORITOS = ['Minecraft', 'Valorant', 'franquia Souls', 'Breaking Bad', 'The Walking Dead', 'The Mentalist', 'Shadowhunters', 'Daggerheart', 'D&D', 'Ordem Paranormal'];
-        var botaoDado = dado.querySelector('.dado__botao'), iconeDado = dado.querySelector('.dado__icone'), saidaDado = dado.querySelector('.dado__resultado'), ultimoDado = -1, giroDado;
-        botaoDado.addEventListener('click', function () {
-          var k; do { k = Math.floor(Math.random() * FAVORITOS.length); } while (k === ultimoDado);
-          ultimoDado = k;
-          var mostrar = function () { saidaDado.textContent = 'Hoje: ' + FAVORITOS[k]; };
-          if (reduzir) { mostrar(); return; }
-          iconeDado.classList.remove('gira'); void iconeDado.getBoundingClientRect(); iconeDado.classList.add('gira');
-          saidaDado.textContent = ''; clearTimeout(giroDado); giroDado = setTimeout(mostrar, 600);
-        });
       }
 
       /* ---------- 2. Nome desce atrás da montanha + paralaxe ----------
